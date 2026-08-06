@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rúbrica interactiva · Memoria Técnica · 2º ESO</title>
+<style>
+  :root{
+    --azul:#3b6cb7; --azul-osc:#274a80; --verde:#8bc34a; --verde-osc:#5a9216;
+    --naranja:#ff9800; --rojo:#e53935; --amar:#f9a825; --cielo:#eaf2fb; --gris:#f4f6fa;
+    --texto:#243447; --sombra:0 8px 24px rgba(39,74,128,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif; color:var(--texto); line-height:1.55; background:var(--gris)}
+
+  header.top{
+    position:sticky; top:0; z-index:100;
+    background:linear-gradient(135deg,var(--azul),var(--azul-osc)); color:#fff;
+    padding:12px 18px; box-shadow:var(--sombra); display:flex; align-items:center;
+    justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+  header.top .marca{font-weight:700; font-size:1.05rem; display:flex; align-items:center; gap:8px}
+  .nota-box{background:rgba(255,255,255,.18); border-radius:30px; padding:8px 18px; font-weight:700; text-align:center; min-width:190px}
+  .nota-box .n{font-size:1.5rem}
+  .nota-box .lv{font-size:.8rem; font-weight:600; opacity:.95}
+
+  main{max-width:940px; margin:0 auto; padding:20px 16px 90px}
+
+  .intro{background:linear-gradient(135deg,#3b6cb7,#5a9216); color:#fff; border-radius:18px; padding:24px; box-shadow:var(--sombra); margin-bottom:20px}
+  .intro h1{font-size:1.5rem; margin-bottom:6px}
+  .intro p{opacity:.95; font-size:.96rem; margin-bottom:14px}
+  .modo{display:flex; gap:8px; margin:10px 0 14px}
+  .modo button{
+    flex:1; padding:10px; border-radius:12px; border:2px solid rgba(255,255,255,.5);
+    background:rgba(255,255,255,.12); color:#fff; font-weight:700; cursor:pointer; font-family:inherit; font-size:.95rem; transition:.15s;
+  }
+  .modo button.activo{background:#fff; color:var(--azul-osc); border-color:#fff}
+  .campos{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .campos input{padding:10px; border:none; border-radius:10px; font-family:inherit; font-size:.92rem}
+  .campos input::placeholder{color:#889}
+
+  section.grupo{background:#fff; border-radius:16px; padding:20px; box-shadow:var(--sombra); margin-bottom:18px}
+  section.grupo > h2{
+    color:var(--azul-osc); font-size:1.25rem; display:flex; align-items:center; gap:10px;
+    border-bottom:3px solid var(--cielo); padding-bottom:10px; margin-bottom:6px;
+  }
+  section.grupo .peso{font-size:.85rem; color:#667; font-weight:600; margin-bottom:14px}
+
+  .criterio{border:1px solid #e5eaf2; border-radius:14px; padding:14px; margin-bottom:14px; transition:.2s}
+  .criterio.eval{border-color:var(--verde); background:#fbfefa}
+  .criterio .cab{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:10px}
+  .criterio .cab h3{font-size:1.05rem; color:var(--azul-osc)}
+  .criterio .cab .pts{font-weight:700; color:var(--verde-osc); white-space:nowrap; font-size:.9rem}
+  .niveles{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  .nivel{
+    text-align:left; border:2px solid #dce4f0; border-radius:10px; padding:9px 10px; cursor:pointer;
+    background:var(--gris); font-family:inherit; font-size:.8rem; color:var(--texto); transition:.15s; line-height:1.3;
+  }
+  .nivel:hover{border-color:var(--azul); background:var(--cielo)}
+  .nivel .et{display:block; font-weight:700; margin-bottom:3px; font-size:.82rem}
+  .nivel[data-p="0"] .et{color:var(--rojo)}
+  .nivel[data-p="1"] .et{color:var(--amar)}
+  .nivel[data-p="2"] .et{color:var(--azul)}
+  .nivel[data-p="3"] .et{color:var(--verde-osc)}
+  .nivel.sel{border-width:3px; box-shadow:var(--sombra)}
+  .nivel[data-p="0"].sel{border-color:var(--rojo); background:#ffe9e9}
+  .nivel[data-p="1"].sel{border-color:var(--amar); background:#fff6df}
+  .nivel[data-p="2"].sel{border-color:var(--azul); background:var(--cielo)}
+  .nivel[data-p="3"].sel{border-color:var(--verde-osc); background:#e6f7d9}
+
+  /* Resultado */
+  .resultado{background:#fff; border-radius:18px; padding:24px; box-shadow:var(--sombra); border:2px solid var(--azul)}
+  .resultado h2{color:var(--azul-osc); text-align:center; margin-bottom:14px}
+  .marcador{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px}
+  .mk{background:var(--cielo); border-radius:12px; padding:14px; text-align:center}
+  .mk .v{font-size:1.7rem; font-weight:800; color:var(--azul-osc)}
+  .mk .l{font-size:.82rem; color:#556; font-weight:600}
+  .mk.total{background:linear-gradient(135deg,var(--verde),var(--verde-osc)); color:#fff}
+  .mk.total .v, .mk.total .l{color:#fff}
+  .barra{height:14px; background:#e5eaf2; border-radius:8px; overflow:hidden; margin:6px 0 4px}
+  .barra span{display:block; height:100%; width:0; background:var(--verde); transition:.4s}
+  .nivel-logro{text-align:center; font-size:1.2rem; font-weight:800; margin:10px 0}
+  .completo{text-align:center; font-size:.88rem; color:#667; margin-bottom:12px}
+  .mejorar{background:var(--gris); border-left:5px solid var(--naranja); border-radius:0 12px 12px 0; padding:14px 16px; margin-top:14px}
+  .mejorar h4{color:#b26a00; margin-bottom:8px}
+  .mejorar ul{margin:0; padding-left:20px}
+  .mejorar li{margin-bottom:5px; font-size:.92rem}
+  .mejorar.ok{border-color:var(--verde-osc)}
+  .mejorar.ok h4{color:var(--verde-osc)}
+
+  .acciones{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; justify-content:center}
+  .btn{background:var(--azul); color:#fff; border:none; padding:11px 22px; border-radius:24px; font-weight:700; cursor:pointer; font-size:1rem; font-family:inherit; box-shadow:var(--sombra); transition:.2s}
+  .btn:hover{background:var(--azul-osc); transform:translateY(-2px)}
+  .btn.gris{background:#7a8aa0}
+
+  footer{text-align:center; padding:22px; color:#889; font-size:.82rem}
+  @media(max-width:680px){
+    .niveles{grid-template-columns:1fr 1fr}
+    .campos{grid-template-columns:1fr}
+    .marcador{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="marca">📋 Rúbrica · Memoria Técnica</div>
+  <div class="nota-box">
+    <div class="n"><span id="notaLive">0</span>/10</div>
+    <div class="lv" id="nivelLive">Sin evaluar</div>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>Rúbrica de la Memoria Técnica</h1>
+    <p id="introTxt">Marca en cada criterio el nivel que mejor describe la Memoria. La nota se calcula sola. ¡Úsala antes de entregar para mejorar tu trabajo!</p>
+    <div class="modo">
+      <button class="activo" data-modo="auto" onclick="setModo('auto')">🙋 Autoevaluación</button>
+      <button data-modo="co" onclick="setModo('co')">👥 Coevaluación</button>
+    </div>
+    <div class="campos">
+      <input id="fProyecto" placeholder="🏷️ Proyecto evaluado (nombre del invento)">
+      <input id="fAutor" placeholder="👤 Autor/a o grupo de la Memoria">
+      <input id="fEval" placeholder="✍️ Evaluado por (tu nombre/grupo)">
+      <input id="fFecha" placeholder="📅 Fecha" type="date">
+    </div>
+  </div>
+
+  <section class="grupo">
+    <h2>📝 Contenido — el proceso tecnológico</h2>
+    <div class="peso">Vale 7 puntos de la nota final (los 6 apartados de la Memoria)</div>
+    <div id="contenido"></div>
+  </section>
+
+  <section class="grupo">
+    <h2>🖥️ Formato — presentación digital</h2>
+    <div class="peso">Vale 3 puntos de la nota final (cómo está presentado el documento)</div>
+    <div id="formato"></div>
+  </section>
+
+  <section class="resultado">
+    <h2>🎯 Resultado</h2>
+    <div class="completo" id="completo">Has evaluado 0 de 12 criterios</div>
+    <div class="marcador">
+      <div class="mk"><div class="v"><span id="mkCont">0</span>/7</div><div class="l">Contenido</div></div>
+      <div class="mk"><div class="v"><span id="mkForm">0</span>/3</div><div class="l">Formato</div></div>
+      <div class="mk total"><div class="v"><span id="mkTotal">0</span>/10</div><div class="l">NOTA FINAL</div></div>
+    </div>
+    <div class="barra"><span id="barra"></span></div>
+    <div class="nivel-logro" id="nivelLogro">Marca los criterios para ver el nivel de logro</div>
+    <div class="mejorar" id="mejorar" style="display:none">
+      <h4>💡 Para mejorar</h4>
+      <ul id="listaMejorar"></ul>
+    </div>
+    <div class="acciones">
+      <button class="btn" onclick="guardarPDF()">🖨️ Guardar informe en PDF</button>
+      <button class="btn gris" onclick="reiniciar()">🔄 Reiniciar</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Rúbrica de evaluación · Tecnología y Digitalización · 2º ESO · Criterios CA1.1 (contenido) y CA5.1/CA5.3 (formato)
+</footer>
+
+<script>
+/* ---------- DATOS DE LA RÚBRICA ---------- */
+const NIV_ET = ['No logrado','En proceso','Adecuado','Excelente'];
+
+const CONTENIDO = [
+  {id:'c1', t:'1. Necesidad / problema', n:[
+    'No aparece el problema.',
+    'Se menciona, pero poco claro.',
+    'Explica el problema y a quién afecta.',
+    'Problema claro, contextualizado y bien justificado.'], tip:'Explica con claridad el problema y a quién le afecta.'},
+  {id:'c2', t:'2. Búsqueda de información', n:[
+    'No hay búsqueda de información.',
+    'Dice que buscó, sin detalles.',
+    'Indica soluciones parecidas o fuentes.',
+    'Compara soluciones/fuentes fiables y decide con criterio.'], tip:'Añade qué soluciones ya existen y en qué fuentes te informaste.'},
+  {id:'c3', t:'3. Diseño (idea y planos)', n:[
+    'Sin diseño ni dibujo.',
+    'Idea vaga, sin plano.',
+    'Describe la idea y sus partes; incluye un boceto.',
+    'Plano claro con medidas y elección justificada entre alternativas.'], tip:'Incluye un plano con medidas y explica por qué elegiste ese diseño.'},
+  {id:'c4', t:'4. Planificación', n:[
+    'No planifica.',
+    'Lista incompleta o desordenada.',
+    'Materiales, herramientas y pasos en orden.',
+    'Planificación completa y ordenada, con tiempo estimado.'], tip:'Ordena los pasos e incluye materiales, herramientas y tiempo.'},
+  {id:'c5', t:'5. Presupuesto', n:[
+    'No hay presupuesto.',
+    'Una cifra suelta, sin desglose.',
+    'Coste aproximado de los materiales.',
+    'Presupuesto detallado y realista (opciones/reciclaje).'], tip:'Desglosa el coste de los materiales y valora opciones más baratas.'},
+  {id:'c6', t:'6. Construcción y comprobación', n:[
+    'No aparece.',
+    'Dice que lo construyó, sin pruebas.',
+    'Explica la construcción y una comprobación.',
+    'Documenta fases (fotos), pruebas, problemas y mejoras.'], tip:'Muestra fotos de las fases y explica cómo lo probaste y mejoraste.'}
+];
+
+const FORMATO = [
+  {id:'f1', t:'Encabezado con el título del proyecto', n:[
+    'No hay encabezado.',
+    'Hay encabezado, pero sin el título del proyecto.',
+    'Encabezado con el título del proyecto.',
+    'Encabezado claro con el título del proyecto en todas las páginas.'], tip:'Añade un encabezado con el título del proyecto que se repita en todas las páginas.'},
+  {id:'f1b', t:'Pie de página con numeración', n:[
+    'No hay numeración de páginas.',
+    'Numeración solo en alguna página o mal colocada.',
+    'Pie de página con el número de página.',
+    'Pie con numeración completa: "Página X de Y".'], tip:'Numera TODAS las páginas en el pie, preferiblemente en formato "Página X de Y".'},
+  {id:'f2', t:'Tipo de letra Arial 12 (u 11)', n:[
+    'Varias letras y tamaños.',
+    'Casi uniforme, con fallos.',
+    'Arial 11/12 en casi todo.',
+    'Arial 11/12 uniforme en todo el documento.'], tip:'Usa la misma letra (Arial 12 u 11) en todo el documento.'},
+  {id:'f3', t:'Párrafos justificados', n:[
+    'Texto sin justificar.',
+    'Algunos párrafos justificados.',
+    'Casi todo el texto justificado.',
+    'Todo el texto justificado a los dos márgenes.'], tip:'Justifica todos los párrafos a ambos márgenes.'},
+  {id:'f4', t:'Índice direccionable', n:[
+    'Sin índice.',
+    'Índice, pero sin enlaces.',
+    'Índice con enlaces a la mayoría de apartados.',
+    'Índice completo y direccionable (lleva a cada apartado).'], tip:'Crea un índice con enlaces que lleven a cada apartado.'},
+  {id:'f5', t:'Entrega en PDF con nombre adecuado', n:[
+    'No es PDF o se llama "sin título".',
+    'PDF con nombre poco claro.',
+    'PDF con un nombre correcto.',
+    'PDF con nombre claro y descriptivo (Memoria_Proyecto_Grupo).'], tip:'Entrega en PDF con un nombre claro, p. ej. Memoria_MiInvento_Grupo.pdf'}
+];
+
+const scores = {}; // id -> 0..3
+
+/* ---------- RENDER DE CRITERIOS ---------- */
+function pintarCriterios(lista, contId){
+  const cont = document.getElementById(contId);
+  lista.forEach(c=>{
+    const div = document.createElement('div');
+    div.className = 'criterio'; div.id = 'cri_'+c.id;
+    let niveles = '';
+    c.n.forEach((desc,i)=>{
+      niveles += '<button class="nivel" data-p="'+i+'" onclick="elegir(\''+c.id+'\','+i+')">'+
+                 '<span class="et">'+i+' · '+NIV_ET[i]+'</span>'+desc+'</button>';
+    });
+    div.innerHTML = '<div class="cab"><h3>'+c.t+'</h3><span class="pts" id="pts_'+c.id+'">— / 3</span></div>'+
+                    '<div class="niveles">'+niveles+'</div>';
+    cont.appendChild(div);
+  });
+}
+pintarCriterios(CONTENIDO, 'contenido');
+pintarCriterios(FORMATO, 'formato');
+
+function elegir(id, p){
+  scores[id] = p;
+  const cri = document.getElementById('cri_'+id);
+  cri.querySelectorAll('.nivel').forEach(b=> b.classList.toggle('sel', +b.dataset.p === p));
+  cri.classList.add('eval');
+  document.getElementById('pts_'+id).textContent = p + ' / 3';
+  calcular();
+}
+
+/* ---------- CÁLCULO DE NOTA ---------- */
+const TODOS = [...CONTENIDO, ...FORMATO];
+function calcular(){
+  let cont=0, form=0, evaluados=0;
+  CONTENIDO.forEach(c=>{ if(c.id in scores){ cont+=scores[c.id]; evaluados++; }});
+  FORMATO.forEach(c=>{ if(c.id in scores){ form+=scores[c.id]; evaluados++; }});
+  const notaCont = cont/(CONTENIDO.length*3)*7;   // contenido → 7 puntos
+  const notaForm = form/(FORMATO.length*3)*3;      // formato → 3 puntos
+  const total = notaCont + notaForm;
+  const r1 = x=> Math.round(x*10)/10;
+
+  document.getElementById('mkCont').textContent = r1(notaCont);
+  document.getElementById('mkForm').textContent = r1(notaForm);
+  document.getElementById('mkTotal').textContent = r1(total);
+  document.getElementById('notaLive').textContent = r1(total);
+  document.getElementById('barra').style.width = (total*10)+'%';
+  document.getElementById('completo').textContent = 'Has evaluado '+evaluados+' de '+TODOS.length+' criterios';
+
+  const nl = nivelLogro(total, evaluados);
+  document.getElementById('nivelLogro').textContent = nl.txt;
+  document.getElementById('nivelLogro').style.color = nl.color;
+  document.getElementById('nivelLive').textContent = evaluados? nl.corto : 'Sin evaluar';
+
+  // consejos de mejora (criterios con 0 o 1)
+  const flojos = TODOS.filter(c=> (c.id in scores) && scores[c.id] <= 1);
+  const caja = document.getElementById('mejorar');
+  const ul = document.getElementById('listaMejorar');
+  if(evaluados === TODOS.length && flojos.length === 0){
+    caja.style.display='block'; caja.classList.add('ok');
+    document.querySelector('#mejorar h4').textContent = '🌟 ¡Excelente! No hay puntos débiles';
+    ul.innerHTML = '<li>La Memoria cumple bien todos los criterios. ¡Lista para entregar!</li>';
+  } else if(flojos.length){
+    caja.style.display='block'; caja.classList.remove('ok');
+    document.querySelector('#mejorar h4').textContent = '💡 Para mejorar';
+    ul.innerHTML = flojos.map(c=> '<li><b>'+esc(c.t)+':</b> '+esc(c.tip)+'</li>').join('');
+  } else {
+    caja.style.display='none';
+  }
+}
+function nivelLogro(nota, evaluados){
+  if(!evaluados) return {txt:'Marca los criterios para ver el nivel de logro', corto:'Sin evaluar', color:'#667'};
+  if(nota < 5)   return {txt:'🔴 Insuficiente — necesita mejoras importantes antes de entregar', corto:'🔴 Insuficiente', color:'var(--rojo)'};
+  if(nota < 7)   return {txt:'🟡 Adecuado — cumple lo básico, hay margen de mejora', corto:'🟡 Adecuado', color:'#c98a00'};
+  if(nota < 8.5) return {txt:'🟢 Notable — buen trabajo y bien presentado', corto:'🟢 Notable', color:'var(--verde-osc)'};
+  return {txt:'🏆 Excelente — Memoria completa y muy bien presentada', corto:'🏆 Excelente', color:'var(--verde-osc)'};
+}
+
+/* ---------- MODO ---------- */
+function setModo(m){
+  document.querySelectorAll('.modo button').forEach(b=> b.classList.toggle('activo', b.dataset.modo===m));
+  document.getElementById('introTxt').textContent = (m==='auto')
+    ? 'Marca en cada criterio el nivel que mejor describe TU Memoria. La nota se calcula sola. ¡Úsala antes de entregar para mejorar tu trabajo!'
+    : 'Marca en cada criterio el nivel que mejor describe la Memoria del OTRO grupo. Sé justo/a y aporta ideas para que mejoren.';
+  document.getElementById('fEval').placeholder = (m==='auto') ? '✍️ Evaluado por (tu nombre)' : '✍️ Evaluado por (tu grupo)';
+}
+
+/* ---------- RESET ---------- */
+function reiniciar(){
+  for(const k in scores) delete scores[k];
+  document.querySelectorAll('.nivel.sel').forEach(b=> b.classList.remove('sel'));
+  document.querySelectorAll('.criterio').forEach(c=> c.classList.remove('eval'));
+  document.querySelectorAll('.pts').forEach(p=> p.textContent='— / 3');
+  calcular();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------- INFORME PDF ---------- */
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function guardarPDF(){
+  let cont=0, form=0, evaluados=0;
+  CONTENIDO.forEach(c=>{ if(c.id in scores){cont+=scores[c.id]; evaluados++;}});
+  FORMATO.forEach(c=>{ if(c.id in scores){form+=scores[c.id]; evaluados++;}});
+  if(evaluados === 0){ alert('Marca al menos un criterio antes de guardar el informe.'); return; }
+  const notaCont = cont/(CONTENIDO.length*3)*7, notaForm = form/(FORMATO.length*3)*3, total = notaCont+notaForm;
+  const r1 = x=> (Math.round(x*10)/10).toString().replace('.',',');
+  const nl = nivelLogro(total, evaluados);
+  const proyecto = document.getElementById('fProyecto').value.trim() || 'Sin especificar';
+  const autor = document.getElementById('fAutor').value.trim() || '—';
+  const evalr = document.getElementById('fEval').value.trim() || '—';
+  const fecha = document.getElementById('fFecha').value || '—';
+  const modo = document.querySelector('.modo button.activo').dataset.modo === 'auto' ? 'Autoevaluación' : 'Coevaluación';
+
+  const fila = c=>{
+    const p = (c.id in scores) ? scores[c.id] : null;
+    const nivel = p===null ? '<i>sin evaluar</i>' : (p+' · '+NIV_ET[p]);
+    const desc = p===null ? '' : esc(c.n[p]);
+    return '<tr><td>'+esc(c.t)+'</td><td class="c">'+nivel+'</td><td>'+desc+'</td></tr>';
+  };
+  const flojos = TODOS.filter(c=> (c.id in scores) && scores[c.id] <= 1);
+  const mejoras = flojos.length ? '<h3>Para mejorar</h3><ul>'+flojos.map(c=>'<li><b>'+esc(c.t)+':</b> '+esc(c.tip)+'</li>').join('')+'</ul>' : '';
+
+  const doc = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Informe_Rubrica_'+esc(proyecto).replace(/[^a-zA-Z0-9]/g,'_')+'</title>'+
+    '<style>'+
+    '@page{size:A4; margin:2cm;'+
+      '@top-center{content:"Rúbrica Memoria Técnica — '+esc(proyecto)+'"; font-family:Arial; font-size:9pt; color:#555}'+
+      '@bottom-center{content:"Página " counter(page) " de " counter(pages); font-family:Arial; font-size:9pt; color:#555}}'+
+    'body{font-family:Arial,Helvetica,sans-serif; font-size:11pt; color:#111; line-height:1.45}'+
+    'h1{font-size:16pt; color:#274a80; text-align:center; margin-bottom:2px}'+
+    '.meta{text-align:center; color:#555; font-size:10pt; margin-bottom:14px}'+
+    '.nota{text-align:center; font-size:22pt; font-weight:bold; color:#274a80; margin:6px 0}'+
+    '.logro{text-align:center; font-size:12pt; font-weight:bold; margin-bottom:14px}'+
+    'table{border-collapse:collapse; width:100%; font-size:10pt; margin:8px 0}'+
+    'th,td{border:1px solid #bbb; padding:6px 8px; text-align:left; vertical-align:top}'+
+    'th{background:#eaf2fb; color:#274a80}'+
+    'td.c{text-align:center; white-space:nowrap; font-weight:bold}'+
+    'h2{font-size:12pt; color:#2e5aa0; margin-top:16px}'+
+    'h3{font-size:11pt; color:#b26a00; margin-top:12px}'+
+    '.tot{font-size:11pt; margin:6px 0}'+
+    '</style></head><body>'+
+    '<h1>Informe de evaluación — Memoria Técnica</h1>'+
+    '<div class="meta">'+modo+' · Proyecto: <b>'+esc(proyecto)+'</b> · Autor/grupo: '+esc(autor)+' · Evaluado por: '+esc(evalr)+' · Fecha: '+esc(fecha)+'</div>'+
+    '<div class="nota">Nota: '+r1(total)+' / 10</div>'+
+    '<div class="logro">'+nl.txt+'</div>'+
+    '<div class="tot"><b>Contenido:</b> '+r1(notaCont)+' / 7 &nbsp;&nbsp; <b>Formato:</b> '+r1(notaForm)+' / 3 &nbsp;&nbsp; (evaluados '+evaluados+'/'+TODOS.length+')</div>'+
+    '<h2>Contenido — el proceso tecnológico</h2>'+
+    '<table><tr><th>Criterio</th><th>Nivel</th><th>Descripción</th></tr>'+CONTENIDO.map(fila).join('')+'</table>'+
+    '<h2>Formato — presentación digital</h2>'+
+    '<table><tr><th>Criterio</th><th>Nivel</th><th>Descripción</th></tr>'+FORMATO.map(fila).join('')+'</table>'+
+    mejoras+
+    '</body></html>';
+
+  const w = window.open('', '_blank');
+  if(!w){ alert('Permite las ventanas emergentes para guardar el PDF.'); return; }
+  w.document.write(doc); w.document.close(); w.focus();
+  setTimeout(()=> w.print(), 500);
+}
+
+// Estado inicial
+calcular();
+</script>
+</body>
+</html>
