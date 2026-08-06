@@ -292,7 +292,7 @@
 
 <header class="top">
   <div class="marca">⚙️ Tecnología y Proceso Tecnológico</div>
-  <div class="puntos-box">⭐ <span id="puntos">0</span>/<span id="puntosMax">174</span> · <span id="nivelActual">🌱 Aprendiz</span></div>
+  <div class="puntos-box">⭐ <span id="puntos">0</span>/<span id="puntosMax">164</span> · <span id="nivelActual">🌱 Aprendiz</span></div>
   <div class="barra-prog"><span id="prog"></span></div>
 </header>
 
@@ -673,13 +673,13 @@
     <h2>Tu resultado</h2>
     <p>Has recorrido el tema: qué es la tecnología, en qué se diferencia de la ciencia y los 6 pasos del proceso tecnológico.</p>
     <div class="marcador">
-      <div class="mk-num"><span id="puntosFinal">0</span> <small>/ <span id="puntosMax2">174</span> pts</small></div>
+      <div class="mk-num"><span id="puntosFinal">0</span> <small>/ <span id="puntosMax2">164</span> pts</small></div>
       <div class="mk-pct"><span id="pctFinal">0</span>%</div>
     </div>
     <div class="nivel-final">Nivel alcanzado: <strong id="nivelFinal">🌱 Aprendiz</strong></div>
     <p id="msgFinal" class="msg-final">¡Explora y juega para subir de nivel!</p>
     <details class="legend">
-      <summary>📊 ¿Qué niveles hay? (máximo: 174 puntos)</summary>
+      <summary>📊 ¿Qué niveles hay? (máximo: 164 puntos)</summary>
       <ul>
         <li>🌱 <b>Aprendiz</b> · menos del 40%</li>
         <li>🔧 <b>Técnico/a</b> · del 40% al 64%</li>
@@ -706,8 +706,8 @@ const acciones = new Set(); // evita puntuar dos veces lo mismo
 /* Puntuación máxima alcanzable (suma de todas las acciones):
    6 pasos ×2 =12 · 4 quizzes ×15 =60 · ordenar 25 · elegir nivel 3 ·
    elegir problema 4 · Memoria completa 25 · descargar 8 · PDF 12 ·
-   lista de entrega 15 · leer hasta el final 10  →  TOTAL 174 */
-const MAX_PUNTOS = 174;
+   lista de entrega 15  →  TOTAL 164 */
+const MAX_PUNTOS = 164;
 
 const NIVELES = [
   {min:85, emoji:'🏆', nombre:'Ingeniero/a', msg:'¡Nivel experto! Has aprovechado casi todo el tema. 🏆'},
@@ -1037,10 +1037,12 @@ function comprobarOrden(){
 function resetOrden(){ initOrden(); }
 initOrden();
 
-/* ---------- SCROLL: puntos por llegar al final ---------- */
+/* ---------- SCROLL: aviso al llegar al final (SIN puntos) ---------- */
+let avisoFin = false;
 window.addEventListener('scroll', ()=>{
-  if((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 60){
-    addPuntos(10, 'finLeido', '¡Has terminado el tema! 🏅');
+  if(!avisoFin && (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 60){
+    avisoFin = true;
+    toast('¡Has llegado al final! Interactúa para ganar puntos ⭐');
   }
 });
 </script>
