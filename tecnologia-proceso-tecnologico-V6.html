@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tecnología y Proceso Tecnológico · 2º ESO</title>
+<style>
+  :root{
+    --azul:#3b6cb7; --azul-osc:#274a80; --verde:#8bc34a; --verde-osc:#5a9216;
+    --naranja:#ff9800; --rosa:#e91e63; --amarillo:#fff7d6; --cielo:#eaf2fb;
+    --gris:#f4f6fa; --texto:#243447; --sombra:0 8px 24px rgba(39,74,128,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    color:var(--texto); line-height:1.6; background:var(--gris);
+    scroll-behavior:smooth;
+  }
+  /* ---------- BARRA SUPERIOR + PROGRESO ---------- */
+  header.top{
+    position:sticky; top:0; z-index:100;
+    background:linear-gradient(135deg,var(--azul),var(--azul-osc));
+    color:#fff; padding:10px 18px; box-shadow:var(--sombra);
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+  header.top .marca{font-weight:700; font-size:1.05rem; display:flex; align-items:center; gap:8px}
+  .puntos-box{
+    background:rgba(255,255,255,.18); border-radius:30px; padding:6px 16px;
+    font-weight:700; display:flex; align-items:center; gap:8px; font-size:1rem;
+  }
+  .barra-prog{height:6px; background:rgba(255,255,255,.25); width:100%; margin-top:8px; border-radius:4px; overflow:hidden}
+  .barra-prog span{display:block; height:100%; width:0; background:var(--verde); transition:width .4s}
+
+  /* ---------- NAV PÍLDORAS ---------- */
+  nav.pills{
+    display:flex; gap:8px; overflow-x:auto; padding:12px 18px; background:#fff;
+    position:sticky; top:56px; z-index:99; box-shadow:0 2px 8px rgba(0,0,0,.05);
+  }
+  nav.pills a{
+    white-space:nowrap; text-decoration:none; color:var(--azul-osc);
+    background:var(--cielo); padding:7px 15px; border-radius:20px; font-weight:600;
+    font-size:.9rem; border:2px solid transparent; transition:.2s;
+  }
+  nav.pills a:hover{background:var(--azul); color:#fff}
+
+  main{max-width:900px; margin:0 auto; padding:20px 16px 80px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(135deg,#3b6cb7,#5a9216);
+    color:#fff; border-radius:22px; padding:38px 28px; text-align:center;
+    box-shadow:var(--sombra); margin-bottom:28px; position:relative; overflow:hidden;
+  }
+  .hero h1{font-size:2.1rem; margin-bottom:10px; text-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .hero p{font-size:1.1rem; opacity:.95; max-width:560px; margin:0 auto}
+  .hero .emojis{font-size:2.4rem; margin-bottom:6px; letter-spacing:6px}
+  .hero .curso{
+    display:inline-block; margin-top:16px; background:rgba(255,255,255,.2);
+    padding:6px 18px; border-radius:20px; font-weight:600; font-size:.95rem;
+  }
+
+  section.bloque{
+    background:#fff; border-radius:18px; padding:26px 24px; margin-bottom:24px;
+    box-shadow:var(--sombra); scroll-margin-top:120px;
+  }
+  section.bloque h2{
+    color:var(--azul-osc); font-size:1.5rem; margin-bottom:14px;
+    display:flex; align-items:center; gap:10px; border-bottom:3px solid var(--cielo); padding-bottom:10px;
+  }
+  section.bloque h3{color:var(--azul); margin:18px 0 8px; font-size:1.15rem}
+  p{margin-bottom:12px}
+  .destacar{background:linear-gradient(transparent 60%, #ffe27a 60%); font-weight:600; padding:0 2px}
+
+  /* ---------- TARJETAS DEFINICIÓN ---------- */
+  .cajas{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0}
+  .caja{
+    border-radius:14px; padding:18px; color:#fff; text-align:center; box-shadow:var(--sombra);
+  }
+  .caja h4{font-size:1.15rem; margin-bottom:6px}
+  .caja.ciencia{background:linear-gradient(135deg,#29b6f6,#0277bd)}
+  .caja.tecnica{background:linear-gradient(135deg,#66bb6a,#2e7d32)}
+  .caja .ico{font-size:2rem; display:block; margin-bottom:6px}
+  .igual{text-align:center; font-size:1.3rem; font-weight:700; color:var(--rosa); margin:6px 0}
+  .caja.tecno{grid-column:1/3; background:linear-gradient(135deg,#ff9800,#e65100)}
+
+  /* ---------- CURIOSIDAD ---------- */
+  .curiosidad{
+    background:var(--amarillo); border-left:6px solid var(--naranja);
+    border-radius:0 12px 12px 0; padding:14px 18px; margin:18px 0;
+  }
+  .curiosidad strong{color:var(--verde-osc)}
+  .curiosidad .tit{display:flex; align-items:center; gap:8px; font-weight:700; color:#b26a00; margin-bottom:4px}
+
+  /* ---------- TABLA EJEMPLOS ---------- */
+  .tabla-wrap{overflow-x:auto; margin:16px 0}
+  table{border-collapse:collapse; width:100%; min-width:520px; background:#fff; border-radius:12px; overflow:hidden}
+  th{background:var(--azul); color:#fff; padding:12px; font-size:.95rem}
+  td{padding:12px; border-bottom:1px solid #e5eaf2; vertical-align:top; font-size:.92rem}
+  tr:nth-child(even) td{background:var(--cielo)}
+  td.obj{font-weight:700; color:var(--azul-osc); white-space:nowrap}
+
+  /* ---------- PROCESO PASOS ---------- */
+  .proceso{display:flex; flex-direction:column; gap:0; margin:20px 0}
+  .paso{
+    display:flex; gap:16px; align-items:flex-start; padding:16px;
+    border-radius:14px; cursor:pointer; transition:.25s; border:2px solid transparent; background:var(--gris);
+    margin-bottom:10px;
+  }
+  .paso:hover{background:var(--cielo); border-color:var(--azul); transform:translateX(4px)}
+  .paso .num{
+    flex:0 0 46px; height:46px; border-radius:50%; background:var(--verde);
+    color:#fff; font-weight:700; font-size:1.3rem; display:flex; align-items:center; justify-content:center; box-shadow:var(--sombra);
+  }
+  .paso .cont h4{color:var(--azul-osc); font-size:1.1rem; margin-bottom:2px}
+  .paso .detalle{display:none; margin-top:8px; font-size:.92rem; color:#425}
+  .paso.abierto .detalle{display:block}
+  .paso.abierto{background:var(--cielo); border-color:var(--verde)}
+  .paso .flecha{margin-left:auto; color:var(--azul); font-weight:700; transition:.2s}
+  .paso.abierto .flecha{transform:rotate(90deg)}
+
+  /* ---------- QUIZ ---------- */
+  .quiz{background:linear-gradient(135deg,#f3e5f5,#e1f5fe); border-radius:16px; padding:22px; margin:20px 0; border:2px dashed var(--azul)}
+  .quiz .preg{font-weight:700; font-size:1.08rem; margin-bottom:12px; color:var(--azul-osc)}
+  .quiz .ops{display:grid; gap:10px}
+  .quiz button.op{
+    text-align:left; padding:12px 16px; border-radius:10px; border:2px solid #cdd8ea;
+    background:#fff; cursor:pointer; font-size:.98rem; font-family:inherit; transition:.15s; color:var(--texto);
+  }
+  .quiz button.op:hover{border-color:var(--azul); background:var(--cielo)}
+  .quiz button.op.bien{background:#c8f7c5; border-color:var(--verde-osc); font-weight:700}
+  .quiz button.op.mal{background:#ffd6d6; border-color:#e53935}
+  .quiz .feedback{margin-top:12px; font-weight:600; min-height:24px}
+
+  /* ---------- DRAG & DROP ORDENAR ---------- */
+  .juego-orden{background:#fff; border:2px solid var(--verde); border-radius:16px; padding:20px; margin:20px 0}
+  .fichas{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0}
+  .ficha{
+    padding:10px 16px; background:var(--verde); color:#fff; border-radius:10px; font-weight:700;
+    cursor:grab; box-shadow:var(--sombra); user-select:none; font-size:.95rem;
+  }
+  .ficha:active{cursor:grabbing}
+  .zonas{display:flex; flex-direction:column; gap:8px}
+  .zona{
+    border:2px dashed #b9c6dd; border-radius:10px; padding:10px 14px; min-height:48px;
+    display:flex; align-items:center; gap:10px; background:var(--gris); transition:.15s;
+  }
+  .zona.over{background:var(--cielo); border-color:var(--azul)}
+  .zona .n{flex:0 0 30px; height:30px; border-radius:50%; background:var(--azul); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700}
+  .zona.correcta{background:#c8f7c5; border-color:var(--verde-osc); border-style:solid}
+  .btn{
+    background:var(--azul); color:#fff; border:none; padding:11px 22px; border-radius:24px;
+    font-weight:700; cursor:pointer; font-size:1rem; font-family:inherit; box-shadow:var(--sombra); transition:.2s;
+  }
+  .btn:hover{background:var(--azul-osc); transform:translateY(-2px)}
+  .btn.verde{background:var(--verde-osc)}
+  .btn.verde:hover{background:#3d6b0e}
+
+  /* ---------- MEMORIA TÉCNICA ---------- */
+  .memoria-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0}
+  .mem-card{background:var(--cielo); border-radius:12px; padding:14px; border-top:4px solid var(--azul)}
+  .mem-card .ico{font-size:1.6rem}
+  .mem-card h4{color:var(--azul-osc); margin:6px 0 4px; font-size:1rem}
+  .mem-card p{font-size:.85rem; margin:0; color:#425}
+
+  /* ---------- RETO / PROYECTO ---------- */
+  .reto{background:linear-gradient(135deg,#fff3e0,#ffe0b2); border-radius:18px; padding:24px; margin:20px 0; border:2px solid var(--naranja)}
+  .reto h3{color:#e65100}
+  .checklist{list-style:none; margin:14px 0}
+  .checklist li{
+    display:flex; align-items:center; gap:12px; padding:10px 12px; background:#fff;
+    border-radius:10px; margin-bottom:8px; cursor:pointer; transition:.15s; font-weight:600;
+  }
+  .checklist li:hover{background:var(--amarillo)}
+  .checklist li .box{
+    flex:0 0 24px; height:24px; border:2px solid var(--naranja); border-radius:6px;
+    display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;
+  }
+  .checklist li.done{background:#e8f5e9; text-decoration:line-through; color:#789}
+  .checklist li.done .box{background:var(--verde-osc); border-color:var(--verde-osc)}
+
+  /* ---------- CONSTRUCTOR DE INVENTOS (Sección 6 · V2) ---------- */
+  .nivel-tit{font-weight:700; color:var(--azul-osc); margin:20px 0 8px; font-size:1.08rem}
+  .niveles{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .nivel-btn{
+    display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center;
+    padding:12px 8px; border-radius:12px; border:2px solid #cdd8ea; background:#fff;
+    cursor:pointer; font-weight:700; font-size:.98rem; font-family:inherit; color:var(--texto); transition:.15s;
+  }
+  .nivel-btn small{font-weight:400; font-size:.72rem; color:#667; line-height:1.2}
+  .nivel-btn:hover{border-color:var(--azul)}
+  .nivel-btn.activo{background:var(--azul); color:#fff; border-color:var(--azul)}
+  .nivel-btn.activo small{color:#eaf2fb}
+  .prob-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:10px 0}
+  .prob-card{
+    padding:12px 8px; border-radius:12px; border:2px solid #cdd8ea; background:var(--gris);
+    cursor:pointer; text-align:center; font-weight:600; font-size:.88rem; transition:.15s;
+  }
+  .prob-card:hover{border-color:var(--verde); background:var(--cielo)}
+  .prob-card.sel{border-color:var(--verde-osc); background:#c8f7c5}
+  .prob-card .e{font-size:1.7rem; display:block; margin-bottom:2px}
+  #miProblema{width:100%; padding:11px; border:2px solid var(--azul); border-radius:10px; font-family:inherit; font-size:.95rem; margin-top:8px; display:none}
+  .paso-form{background:var(--gris); border-radius:14px; padding:16px; margin-bottom:12px; border-left:5px solid var(--verde)}
+  .paso-form h4{color:var(--azul-osc); font-size:1.05rem; margin-bottom:2px}
+  .paso-form .guia{font-size:.9rem; color:#556; margin-bottom:8px}
+  .paso-form textarea{
+    width:100%; min-height:62px; padding:10px; border:2px solid #cdd8ea; border-radius:10px;
+    font-family:inherit; font-size:.95rem; resize:vertical;
+  }
+  .paso-form textarea:focus{border-color:var(--azul); outline:none}
+  .pista, .retox{display:none; margin-top:8px; padding:10px 12px; border-radius:10px; font-size:.9rem}
+  .pista{background:var(--amarillo); border-left:4px solid var(--naranja)}
+  .retox{background:#ede7f6; border-left:4px solid #7e57c2}
+  .pista.ver, .retox.ver{display:block}
+  .mini-btn{
+    background:none; border:1px dashed #99a; color:var(--azul-osc); border-radius:20px;
+    padding:5px 12px; font-size:.8rem; cursor:pointer; font-family:inherit; margin:8px 6px 0 0;
+  }
+  .mini-btn:hover{background:var(--cielo)}
+  .nombre-in{width:100%; padding:11px; border:2px solid var(--azul); border-radius:10px; font-family:inherit; font-size:.95rem; margin:14px 0 4px}
+  .memoria-doc{background:#fff; border:2px solid var(--azul); border-radius:14px; padding:22px; margin-top:16px; box-shadow:var(--sombra)}
+  .memoria-doc h3{color:var(--azul-osc); text-align:center; border-bottom:2px solid var(--cielo); padding-bottom:8px; margin-bottom:10px}
+  .memoria-doc .campo{margin:12px 0}
+  .memoria-doc .campo .et{font-weight:700; color:var(--verde-osc); display:block}
+  .memoria-doc .campo .val{white-space:pre-wrap; margin-top:2px}
+
+  /* ---------- FORMATO DIGITAL (Sección 6 · V3) ---------- */
+  .req-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0}
+  .req-card{background:var(--cielo); border-radius:12px; padding:14px; border-top:4px solid var(--azul); text-align:center}
+  .req-card .ico{font-size:1.8rem}
+  .req-card h4{color:var(--azul-osc); margin:6px 0 4px; font-size:.98rem}
+  .req-card p{font-size:.8rem; margin:0; color:#425}
+  .compara{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0}
+  .doc-mini{border-radius:10px; padding:14px; font-size:.78rem; box-shadow:var(--sombra); background:#fff}
+  .doc-mini.malo{border:2px solid #e53935}
+  .doc-mini.bueno{border:2px solid var(--verde-osc)}
+  .doc-mini .tag{display:inline-block; font-weight:700; font-size:.78rem; padding:3px 10px; border-radius:10px; margin-bottom:8px}
+  .doc-mini.malo .tag{background:#ffd6d6; color:#c62828}
+  .doc-mini.bueno .tag{background:#c8f7c5; color:var(--verde-osc)}
+  .doc-mini .linea{height:6px; background:#dbe3ef; border-radius:3px; margin:5px 0; width:100%}
+  .doc-mini.malo .linea.corta{width:55%}
+  .doc-mini.malo .linea:nth-child(3){width:80%}
+  .doc-mini.malo .linea:nth-child(5){width:65%}
+  .entrega-box{background:#fff; border:2px solid var(--verde-osc); border-radius:14px; padding:18px; margin-top:16px}
+  .entrega-box h4{color:var(--verde-osc); margin-bottom:6px}
+  .entrega-list{list-style:none; margin:10px 0}
+  .entrega-list li{display:flex; gap:10px; align-items:center; padding:9px 12px; background:var(--gris); border-radius:10px; margin-bottom:7px; cursor:pointer; font-weight:600; font-size:.9rem; border:2px solid transparent}
+  .entrega-list li:hover{border-color:var(--azul)}
+  .entrega-list li .box{flex:0 0 22px; height:22px; border:2px solid var(--verde-osc); border-radius:6px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:.8rem}
+  .entrega-list li.done{background:#e8f5e9; text-decoration:line-through; color:#789}
+  .entrega-list li.done .box{background:var(--verde-osc)}
+  @media(max-width:640px){.compara{grid-template-columns:1fr}}
+
+  /* ---------- EJEMPLO PORTABOTELLAS ---------- */
+  .timeline{position:relative; margin:20px 0; padding-left:34px}
+  .timeline::before{content:''; position:absolute; left:14px; top:6px; bottom:6px; width:3px; background:var(--azul)}
+  .tl-item{position:relative; margin-bottom:16px}
+  .tl-item::before{content:''; position:absolute; left:-27px; top:4px; width:16px; height:16px; border-radius:50%; background:var(--verde); border:3px solid #fff; box-shadow:0 0 0 2px var(--verde)}
+  .tl-item h4{color:var(--azul-osc); font-size:1.02rem}
+  .tl-item p{font-size:.92rem; margin:2px 0 0}
+
+  /* ---------- MODAL FINAL ---------- */
+  .final{background:linear-gradient(135deg,var(--verde),var(--verde-osc)); color:#fff; text-align:center; border-radius:18px; padding:30px; margin-top:24px; box-shadow:var(--sombra)}
+  .final h2{color:#fff; border:none; justify-content:center}
+  .medalla{font-size:3.4rem; display:block; margin-bottom:8px}
+  .final .marcador{display:flex; gap:22px; justify-content:center; align-items:baseline; margin:14px 0 6px; flex-wrap:wrap}
+  .final .mk-num{font-size:2rem; font-weight:800}
+  .final .mk-num small{font-size:1rem; font-weight:600; opacity:.85}
+  .final .mk-pct{font-size:2.4rem; font-weight:800; background:rgba(255,255,255,.22); padding:4px 20px; border-radius:16px}
+  .final .nivel-final{font-size:1.15rem; margin-top:6px}
+  .final .msg-final{margin-top:8px; font-size:1rem; opacity:.95; max-width:520px; margin-left:auto; margin-right:auto}
+  .final .legend{margin:18px auto 0; max-width:440px; text-align:left; background:rgba(255,255,255,.15); border-radius:12px; padding:10px 18px}
+  .final .legend summary{cursor:pointer; font-weight:700}
+  .final .legend ul{list-style:none; margin:10px 0 0; padding:0}
+  .final .legend li{padding:3px 0}
+
+  footer{text-align:center; padding:24px; color:#889; font-size:.85rem}
+
+  @media(max-width:640px){
+    .cajas{grid-template-columns:1fr} .caja.tecno{grid-column:1}
+    .hero h1{font-size:1.6rem}
+    nav.pills{top:52px}
+  }
+  .toast{
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(120px);
+    background:var(--verde-osc); color:#fff; padding:12px 24px; border-radius:30px; font-weight:700;
+    box-shadow:var(--sombra); z-index:200; transition:.4s; opacity:0;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0); opacity:1}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="marca">⚙️ Tecnología y Proceso Tecnológico</div>
+  <div class="puntos-box">⭐ <span id="puntos">0</span>/<span id="puntosMax">174</span> · <span id="nivelActual">🌱 Aprendiz</span></div>
+  <div class="barra-prog"><span id="prog"></span></div>
+</header>
+
+<nav class="pills">
+  <a href="#s1">🌐 ¿Qué es?</a>
+  <a href="#s2">🔬 Ciencia vs Técnica</a>
+  <a href="#s3">🛠️ El Proceso</a>
+  <a href="#s4">📔 Memoria Técnica</a>
+  <a href="#s5">🚲 Ejemplo real</a>
+  <a href="#sfmt">🖥️ Bien presentada</a>
+  <a href="#s6">🚀 Tu Reto</a>
+</nav>
+
+<main>
+
+  <div class="hero">
+    <div class="emojis">💡🔧🤖🚀</div>
+    <h1>Tecnología y Proceso Tecnológico</h1>
+    <p>Todo lo que usas cada día —tu móvil, tus zapatillas, un videojuego— empezó siendo solo una idea. Descubre cómo se inventan las cosas... ¡y aprende a inventar tú!</p>
+    <span class="curso">2º ESO · Tecnología y Digitalización</span>
+  </div>
+
+  <!-- ============ SECCIÓN 1 ============ -->
+  <section class="bloque" id="s1">
+    <h2>🌐 1. ¿Qué es la Tecnología?</h2>
+    <p>La tecnología es <span class="destacar">todo lo que el ser humano crea para resolver problemas</span> o hacer la vida más fácil. Para crear algo necesitamos dos cosas: lo que <strong>sabemos</strong> (conocimientos) y lo que <strong>sabemos hacer</strong> (habilidades).</p>
+
+    <div class="cajas">
+      <div class="caja ciencia">
+        <span class="ico">📚</span>
+        <h4>Conocimientos</h4>
+        <p>La <strong>ciencia</strong> explica: ¿por qué y cómo funciona el mundo?</p>
+      </div>
+      <div class="caja tecnica">
+        <span class="ico">🔧</span>
+        <h4>Habilidades</h4>
+        <p>La <strong>técnica</strong> aplica: ¿cómo hago algo útil con lo que sé?</p>
+      </div>
+      <div class="igual">⬇️ juntas forman ⬇️</div>
+      <div class="caja tecno">
+        <span class="ico">🤖</span>
+        <h4>TECNOLOGÍA</h4>
+        <p>Conocimientos + Habilidades = objetos y soluciones útiles</p>
+      </div>
+    </div>
+
+    <div class="curiosidad">
+      <div class="tit">🤯 ¿Sabías que...?</div>
+      La palabra <strong>"tecnología"</strong> viene del griego <em>tékhne</em> (arte, oficio) y <em>logía</em> (estudio). ¡Literalmente significa "el estudio de cómo hacer las cosas"! Y ya la usaban los antiguos griegos hace más de 2.000 años. 🏛️
+    </div>
+  </section>
+
+  <!-- ============ SECCIÓN 2 ============ -->
+  <section class="bloque" id="s2">
+    <h2>🔬 2. ¿Tecnología = Ciencia? ¡NO!</h2>
+    <p>Es un error muy común pensar que la tecnología es una ciencia. Se parecen mucho, pero no son lo mismo:</p>
+
+    <div class="cajas">
+      <div class="caja ciencia">
+        <span class="ico">🍎</span>
+        <h4>La CIENCIA entiende</h4>
+        <p>Estudia por qué cae una manzana o cómo se mueve un planeta.</p>
+      </div>
+      <div class="caja tecnica">
+        <span class="ico">💡</span>
+        <h4>La TECNOLOGÍA crea</h4>
+        <p>Usa ese saber para inventar cosas: conocemos la electricidad → creamos la bombilla.</p>
+      </div>
+    </div>
+
+    <div class="curiosidad">
+      <div class="tit">💬 En una frase</div>
+      <strong>La ciencia descubre lo que ya existe; la tecnología crea lo que no existía.</strong>
+    </div>
+
+    <h3>Mira estos ejemplos que conoces 👇</h3>
+    <div class="tabla-wrap">
+      <table>
+        <tr><th>Objeto</th><th>📚 Conocimientos (Ciencia)</th><th>🔧 Habilidades (Técnica)</th></tr>
+        <tr><td class="obj">🚲 Bicicleta</td><td>Física del movimiento y el equilibrio, fricción, materiales ligeros y resistentes.</td><td>Montar ruedas y engranajes, soldar el cuadro, ajustar frenos y cambios.</td></tr>
+        <tr><td class="obj">🎮 Videojuego</td><td>Matemáticas para programar, algoritmos y lógica, psicología del jugador.</td><td>Programar en código, diseñar gráficos y música, probar y corregir errores.</td></tr>
+        <tr><td class="obj">🤖 Robot</td><td>Electrónica (circuitos, sensores, motores), matemáticas, física del movimiento.</td><td>Montar y soldar piezas, escribir el programa de control, calibrar movimientos.</td></tr>
+        <tr><td class="obj">🎒 Mochila con ruedas</td><td>Física para rodar y soportar peso, resistencia de materiales, ergonomía.</td><td>Coser y ensamblar, colocar ruedas y asa retráctil, probar con peso y mejorar.</td></tr>
+      </table>
+    </div>
+
+    <div class="quiz" data-correcta="1">
+      <div class="preg">🧠 Pon a prueba lo que sabes: ¿Cuál de estas frases es correcta?</div>
+      <div class="ops">
+        <button class="op">La tecnología solo la usan los científicos en laboratorios.</button>
+        <button class="op">La tecnología usa el conocimiento de la ciencia para crear soluciones útiles.</button>
+        <button class="op">Ciencia y tecnología son exactamente lo mismo.</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECCIÓN 3 ============ -->
+  <section class="bloque" id="s3">
+    <h2>🛠️ 3. El Proceso Tecnológico</h2>
+    <p>Todo objeto nace de una <span class="destacar">necesidad</span>. Para crearlo seguimos un método ordenado: el <strong>Proceso Tecnológico</strong> (o Método de Proyectos). Son 6 pasos que van de la NECESIDAD a la SOLUCIÓN.</p>
+    <p style="text-align:center; font-weight:700; color:var(--azul)">👇 Toca cada paso para descubrir qué se hace en él</p>
+
+    <div class="proceso" id="proceso">
+      <div class="paso" data-p="1">
+        <div class="num">1</div>
+        <div class="cont"><h4>🔍 Detectar la necesidad</h4>
+          <div class="detalle">Surge un problema o algo que nos falta. <em>Ejemplo: "No tengo dónde poner el móvil mientras estudio".</em></div>
+        </div><div class="flecha">▶</div>
+      </div>
+      <div class="paso" data-p="2">
+        <div class="num">2</div>
+        <div class="cont"><h4>🌐 Buscar información</h4>
+          <div class="detalle">Investigamos cómo se ha resuelto antes. Miramos ejemplos, vídeos, ideas... y decidimos.</div>
+        </div><div class="flecha">▶</div>
+      </div>
+      <div class="paso" data-p="3">
+        <div class="num">3</div>
+        <div class="cont"><h4>✏️ Diseñar</h4>
+          <div class="detalle">Dibujamos varias ideas (bocetos) y elegimos la mejor. Hacemos un plano con medidas.</div>
+        </div><div class="flecha">▶</div>
+      </div>
+      <div class="paso" data-p="4">
+        <div class="num">4</div>
+        <div class="cont"><h4>📋 Planificar</h4>
+          <div class="detalle">Organizamos los materiales, las herramientas y el orden de los pasos para construirlo.</div>
+        </div><div class="flecha">▶</div>
+      </div>
+      <div class="paso" data-p="5">
+        <div class="num">5</div>
+        <div class="cont"><h4>🔨 Construir</h4>
+          <div class="detalle">¡Manos a la obra! Fabricamos el objeto paso a paso, según lo planificado.</div>
+        </div><div class="flecha">▶</div>
+      </div>
+      <div class="paso" data-p="6">
+        <div class="num">6</div>
+        <div class="cont"><h4>✅ Comprobar y mejorar</h4>
+          <div class="detalle">Probamos si funciona. ¿Se puede mejorar? Corregimos y volvemos a probar. 🔁</div>
+        </div><div class="flecha">▶</div>
+      </div>
+    </div>
+
+    <div class="curiosidad">
+      <div class="tit">🔁 ¡Es un ciclo, no una línea recta!</div>
+      Si al comprobar algo falla, no pasa nada: volvemos atrás, mejoramos el diseño y probamos otra vez. Los mejores inventos salieron tras <strong>muchos intentos fallidos</strong>. Thomas Edison probó más de 1.000 veces antes de que su bombilla funcionara. 💡
+    </div>
+
+    <!-- JUEGO ORDENAR -->
+    <div class="juego-orden">
+      <h3>🎯 Reto: ¡Ordena el proceso!</h3>
+      <p>Arrastra cada paso a su posición correcta (del 1 al 6). Cuando lo tengas, pulsa <strong>Comprobar</strong>.</p>
+      <div class="fichas" id="fichas"></div>
+      <div class="zonas" id="zonas"></div>
+      <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap">
+        <button class="btn verde" onclick="comprobarOrden()">Comprobar ✔️</button>
+        <button class="btn" onclick="resetOrden()" style="background:#7a8aa0">Reiniciar 🔄</button>
+      </div>
+      <div class="feedback" id="fbOrden" style="font-weight:700; margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECCIÓN 4 ============ -->
+  <section class="bloque" id="s4">
+    <h2>📔 4. La Memoria Técnica</h2>
+    <p>Es el <span class="destacar">cuaderno del proyecto</span>: explica <strong>qué</strong> hicimos, <strong>cómo</strong> lo hicimos y <strong>por qué</strong> lo hicimos así. Sirve para que cualquiera pueda entender y repetir tu invento.</p>
+
+    <div class="memoria-grid">
+      <div class="mem-card"><span class="ico">🧠</span><h4>1. Idea</h4><p>Qué queremos hacer, posibles soluciones y por qué elegimos la mejor.</p></div>
+      <div class="mem-card"><span class="ico">📐</span><h4>2. Planos</h4><p>Dibujos y esquemas con medidas para que se entienda el invento.</p></div>
+      <div class="mem-card"><span class="ico">📅</span><h4>3. Planificación</h4><p>Lista de materiales, herramientas, pasos en orden y tiempo estimado.</p></div>
+      <div class="mem-card"><span class="ico">💰</span><h4>4. Presupuesto</h4><p>Cuánto costará hacerlo.</p></div>
+      <div class="mem-card"><span class="ico">🔨</span><h4>5. Construcción</h4><p>Fotos de las fases en orden y del producto final.</p></div>
+      <div class="mem-card"><span class="ico">🔍</span><h4>6. Observaciones</h4><p>¿Funciona? ¿Cómo mejorarlo? ¿Qué problemas encontré?</p></div>
+    </div>
+  </section>
+
+  <!-- ============ SECCIÓN 5 ============ -->
+  <section class="bloque" id="s5">
+    <h2>🚲 5. Ejemplo real: un portabotellas para la bici</h2>
+    <p>Vamos a aplicar los 6 pasos a un invento sencillo 🚲🥤:</p>
+
+    <div class="timeline">
+      <div class="tl-item"><h4>1. Necesidad</h4><p>No tengo dónde llevar mi botella de agua en la bici.</p></div>
+      <div class="tl-item"><h4>2. Buscar información</h4><p>Miro ejemplos en internet y, entre esas ideas y las mías, decido.</p></div>
+      <div class="tl-item"><h4>3. Diseñar (planos)</h4><p>Hago un dibujo sencillo y claro con medidas.</p></div>
+      <div class="tl-item"><h4>4. Planificar</h4><p>Necesito plástico, tornillos y destornillador. Ordeno los pasos a seguir.</p></div>
+      <div class="tl-item"><h4>5. Presupuesto</h4><p>Calculo lo que cuesta y decido si compensa hacerlo.</p></div>
+      <div class="tl-item"><h4>6. Construir</h4><p>Lo fabrico paso a paso según lo planificado.</p></div>
+      <div class="tl-item"><h4>7. Comprobar</h4><p>Pruebo si aguanta la botella. Y me pregunto: ¿podría mejorarlo? 🔁</p></div>
+    </div>
+
+    <div class="quiz" data-correcta="2">
+      <div class="preg">🧠 En el ejemplo, ¿qué paso viene JUSTO ANTES de construir?</div>
+      <div class="ops">
+        <button class="op">Detectar la necesidad</button>
+        <button class="op">Comprobar el resultado</button>
+        <button class="op">Planificar y hacer el presupuesto</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECCIÓN 6: FORMATO DIGITAL DE LA MEMORIA (V3) ============ -->
+  <section class="bloque" id="sfmt">
+    <h2>🖥️ 6. La Memoria bien presentada</h2>
+    <p>La Memoria Técnica es un <span class="destacar">documento digital</span> que el grupo crea y entrega en cada proyecto. No basta con escribir el contenido: también hay que <strong>presentarlo bien</strong>, como un profesional. Estos son los 6 requisitos de formato que debe cumplir:</p>
+
+    <div class="req-grid">
+      <div class="req-card"><span class="ico">📑</span><h4>Encabezado y pie</h4><p>Con el título del proyecto y el número de página.</p></div>
+      <div class="req-card"><span class="ico">🔤</span><h4>Arial 12 (u 11)</h4><p>La misma letra y tamaño en todo el documento.</p></div>
+      <div class="req-card"><span class="ico">📐</span><h4>Párrafos justificados</h4><p>Alineados a los dos márgenes, no "en bandera".</p></div>
+      <div class="req-card"><span class="ico">🔗</span><h4>Índice direccionable</h4><p>Al hacer clic te lleva directo a cada apartado.</p></div>
+      <div class="req-card"><span class="ico">📄</span><h4>Entregar en PDF</h4><p>Siempre en PDF, nunca el archivo editable.</p></div>
+      <div class="req-card"><span class="ico">🏷️</span><h4>Nombre adecuado</h4><p>Nada de "sin título" ni "documento1".</p></div>
+    </div>
+
+    <h3>👀 ¿Notas la diferencia?</h3>
+    <div class="compara">
+      <div class="doc-mini malo">
+        <span class="tag">✗ Mal presentada</span>
+        <div class="linea corta"></div><div class="linea"></div><div class="linea"></div><div class="linea"></div><div class="linea"></div>
+        <p style="margin-top:8px">Sin numerar, letras distintas, texto "en bandera" y guardada como <em>documento1</em>.</p>
+      </div>
+      <div class="doc-mini bueno">
+        <span class="tag">✓ Bien presentada</span>
+        <div class="linea"></div><div class="linea"></div><div class="linea"></div><div class="linea"></div><div class="linea"></div>
+        <p style="margin-top:8px">Arial 12, justificada, con índice, encabezado, pie con página y en PDF.</p>
+      </div>
+    </div>
+
+    <div class="curiosidad">
+      <div class="tit">💡 ¿Qué es un "índice direccionable"?</div>
+      Es un índice donde cada apartado es un <strong>enlace</strong>: haces clic en "3. Diseño" y el documento salta a esa página automáticamente. En Word o Documentos de Google se crea solo aplicando los <em>estilos de título</em> a cada apartado. ✨
+    </div>
+
+    <div class="quiz" data-correcta="2">
+      <div class="preg">🧠 ¿Cuál es un buen nombre para el archivo de tu memoria?</div>
+      <div class="ops">
+        <button class="op">documento1.docx</button>
+        <button class="op">sin título.pdf</button>
+        <button class="op">Memoria_Portabotellas_Grupo3.pdf</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz" data-correcta="1">
+      <div class="preg">🧠 ¿Cómo deben ir los párrafos de una memoria técnica?</div>
+      <div class="ops">
+        <button class="op">Centrados en la página.</button>
+        <button class="op">Justificados a los dos márgenes.</button>
+        <button class="op">Como salga, da igual.</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECCIÓN 7: CONSTRUCTOR DE INVENTOS ============ -->
+  <section class="bloque" id="s6">
+    <h2>🚀 7. ¡Conviértete en inventor/a!</h2>
+    <p>Ahora vas a <span class="destacar">crear tu propio invento</span> aplicando los 6 pasos del proceso tecnológico. Escribe tus ideas en cada paso y, al terminar, obtendrás tu propia <strong>Memoria Técnica</strong> lista para descargar y entregar. 📥</p>
+
+    <p class="nivel-tit">1️⃣ Elige cómo quieres trabajar</p>
+    <div class="niveles">
+      <button class="nivel-btn" data-nivel="apoyo">🌱 Con ayuda<small>Verás pistas y frases para empezar</small></button>
+      <button class="nivel-btn activo" data-nivel="estandar">🚀 Yo solo/a<small>Escribo mis propias respuestas</small></button>
+      <button class="nivel-btn" data-nivel="reto">🏆 Reto máximo<small>Con desafíos extra en cada paso</small></button>
+    </div>
+
+    <p class="nivel-tit">2️⃣ ¿Qué problema quieres resolver?</p>
+    <div class="prob-grid" id="probGrid">
+      <div class="prob-card" data-prob="Mi móvil siempre se cae de la mesa"><span class="e">📱</span>El móvil se cae</div>
+      <div class="prob-card" data-prob="Los cascos se me enredan dentro de la mochila"><span class="e">🎧</span>Cascos enredados</div>
+      <div class="prob-card" data-prob="Mi mochila pesa demasiado y me duele la espalda"><span class="e">🎒</span>Mochila pesada</div>
+      <div class="prob-card" data-prob="Se me olvida regar las plantas y se secan"><span class="e">🪴</span>Plantas secas</div>
+      <div class="prob-card" data-prob="Pierdo las llaves y no las encuentro"><span class="e">🔑</span>Pierdo las llaves</div>
+      <div class="prob-card" data-prob="__custom"><span class="e">💡</span>¡Mi propia idea!</div>
+    </div>
+    <input id="miProblema" placeholder="Escribe aquí el problema que quieres resolver...">
+
+    <p class="nivel-tit">3️⃣ Resuelve los 6 pasos con tus ideas</p>
+    <div id="pasosForm">
+
+      <div class="paso-form" data-paso="necesidad">
+        <h4>1️⃣ La necesidad</h4>
+        <div class="guia">Describe el problema con tus palabras y di a quién le afecta.</div>
+        <textarea data-campo="necesidad" placeholder="Escribe aquí tu respuesta..."></textarea>
+        <button class="mini-btn btn-pista">💡 Ver pista</button>
+        <button class="mini-btn btn-reto">🏆 Reto extra</button>
+        <div class="pista">Puedes empezar así: <em>«El problema es que… y le ocurre sobre todo a…».</em></div>
+        <div class="retox">🏆 ¿A cuántas personas crees que les pasa lo mismo? ¿Es un problema grande o pequeño? ¿Por qué nadie lo ha resuelto aún?</div>
+      </div>
+
+      <div class="paso-form" data-paso="informacion">
+        <h4>2️⃣ Buscar información</h4>
+        <div class="guia">¿Existe ya algo parecido? ¿Qué le mejorarías tú?</div>
+        <textarea data-campo="informacion" placeholder="Escribe aquí tu respuesta..."></textarea>
+        <button class="mini-btn btn-pista">💡 Ver pista</button>
+        <button class="mini-btn btn-reto">🏆 Reto extra</button>
+        <div class="pista">Puedes empezar así: <em>«He visto que existe… pero yo lo mejoraría haciendo…».</em></div>
+        <div class="retox">🏆 Escribe 2 fuentes fiables donde buscarías información (una web, un libro, una persona experta…) y por qué te fías de ellas.</div>
+      </div>
+
+      <div class="paso-form" data-paso="diseno">
+        <h4>3️⃣ Diseñar</h4>
+        <div class="guia">Explica tu idea: qué forma tiene y de qué partes se compone. ¡Puedes dibujarla en papel también!</div>
+        <textarea data-campo="diseno" placeholder="Escribe aquí tu respuesta..."></textarea>
+        <button class="mini-btn btn-pista">💡 Ver pista</button>
+        <button class="mini-btn btn-reto">🏆 Reto extra</button>
+        <div class="pista">Puedes empezar así: <em>«Mi invento tiene forma de… y sus partes principales son…».</em></div>
+        <div class="retox">🏆 Inventa 2 diseños diferentes y explica por qué eliges uno en lugar del otro (ventajas e inconvenientes).</div>
+      </div>
+
+      <div class="paso-form" data-paso="planificacion">
+        <h4>4️⃣ Planificar</h4>
+        <div class="guia">¿Qué materiales y herramientas necesitas? ¿En qué orden lo construirías?</div>
+        <textarea data-campo="planificacion" placeholder="Escribe aquí tu respuesta..."></textarea>
+        <button class="mini-btn btn-pista">💡 Ver pista</button>
+        <button class="mini-btn btn-reto">🏆 Reto extra</button>
+        <div class="pista">Puedes empezar así: <em>«Necesito estos materiales:… Primero…, después…, por último…».</em></div>
+        <div class="retox">🏆 Ordena los pasos de construcción y calcula cuánto tiempo llevaría cada uno. ¿Cuál es el más difícil?</div>
+      </div>
+
+      <div class="paso-form" data-paso="presupuesto">
+        <h4>5️⃣ Presupuesto</h4>
+        <div class="guia">¿Cuánto costaría hacerlo, más o menos?</div>
+        <textarea data-campo="presupuesto" placeholder="Escribe aquí tu respuesta..."></textarea>
+        <button class="mini-btn btn-pista">💡 Ver pista</button>
+        <button class="mini-btn btn-reto">🏆 Reto extra</button>
+        <div class="pista">Puedes empezar así: <em>«Los materiales costarían unos ___ € en total».</em></div>
+        <div class="retox">🏆 ¿Podrías usar materiales reciclados para que cueste menos y contamine menos? ♻️ Explica cómo.</div>
+      </div>
+
+      <div class="paso-form" data-paso="comprobacion">
+        <h4>6️⃣ Construir y comprobar</h4>
+        <div class="guia">¿Cómo sabrías si tu invento funciona? ¿Cómo lo mejorarías si algo falla?</div>
+        <textarea data-campo="comprobacion" placeholder="Escribe aquí tu respuesta..."></textarea>
+        <button class="mini-btn btn-pista">💡 Ver pista</button>
+        <button class="mini-btn btn-reto">🏆 Reto extra</button>
+        <div class="pista">Puedes empezar así: <em>«Para comprobar que funciona haría… Si fallara, lo mejoraría…».</em></div>
+        <div class="retox">🏆 Diseña una prueba concreta para comprobar si tu invento aguanta o funciona (por ejemplo: "le pongo 2 kg y miro si se rompe").</div>
+      </div>
+
+    </div>
+
+    <input class="nombre-in" id="proyectoNombre" placeholder="🏷️ Nombre de tu invento (p. ej. Portabotellas para la bici)">
+    <input class="nombre-in" id="alumnoNombre" placeholder="✍️ Tu nombre / grupo y curso (aparecerá en la Memoria)">
+    <div style="display:flex; gap:10px; flex-wrap:wrap">
+      <button class="btn verde" onclick="generarMemoria()">📄 Crear mi Memoria Técnica</button>
+      <button class="btn" onclick="guardarPDF()">🖨️ Guardar como PDF</button>
+      <button class="btn" style="background:#7a8aa0" onclick="descargarMemoria()">📥 Descargar editable</button>
+    </div>
+    <div id="memoriaOut"></div>
+
+    <div class="entrega-box">
+      <h4>✅ Antes de entregar, comprueba el formato</h4>
+      <p style="font-size:.9rem; margin-bottom:6px">Tu documento generado ya sale con Arial 12, párrafos justificados, índice direccionable, encabezado y pie con paginación. Al pulsar <strong>Guardar como PDF</strong> recuerda:</p>
+      <ul class="entrega-list" id="entregaList">
+        <li><span class="box"></span>He puesto un <strong>nombre de proyecto</strong> (no "sin título").</li>
+        <li><span class="box"></span>En el diálogo de impresión elijo <strong>"Guardar como PDF"</strong> como destino.</li>
+        <li><span class="box"></span>Compruebo que aparece la <strong>numeración de páginas</strong> en el pie.</li>
+        <li><span class="box"></span>Reviso que el <strong>índice</strong> lleva a cada apartado al hacer clic.</li>
+        <li><span class="box"></span>Guardo el archivo con un <strong>nombre claro</strong>, p. ej. <em>Memoria_MiInvento_Grupo.pdf</em></li>
+      </ul>
+    </div>
+
+    <div style="text-align:center; margin-top:18px">
+      <a class="btn verde" href="rubrica-memoria-tecnica.html" target="_blank" rel="noopener" style="text-decoration:none; display:inline-block">📋 Evaluar mi Memoria con la rúbrica</a>
+    </div>
+
+    <div class="curiosidad">
+      <div class="tit">🌍 Piensa en verde</div>
+      Los mejores inventos de hoy también cuidan el planeta. ¿Tu solución podría usar materiales reciclados o gastar menos energía? Eso se llama <strong>tecnología sostenible</strong>. ♻️
+    </div>
+  </section>
+
+  <div class="final">
+    <span class="medalla" id="medallaFinal">🌱</span>
+    <h2>Tu resultado</h2>
+    <p>Has recorrido el tema: qué es la tecnología, en qué se diferencia de la ciencia y los 6 pasos del proceso tecnológico.</p>
+    <div class="marcador">
+      <div class="mk-num"><span id="puntosFinal">0</span> <small>/ <span id="puntosMax2">174</span> pts</small></div>
+      <div class="mk-pct"><span id="pctFinal">0</span>%</div>
+    </div>
+    <div class="nivel-final">Nivel alcanzado: <strong id="nivelFinal">🌱 Aprendiz</strong></div>
+    <p id="msgFinal" class="msg-final">¡Explora y juega para subir de nivel!</p>
+    <details class="legend">
+      <summary>📊 ¿Qué niveles hay? (máximo: 174 puntos)</summary>
+      <ul>
+        <li>🌱 <b>Aprendiz</b> · menos del 40%</li>
+        <li>🔧 <b>Técnico/a</b> · del 40% al 64%</li>
+        <li>💡 <b>Inventor/a</b> · del 65% al 84%</li>
+        <li>🏆 <b>Ingeniero/a</b> · 85% o más</li>
+      </ul>
+      <p style="font-size:.85rem; opacity:.92; margin-top:8px">Ganas puntos: explorando los 6 pasos, acertando los 4 quizzes, ordenando el proceso, creando tu Memoria completa, guardándola en PDF y repasando la lista de entrega.</p>
+    </details>
+  </div>
+
+</main>
+
+<footer>
+  Recurso educativo · Tecnología y Digitalización · 2º ESO · Susana Oubiña Falcón
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- PUNTOS Y PROGRESO ---------- */
+let puntos = 0;
+const acciones = new Set(); // evita puntuar dos veces lo mismo
+
+/* Puntuación máxima alcanzable (suma de todas las acciones):
+   6 pasos ×2 =12 · 4 quizzes ×15 =60 · ordenar 25 · elegir nivel 3 ·
+   elegir problema 4 · Memoria completa 25 · descargar 8 · PDF 12 ·
+   lista de entrega 15 · leer hasta el final 10  →  TOTAL 174 */
+const MAX_PUNTOS = 174;
+
+const NIVELES = [
+  {min:85, emoji:'🏆', nombre:'Ingeniero/a', msg:'¡Nivel experto! Has aprovechado casi todo el tema. 🏆'},
+  {min:65, emoji:'💡', nombre:'Inventor/a',  msg:'¡Muy bien! Dominas el proceso tecnológico; te falta poco para el máximo.'},
+  {min:40, emoji:'🔧', nombre:'Técnico/a',   msg:'¡Buen ritmo! Acierta los quizzes y ordena el proceso para seguir subiendo.'},
+  {min:0,  emoji:'🌱', nombre:'Aprendiz',    msg:'Estás empezando. ¡Explora las secciones y juega para subir de nivel!'}
+];
+function pct(){ return Math.round(puntos/MAX_PUNTOS*100); }
+function nivelDe(p){ return NIVELES.find(n=> p>=n.min); }
+
+function addPuntos(n, id, msg){
+  if(acciones.has(id)) return;
+  acciones.add(id);
+  const nivelAntes = nivelDe(pct()).nombre;
+  puntos = Math.min(MAX_PUNTOS, puntos + n);
+  render();
+  const nivelAhora = nivelDe(pct());
+  if(nivelAhora.nombre !== nivelAntes) toast('¡Subes a nivel '+nivelAhora.emoji+' '+nivelAhora.nombre+'!');
+  else if(msg) toast(msg);
+}
+function toast(txt){
+  const t = document.getElementById('toast');
+  t.textContent = txt; t.classList.add('show');
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+function setTxt(id, v){ const el=document.getElementById(id); if(el) el.textContent = v; }
+function render(){
+  const p = pct();
+  const niv = nivelDe(p);
+  setTxt('puntos', puntos);
+  setTxt('nivelActual', niv.emoji+' '+niv.nombre);
+  const prog = document.getElementById('prog'); if(prog) prog.style.width = p + '%';
+  setTxt('puntosFinal', puntos);
+  setTxt('pctFinal', p);
+  setTxt('nivelFinal', niv.emoji+' '+niv.nombre);
+  setTxt('msgFinal', niv.msg);
+  setTxt('medallaFinal', niv.emoji);
+}
+// Inicializar máximos y estado
+setTxt('puntosMax', MAX_PUNTOS);
+setTxt('puntosMax2', MAX_PUNTOS);
+render();
+
+/* ---------- ACORDEÓN PASOS ---------- */
+document.querySelectorAll('#proceso .paso').forEach(p=>{
+  p.addEventListener('click', ()=>{
+    p.classList.toggle('abierto');
+    addPuntos(2, 'paso'+p.dataset.p, null);
+  });
+});
+
+/* ---------- QUIZZES ---------- */
+document.querySelectorAll('.quiz').forEach((q, qi)=>{
+  const correcta = parseInt(q.dataset.correcta);
+  const ops = q.querySelectorAll('.op');
+  const fb = q.querySelector('.feedback');
+  ops.forEach((op, i)=>{
+    op.addEventListener('click', ()=>{
+      if(q.dataset.resuelto) return;
+      if(i === correcta){
+        op.classList.add('bien');
+        fb.textContent = '✅ ¡Correcto! Muy bien.';
+        fb.style.color = 'var(--verde-osc)';
+        addPuntos(15, 'quiz'+qi, '¡+15 puntos! 🎉');
+      } else {
+        op.classList.add('mal');
+        ops[correcta].classList.add('bien');
+        fb.textContent = '❌ Casi. La respuesta correcta está en verde.';
+        fb.style.color = '#c62828';
+        addPuntos(5, 'quiz'+qi, '+5 por intentarlo 💪');
+      }
+      q.dataset.resuelto = '1';
+    });
+  });
+});
+
+/* ---------- CONSTRUCTOR DE INVENTOS (V2) ---------- */
+// Selector de nivel: auto-revela pistas y/o retos
+document.querySelectorAll('.nivel-btn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.nivel-btn').forEach(x=>x.classList.remove('activo'));
+    b.classList.add('activo');
+    const nivel = b.dataset.nivel;
+    document.querySelectorAll('.pista').forEach(p=> p.classList.toggle('ver', nivel==='apoyo' || nivel==='reto'));
+    document.querySelectorAll('.retox').forEach(r=> r.classList.toggle('ver', nivel==='reto'));
+    addPuntos(3, 'nivelElegido', null);
+  });
+});
+// Botones individuales de pista / reto (accesibles siempre)
+document.querySelectorAll('.btn-pista').forEach(btn=>{
+  btn.addEventListener('click', ()=> btn.closest('.paso-form').querySelector('.pista').classList.toggle('ver'));
+});
+document.querySelectorAll('.btn-reto').forEach(btn=>{
+  btn.addEventListener('click', ()=> btn.closest('.paso-form').querySelector('.retox').classList.toggle('ver'));
+});
+// Selección de problema
+let problemaSel = '';
+document.querySelectorAll('#probGrid .prob-card').forEach(c=>{
+  c.addEventListener('click', ()=>{
+    document.querySelectorAll('#probGrid .prob-card').forEach(x=>x.classList.remove('sel'));
+    c.classList.add('sel');
+    const mi = document.getElementById('miProblema');
+    if(c.dataset.prob === '__custom'){
+      mi.style.display='block'; mi.focus(); problemaSel='';
+    } else {
+      mi.style.display='none'; problemaSel = c.dataset.prob;
+    }
+    addPuntos(4, 'probElegido', null);
+  });
+});
+
+const ETIQUETAS = {
+  necesidad:'1. La necesidad (el problema)',
+  informacion:'2. Buscar información',
+  diseno:'3. Diseño de la solución',
+  planificacion:'4. Planificación (materiales y pasos)',
+  presupuesto:'5. Presupuesto',
+  comprobacion:'6. Construcción y comprobación'
+};
+let ultimaMemoria = null; // {nombre, problema, campos}
+
+function recogerDatos(){
+  const miInput = document.getElementById('miProblema');
+  const problema = (miInput.style.display==='block' && miInput.value.trim()) ? miInput.value.trim() : problemaSel;
+  const campos = {};
+  document.querySelectorAll('#pasosForm textarea').forEach(t=> campos[t.dataset.campo] = t.value.trim());
+  const nombre = document.getElementById('alumnoNombre').value.trim() || 'Alumno/a';
+  const proyecto = document.getElementById('proyectoNombre').value.trim() || 'Mi invento';
+  return {nombre, proyecto, problema, campos};
+}
+
+function generarMemoria(){
+  const d = recogerDatos();
+  const out = document.getElementById('memoriaOut');
+  if(!d.problema){
+    out.innerHTML = '<p style="color:#c62828; font-weight:700; margin-top:12px">⚠️ Primero elige o escribe el problema que quieres resolver (paso 2).</p>';
+    return;
+  }
+  const rellenos = Object.values(d.campos).filter(v=>v.length>0).length;
+  if(rellenos === 0){
+    out.innerHTML = '<p style="color:#c62828; font-weight:700; margin-top:12px">⚠️ Escribe al menos un paso antes de crear la Memoria.</p>';
+    return;
+  }
+  let html = '<div class="memoria-doc"><h3>📔 Memoria Técnica</h3>';
+  html += '<div class="campo"><span class="et">👤 Autor/a</span><div class="val">'+esc(d.nombre)+'</div></div>';
+  html += '<div class="campo"><span class="et">🎯 Invento para resolver</span><div class="val">'+esc(d.problema)+'</div></div>';
+  for(const k in ETIQUETAS){
+    const v = d.campos[k];
+    html += '<div class="campo"><span class="et">'+ETIQUETAS[k]+'</span><div class="val">'+(v?esc(v):'<em style="color:#aab">(sin completar todavía)</em>')+'</div></div>';
+  }
+  html += '</div>';
+  out.innerHTML = html;
+  ultimaMemoria = d;
+  if(rellenos === 6){
+    addPuntos(25, 'memoria', '¡Memoria Técnica completa! 🏆 +25');
+  } else {
+    toast('¡Buen comienzo! Completa los 6 pasos para ganar los 25 puntos ✍️');
+  }
+  out.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// Nombre de archivo limpio (sin "sin título")
+function nombreArchivo(d){
+  const base = (d.proyecto && d.proyecto!=='Mi invento') ? d.proyecto : 'MiInvento';
+  return 'Memoria_'+base.replace(/[^a-zA-Z0-9áéíóúñ ]/gi,'').trim().replace(/\s+/g,'_');
+}
+
+// Construye el documento con TODOS los requisitos de formato:
+// Arial 12, justificado, encabezado + pie con paginación e índice direccionable.
+function construirDoc(d){
+  let idx = '';
+  let cuerpo = '';
+  let n = 0;
+  for(const k in ETIQUETAS){
+    n++;
+    const anc = 'sec'+n;
+    idx += '<li><a href="#'+anc+'">'+esc(ETIQUETAS[k])+'</a></li>';
+    let texto = d.campos[k] ? esc(d.campos[k]).replace(/\n/g,'<br>') : '<em>(pendiente de completar)</em>';
+    if(k === 'necesidad'){
+      texto = '<b>Problema detectado:</b> '+esc(d.problema)+
+              (d.campos[k] ? '<br>'+esc(d.campos[k]).replace(/\n/g,'<br>') : '');
+    }
+    cuerpo += '<h2 id="'+anc+'">'+esc(ETIQUETAS[k])+'</h2><p>'+texto+'</p>';
+  }
+  return '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>'+esc(nombreArchivo(d))+'</title>'+
+    '<style>'+
+    '@page{size:A4; margin:2.5cm 2.5cm 2.2cm 2.5cm;'+
+      '@top-center{content:"Memoria Técnica — '+esc(d.proyecto)+'"; font-family:Arial; font-size:9pt; color:#555}'+
+      '@bottom-center{content:"Página " counter(page) " de " counter(pages); font-family:Arial; font-size:9pt; color:#555}}'+
+    'body{font-family:Arial,Helvetica,sans-serif; font-size:12pt; line-height:1.5; color:#111; max-width:720px; margin:24px auto; padding:0 24px}'+
+    'p{text-align:justify; margin:0 0 12px}'+
+    'h1{font-size:18pt; text-align:center; color:#274a80; margin-bottom:4px}'+
+    '.sub{text-align:center; color:#555; margin-bottom:18px; font-size:11pt}'+
+    'h2{font-size:13pt; color:#2e5aa0; border-bottom:1px solid #ccd; padding-bottom:2px; margin-top:22px}'+
+    '.portada{page-break-after:always}'+
+    '.indice{background:#f4f6fa; border:1px solid #d5deec; border-radius:8px; padding:14px 22px; margin:18px 0}'+
+    '.indice h3{margin:0 0 8px; font-size:12pt; color:#274a80}'+
+    '.indice ul{margin:0; padding:0; list-style:none}'+
+    '.indice li{padding:3px 0}'+
+    '.indice a{color:#2e5aa0; text-decoration:none}'+
+    '.indice a:hover{text-decoration:underline}'+
+    '.pie{margin-top:26px; border-top:1px solid #ccc; padding-top:8px; text-align:center; color:#777; font-size:9pt}'+
+    '@media print{a{color:#2e5aa0}}'+
+    '</style></head><body>'+
+    '<div class="portada">'+
+      '<h1>Memoria Técnica</h1>'+
+      '<div class="sub"><b>'+esc(d.proyecto)+'</b><br>Autor/a o grupo: '+esc(d.nombre)+'</div>'+
+      '<div class="indice"><h3>Índice</h3><ul>'+idx+'</ul></div>'+
+    '</div>'+
+    cuerpo+
+    '<div class="pie">Tecnología y Digitalización · 2º ESO</div>'+
+    '</body></html>';
+}
+
+function descargarMemoria(){
+  if(!ultimaMemoria) generarMemoria();
+  if(!ultimaMemoria) return;
+  const d = ultimaMemoria;
+  const blob = new Blob([construirDoc(d)], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nombreArchivo(d)+'.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  toast('Memoria descargada 📥 (ábrela y guárdala en PDF)');
+  addPuntos(8, 'memoriaDescargada', null);
+}
+
+// Abre el documento formateado y lanza el diálogo de impresión → "Guardar como PDF"
+function guardarPDF(){
+  if(!ultimaMemoria) generarMemoria();
+  if(!ultimaMemoria) return;
+  const d = ultimaMemoria;
+  const w = window.open('', '_blank');
+  if(!w){ toast('Permite las ventanas emergentes para guardar el PDF'); return; }
+  w.document.write(construirDoc(d));
+  w.document.title = nombreArchivo(d);
+  w.document.close();
+  w.focus();
+  setTimeout(()=>{ w.print(); }, 500);
+  addPuntos(12, 'memoriaPDF', '¡Documento listo para PDF! 🖨️ +12');
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// Checklist de comprobación de entrega
+document.querySelectorAll('#entregaList li').forEach(li=>{
+  li.addEventListener('click', ()=>{
+    li.classList.toggle('done');
+    li.querySelector('.box').textContent = li.classList.contains('done') ? '✓' : '';
+    if(document.querySelectorAll('#entregaList li.done').length === 5){
+      addPuntos(15, 'entregaOK', '¡Listo para entregar como un profesional! ✅');
+    }
+  });
+});
+
+/* ---------- JUEGO ORDENAR (drag & drop) ---------- */
+const pasosOrden = [
+  {id:1, t:'🔍 Detectar la necesidad'},
+  {id:2, t:'🌐 Buscar información'},
+  {id:3, t:'✏️ Diseñar'},
+  {id:4, t:'📋 Planificar'},
+  {id:5, t:'🔨 Construir'},
+  {id:6, t:'✅ Comprobar'}
+];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function initOrden(){
+  const fichasDiv = document.getElementById('fichas');
+  const zonasDiv = document.getElementById('zonas');
+  fichasDiv.innerHTML=''; zonasDiv.innerHTML='';
+  shuffle([...pasosOrden]).forEach(p=>{
+    const f = document.createElement('div');
+    f.className='ficha'; f.draggable=true; f.textContent=p.t; f.dataset.id=p.id;
+    f.addEventListener('dragstart', e=> e.dataTransfer.setData('id', p.id));
+    fichasDiv.appendChild(f);
+  });
+  for(let i=1;i<=6;i++){
+    const z = document.createElement('div');
+    z.className='zona'; z.dataset.pos=i;
+    z.innerHTML = '<div class="n">'+i+'</div>';
+    z.addEventListener('dragover', e=>{e.preventDefault(); z.classList.add('over');});
+    z.addEventListener('dragleave', ()=> z.classList.remove('over'));
+    z.addEventListener('drop', e=>{
+      e.preventDefault(); z.classList.remove('over');
+      const id = e.dataTransfer.getData('id');
+      const ficha = document.querySelector('.ficha[data-id="'+id+'"]');
+      if(ficha){
+        // si ya hay una ficha en la zona, devolverla al pool
+        const existente = z.querySelector('.ficha');
+        if(existente) document.getElementById('fichas').appendChild(existente);
+        z.appendChild(ficha);
+      }
+    });
+    zonasDiv.appendChild(z);
+  }
+  // permitir soltar de vuelta al pool
+  fichasDiv.addEventListener('dragover', e=>e.preventDefault());
+  fichasDiv.addEventListener('drop', e=>{
+    e.preventDefault();
+    const id = e.dataTransfer.getData('id');
+    const ficha = document.querySelector('.ficha[data-id="'+id+'"]');
+    if(ficha) fichasDiv.appendChild(ficha);
+  });
+  document.getElementById('fbOrden').textContent='';
+}
+function comprobarOrden(){
+  const zonas = document.querySelectorAll('#zonas .zona');
+  let bien = 0, colocadas = 0;
+  zonas.forEach(z=>{
+    const ficha = z.querySelector('.ficha');
+    z.classList.remove('correcta');
+    if(ficha){
+      colocadas++;
+      if(ficha.dataset.id === z.dataset.pos){ bien++; z.classList.add('correcta'); }
+    }
+  });
+  const fb = document.getElementById('fbOrden');
+  if(colocadas < 6){
+    fb.textContent = '⚠️ Coloca los 6 pasos antes de comprobar.'; fb.style.color='#e65100';
+  } else if(bien === 6){
+    fb.textContent = '🏆 ¡PERFECTO! Has ordenado el proceso tecnológico sin fallos.'; fb.style.color='var(--verde-osc)';
+    addPuntos(25, 'ordenOK', '¡+25 puntos! Dominas el proceso 🚀');
+  } else {
+    fb.textContent = '🔧 Llevas '+bien+' de 6 bien. Las verdes son correctas, ¡ajusta las demás e inténtalo otra vez!'; fb.style.color='var(--azul-osc)';
+  }
+}
+function resetOrden(){ initOrden(); }
+initOrden();
+
+/* ---------- SCROLL: puntos por llegar al final ---------- */
+window.addEventListener('scroll', ()=>{
+  if((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 60){
+    addPuntos(10, 'finLeido', '¡Has terminado el tema! 🏅');
+  }
+});
+</script>
+</body>
+</html>
