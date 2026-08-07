@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Las Estructuras (v3) · Tecnoloxía e Dixitalización 2º ESO</title>
+<style>
+:root{
+  --azul:#1b6ca8; --azul-osc:#0d3b66; --azul-cl:#e8f2fa;
+  --naranja:#f4713b; --naranja-cl:#fde8df;
+  --verde:#2e9e5b; --verde-cl:#e4f6ec;
+  --amarillo:#f6c445; --amarillo-cl:#fdf4d8;
+  --morado:#7b52ab; --morado-cl:#efe7f7;
+  --rojo:#d64545; --gris:#5a6672; --gris-cl:#f4f6f8;
+  --tinta:#22303c; --papel:#ffffff;
+  --sombra:0 4px 18px rgba(13,59,102,.10);
+  --radio:16px;
+}
+*{box-sizing:border-box}
+body{margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif; color:var(--tinta); background:linear-gradient(180deg,#eef4f9 0%,#f7fafc 100%); line-height:1.65; font-size:17px;}
+.wrap{max-width:920px; margin:0 auto; padding:0 18px 80px}
+
+/* Cabecera */
+header.hero{background:linear-gradient(135deg,var(--azul-osc),var(--azul)); color:#fff; padding:46px 18px 60px; text-align:center; position:relative; overflow:hidden;}
+header.hero::after{content:""; position:absolute; inset:0; opacity:.13; background:repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 26px),repeating-linear-gradient(-45deg,#fff 0 2px,transparent 2px 26px);}
+header.hero .in{position:relative; z-index:2; max-width:820px; margin:0 auto}
+header.hero .eyebrow{letter-spacing:3px; text-transform:uppercase; font-size:13px; opacity:.85; font-weight:700}
+header.hero h1{font-size:2.5rem; margin:.2em 0 .3em; line-height:1.1}
+header.hero p{font-size:1.15rem; opacity:.95; margin:0 auto; max-width:640px}
+.badges{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:22px}
+.badge{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); padding:7px 15px; border-radius:999px; font-size:.85rem; font-weight:600}
+
+/* Índice */
+nav.toc{background:var(--papel); border-radius:var(--radio); box-shadow:var(--sombra); margin:-34px auto 40px; padding:20px 24px; position:relative; z-index:5;}
+nav.toc h2{margin:.1em 0 .6em; font-size:1rem; color:var(--gris); letter-spacing:1px; text-transform:uppercase}
+nav.toc ol{margin:0; padding-left:0; list-style:none; counter-reset:t; display:grid; grid-template-columns:1fr; gap:8px}
+nav.toc li{counter-increment:t}
+nav.toc a{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--tinta); padding:9px 12px; border-radius:10px; transition:.15s}
+nav.toc a:hover{background:var(--azul-cl)}
+nav.toc a::before{content:counter(t); background:var(--azul); color:#fff; width:28px; height:28px; border-radius:8px; display:grid; place-items:center; font-weight:700; font-size:.9rem; flex:none}
+
+/* Secciones */
+section.card{background:var(--papel); border-radius:var(--radio); box-shadow:var(--sombra); padding:30px 30px 34px; margin:0 0 30px}
+h2.sec{font-size:1.7rem; margin:.1em 0 .1em; display:flex; align-items:center; gap:12px}
+h2.sec .n{background:var(--azul); color:#fff; padding:4px 14px; border-radius:10px; font-size:1.1rem}
+.lead{color:var(--gris); font-size:1.05rem; margin-top:2px}
+h3.sub{font-size:1.25rem; color:var(--azul-osc); margin:1.6em 0 .4em; padding-bottom:6px; border-bottom:2px solid var(--azul-cl)}
+p{margin:.6em 0}
+
+/* Cajas destacadas */
+.def{background:var(--azul-cl); border-left:5px solid var(--azul); border-radius:0 12px 12px 0; padding:14px 18px; margin:16px 0}
+.def b{color:var(--azul-osc)}
+.tip{background:var(--amarillo-cl); border-left:5px solid var(--amarillo); border-radius:0 12px 12px 0; padding:14px 18px; margin:16px 0}
+.tip b{color:#a9820a}
+.curio{background:var(--morado-cl); border-left:5px solid var(--morado); border-radius:0 12px 12px 0; padding:14px 18px; margin:16px 0}
+.curio b{color:var(--morado)}
+.ejemplo{background:var(--verde-cl); border-radius:12px; padding:12px 16px; margin:14px 0; font-size:.97rem}
+.ejemplo b{color:var(--verde)}
+
+/* Tabla de ejemplos carga/esfuerzo */
+table.cs{width:100%; border-collapse:collapse; margin:14px 0; font-size:.92rem}
+table.cs th,table.cs td{border:1px solid #dbe3ea; padding:9px 11px; text-align:left; vertical-align:top}
+table.cs th{background:var(--azul); color:#fff}
+table.cs td:first-child{background:var(--azul-cl); font-weight:600}
+
+/* Tarjetas de esfuerzos */
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:20px 0}
+.esf{border-radius:14px; padding:16px; background:var(--gris-cl); border:1px solid #e3e9ee; transition:.2s; cursor:pointer; position:relative}
+.esf:hover{transform:translateY(-4px); box-shadow:var(--sombra)}
+.esf .ico{width:100%; height:100px; display:grid; place-items:center; margin-bottom:6px; font-size:3.6rem; line-height:1}
+.esf h4{margin:.2em 0; font-size:1.15rem}
+.esf .ej{font-size:.88rem; color:var(--gris); margin-top:6px}
+.esf .play{position:absolute; top:10px; right:12px; font-size:.72rem; background:#fff; border:1px solid #d7e0e7; border-radius:999px; padding:2px 9px; color:var(--gris)}
+.esf.playing .play{background:var(--verde); color:#fff; border-color:var(--verde)}
+.esf.tra{border-top:4px solid var(--verde)}
+.esf.com{border-top:4px solid var(--rojo)}
+.esf.fle{border-top:4px solid var(--azul)}
+.esf.tor{border-top:4px solid var(--morado)}
+.esf.ciz{border-top:4px solid var(--naranja)}
+.esf.pan{border-top:4px solid var(--amarillo)}
+
+/* Animaciones de los esfuerzos (la forma se deforma con SMIL; las flechas indican la fuerza) */
+.frc{transform-box:fill-box}
+.esf.playing.tra .fL{animation:outL 1.5s ease-in-out infinite}
+.esf.playing.tra .fR{animation:outR 1.5s ease-in-out infinite}
+.esf.playing.com .fL{animation:inL 1.5s ease-in-out infinite}
+.esf.playing.com .fR{animation:inR 1.5s ease-in-out infinite}
+.esf.playing.fle .fD{animation:pushD 1.5s ease-in-out infinite}
+.esf.playing.tor .fT1{animation:spinCCW 1.9s linear infinite; transform-box:view-box; transform-origin:52px 50px}
+.esf.playing.tor .fT2{animation:spinCW 1.9s linear infinite; transform-box:view-box; transform-origin:148px 50px}
+.esf.playing.ciz .blkL{animation:shearDown 1.2s ease-in-out infinite}
+.esf.playing.ciz .blkR{animation:shearUp 1.2s ease-in-out infinite}
+.esf.playing.pan .barP{animation:bow 1.2s ease-in-out infinite; transform-origin:50% 50%}
+.esf.playing.pan .fPt{animation:pushDsm 1.2s ease-in-out infinite}
+.esf.playing.pan .fPb{animation:pushUsm 1.2s ease-in-out infinite}
+@keyframes outL{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
+@keyframes outR{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+@keyframes inL{0%,100%{transform:translateX(0)}50%{transform:translateX(15px)}}
+@keyframes inR{0%,100%{transform:translateX(0)}50%{transform:translateX(-15px)}}
+@keyframes pushD{0%,100%{transform:translateY(0)}50%{transform:translateY(11px)}}
+@keyframes spinCW{to{transform:rotate(360deg)}}
+@keyframes spinCCW{to{transform:rotate(-360deg)}}
+@keyframes shearDown{0%,100%{transform:translateY(0)}50%{transform:translateY(13px)}}
+@keyframes shearUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes bow{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@keyframes pushDsm{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@keyframes pushUsm{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* Animación del concepto de Fuerza (bucle automático) */
+.fuerza-demo{background:#fff; border:1px solid #e3e9ee; border-radius:14px; padding:14px 10px 10px; margin:14px 0; text-align:center}
+.fuerza-demo .cap{font-size:.88rem; color:var(--gris); margin-top:8px}
+.fd-ball{transform-box:fill-box; transform-origin:center; animation:squashBall 2.8s ease-in-out infinite}
+.fd-pushA{transform-box:fill-box; animation:pushInA 2.8s ease-in-out infinite}
+.fd-box,.fd-pushB{transform-box:fill-box; animation:slideX 2.8s ease-in-out infinite}
+@keyframes squashBall{0%,18%,100%{transform:scale(1,1)}45%,62%{transform:scale(.68,1.18)}}
+@keyframes pushInA{0%,18%,100%{transform:translateX(0)}45%,62%{transform:translateX(30px)}}
+@keyframes slideX{0%,15%{transform:translateX(0)}55%,72%{transform:translateX(120px)}100%{transform:translateX(0)}}
+/* Simulador de equilibrio de fuerzas */
+.sim{background:#fff;border-radius:12px;padding:14px;margin:12px 0;border:1px solid #e3e9ee}
+.sim-controls{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:6px}
+.sim-controls .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:.88rem;color:var(--gris)}
+.sim-controls button{border:2px solid #dfe6ec;background:#fff;border-radius:8px;padding:6px 13px;cursor:pointer;font-weight:700;font-size:.83rem}
+.sim-controls button.active{background:var(--azul);color:#fff;border-color:var(--azul)}
+#person{transform-box:fill-box;transform-origin:bottom center;transition:transform .3s}
+#person.falling{animation:fallDown 1.3s ease-in forwards}
+@keyframes fallDown{0%{transform:translateY(0);opacity:1}100%{transform:translateY(70px);opacity:.12}}
+.simstate{text-align:center;font-weight:600;margin-top:8px;font-size:.95rem;min-height:3em}
+
+/* Actividades */
+.act{border:2px dashed var(--naranja); border-radius:var(--radio); padding:22px 24px; margin:26px 0; background:var(--naranja-cl)}
+.act.exp{border-color:var(--verde); background:var(--verde-cl)}
+.act.obs{border-color:var(--morado); background:var(--morado-cl)}
+.act .tag{display:inline-block; background:var(--naranja); color:#fff; font-weight:700; font-size:.78rem; letter-spacing:1px; text-transform:uppercase; padding:5px 12px; border-radius:999px; margin-bottom:8px}
+.act.exp .tag{background:var(--verde)}
+.act.obs .tag{background:var(--morado)}
+.act h4{margin:.2em 0 .4em; font-size:1.2rem}
+
+/* Quiz */
+.q{margin:16px 0; padding:16px; background:#fff; border-radius:12px; border:1px solid #e3e9ee}
+.q .pregunta{font-weight:600; margin-bottom:10px}
+.opts{display:grid; gap:8px}
+.opt{display:block; padding:11px 14px; border:2px solid #dfe6ec; border-radius:10px; cursor:pointer; transition:.15s; background:#fff}
+.opt:hover{border-color:var(--azul); background:var(--azul-cl)}
+.opt.ok{border-color:var(--verde); background:var(--verde-cl); font-weight:600}
+.opt.no{border-color:var(--rojo); background:#fbe6e6}
+.opt.dis{pointer-events:none; opacity:.9}
+.fb{margin-top:10px; padding:10px 14px; border-radius:10px; font-size:.94rem; display:none}
+.fb.show{display:block}
+.fb.good{background:var(--verde-cl); border-left:4px solid var(--verde)}
+.fb.bad{background:#fbe6e6; border-left:4px solid var(--rojo)}
+.scorebox{margin-top:14px; text-align:center; font-weight:800; font-size:1.05rem; color:var(--azul-osc); background:#fff; border-radius:12px; padding:12px; border:1px solid #e3e9ee}
+.scorebox .big{font-size:1.5rem}
+
+/* Verdadero/Falso */
+.vf{display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:12px 14px; background:#fff; border-radius:10px; margin:8px 0; border:1px solid #e3e9ee}
+.vf .txt{flex:1; min-width:200px}
+.vf button{border:2px solid #dfe6ec; background:#fff; border-radius:8px; padding:7px 16px; cursor:pointer; font-weight:700; transition:.15s}
+.vf button:hover{border-color:var(--azul)}
+.vf button.ok{background:var(--verde); color:#fff; border-color:var(--verde)}
+.vf button.no{background:var(--rojo); color:#fff; border-color:var(--rojo)}
+.vf .res{font-size:.86rem; color:var(--gris); width:100%; display:none; margin-top:4px}
+.vf .res.show{display:block}
+
+/* Observación puntuable (Actividad 2) */
+.obsrow{display:grid; grid-template-columns:1.3fr 1fr 1.4fr; gap:8px; align-items:center; background:#fff; border:1px solid #e3e9ee; border-radius:10px; padding:8px 10px; margin:7px 0}
+.obsrow .item{font-weight:600; font-size:.94rem}
+.obsrow select{width:100%; padding:7px; border-radius:8px; border:2px solid #dfe6ec; font-size:.9rem; background:#fff}
+.obsrow select.ok{border-color:var(--verde); background:var(--verde-cl)}
+.obsrow select.no{border-color:var(--rojo); background:#fbe6e6}
+.obshead{display:grid; grid-template-columns:1.3fr 1fr 1.4fr; gap:8px; font-size:.78rem; text-transform:uppercase; letter-spacing:.5px; color:var(--gris); font-weight:700; padding:0 10px}
+@media(max-width:560px){.obsrow,.obshead{grid-template-columns:1fr}}
+
+/* Arrastrar y soltar */
+.dnd{margin:14px 0}
+.pool{display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; min-height:52px; padding:10px; background:#fff; border-radius:12px; border:1px dashed var(--azul)}
+.chip{background:var(--azul); color:#fff; padding:9px 14px; border-radius:999px; cursor:grab; font-weight:600; font-size:.92rem; user-select:none; box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.zones{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px}
+.zone{background:#fff; border:2px dashed #cdd8e1; border-radius:12px; padding:12px; min-height:96px; text-align:center; transition:.15s}
+.zone.over{border-color:var(--naranja); background:var(--naranja-cl)}
+.zone .zt{font-weight:700; font-size:.9rem; color:var(--gris); margin-bottom:8px}
+.zone .drop{min-height:40px; display:flex; flex-wrap:wrap; gap:6px; justify-content:center}
+.zone .drop .chip{cursor:default; background:var(--verde)}
+.zone.err{border-color:var(--rojo)}
+
+/* Botones */
+.btn{background:var(--azul); color:#fff; border:none; padding:11px 22px; border-radius:10px; font-weight:700; cursor:pointer; font-size:.95rem; transition:.15s}
+.btn:hover{background:var(--azul-osc)}
+.btn.g{background:var(--verde)} .btn.g:hover{filter:brightness(.92)}
+.mini{font-size:.85rem; padding:7px 14px}
+
+/* Materiales lista */
+.mats{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0}
+.mats span{background:#fff; border:1px solid #d7e0e7; border-radius:999px; padding:6px 13px; font-size:.88rem}
+ol.pasos{margin:10px 0; padding-left:22px}
+ol.pasos li{margin:6px 0}
+
+/* Centro de gravedad: comparación */
+.cgcomp{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0}
+.cgcomp figure{margin:0; background:#fff; border-radius:12px; padding:12px; border:1px solid #e3e9ee; text-align:center}
+.cgcomp figcaption{font-size:.9rem; margin-top:6px; font-weight:600}
+.cgcomp .estable figcaption{color:var(--verde)}
+.cgcomp .vuelca figcaption{color:var(--rojo)}
+@media(max-width:560px){.cgcomp{grid-template-columns:1fr}}
+.cgquiz{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:12px 0}
+.cgcase{background:#fff; border:2px solid #e3e9ee; border-radius:12px; padding:10px; text-align:center}
+.cgcase .qbtns{display:flex; gap:6px; justify-content:center; margin-top:6px}
+.cgcase button{border:2px solid #dfe6ec; background:#fff; border-radius:8px; padding:6px 12px; cursor:pointer; font-weight:700; font-size:.85rem}
+.cgcase button.ok{background:var(--verde); color:#fff; border-color:var(--verde)}
+.cgcase button.no{background:var(--rojo); color:#fff; border-color:var(--rojo)}
+.cgcase .r{font-size:.8rem; margin-top:4px; display:none}
+.cgcase .r.show{display:block}
+
+/* Rúbrica */
+table.rub{width:100%; border-collapse:collapse; margin:16px 0; font-size:.9rem}
+table.rub th,table.rub td{border:1px solid #dbe3ea; padding:9px 11px; text-align:left; vertical-align:top}
+table.rub th{background:var(--azul); color:#fff}
+table.rub td.crit{background:var(--azul-cl); font-weight:600; width:26%}
+table.rub td.lvl{cursor:pointer; transition:.12s}
+table.rub td.lvl:hover{background:var(--amarillo-cl)}
+table.rub td.lvl.sel{background:var(--verde); color:#fff; font-weight:600}
+.rub-toggle{display:flex; gap:8px; margin:14px 0}
+.rub-toggle button{border:2px solid var(--morado); background:#fff; color:var(--morado); padding:8px 18px; border-radius:999px; cursor:pointer; font-weight:700}
+.rub-toggle button.active{background:var(--morado); color:#fff}
+.score{font-size:1.3rem; font-weight:800; color:var(--azul-osc)}
+
+/* Panel docente */
+.docente{background:#0f2e35; color:#e8f4f5; border-radius:var(--radio); padding:0; margin:0 0 30px; box-shadow:var(--sombra); overflow:hidden}
+.docente > summary{cursor:pointer; list-style:none; padding:20px 26px; font-size:1.15rem; font-weight:800; display:flex; align-items:center; gap:12px; background:linear-gradient(135deg,#12414c,#0f2e35)}
+.docente > summary::-webkit-details-marker{display:none}
+.docente > summary::after{content:"▼"; margin-left:auto; font-size:.8rem; opacity:.7}
+.docente[open] > summary::after{content:"▲"}
+.docente .body{padding:8px 26px 26px}
+.docente h4{color:#7fd8c4; margin:1.3em 0 .4em; font-size:1.05rem; border-bottom:1px solid #2a5560; padding-bottom:5px}
+.docente p,.docente li{color:#d6e8ea; font-size:.95rem}
+.docente a{color:#8fe0d4}
+.docente .pill{display:inline-block; background:#1c4b56; border:1px solid #2f6472; color:#bfe9e2; border-radius:999px; padding:4px 12px; font-size:.82rem; margin:3px 4px 3px 0; font-weight:600}
+.docente table{width:100%; border-collapse:collapse; margin:10px 0; font-size:.86rem}
+.docente table th,.docente table td{border:1px solid #2a5560; padding:7px 10px; text-align:left; vertical-align:top}
+.docente table th{background:#1c4b56; color:#bfe9e2}
+.dua{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:10px 0}
+.dua .d{background:#13383f; border-radius:12px; padding:12px 14px; border-top:3px solid #7fd8c4}
+.dua .d b{color:#7fd8c4}
+.fuentes{background:var(--gris-cl); border-radius:var(--radio); padding:22px 26px; margin:0 0 30px; box-shadow:var(--sombra)}
+.fuentes h3{margin-top:0; color:var(--azul-osc)}
+.fuentes li{margin:8px 0; font-size:.92rem}
+.fuentes .v{color:var(--verde); font-weight:700}
+.fuentes .i{color:var(--naranja); font-weight:700}
+
+/* Marcador global de puntos */
+.gpanel{position:fixed; top:16px; right:16px; z-index:60; background:linear-gradient(135deg,#0d3b66,#1b6ca8); color:#fff; border-radius:14px; padding:10px 16px; box-shadow:0 6px 20px rgba(0,0,0,.25); text-align:center; font-weight:800; line-height:1.1}
+.gpanel .lbl{font-size:.66rem; letter-spacing:1px; text-transform:uppercase; opacity:.85; font-weight:700}
+.gpanel .n{font-size:1.5rem; display:block; margin:2px 0}
+.gpanel small{font-weight:600; opacity:.8; font-size:.72rem}
+.gbar{height:6px; background:rgba(255,255,255,.25); border-radius:99px; margin-top:5px; overflow:hidden}
+.gbar > div{height:100%; width:0; background:var(--amarillo); transition:width .4s}
+.brk{display:grid; gap:8px; margin:14px 0}
+.brk .row{display:flex; align-items:center; justify-content:space-between; background:#fff; border:1px solid #e3e9ee; border-radius:10px; padding:10px 14px}
+.brk .row .p{font-weight:800; color:var(--azul-osc)}
+.brk .row.done{border-color:var(--verde); background:var(--verde-cl)}
+/* Gamificación */
+.grank{display:block;font-size:.8rem;font-weight:800;margin-top:3px}
+.rankhero{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#0d3b66,#1b6ca8);color:#fff;border-radius:14px;padding:16px 20px;margin:6px 0 8px}
+.rankhero .rk-emoji{font-size:3rem;line-height:1}
+.rankhero .rk-info{flex:1;min-width:0}
+.rankhero .rk-name{font-size:1.3rem;font-weight:800}
+.rankhero .rk-next{font-size:.85rem;opacity:.88;margin-top:2px}
+.rankhero .rk-prog{height:9px;background:rgba(255,255,255,.25);border-radius:99px;margin-top:8px;overflow:hidden}
+.rankhero .rk-prog>div{height:100%;width:0;background:var(--amarillo);transition:width .5s}
+.badges2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0 6px}
+.bdg{width:98px;text-align:center;padding:10px 6px;border-radius:12px;background:var(--gris-cl);border:2px solid #e3e9ee;opacity:.5;filter:grayscale(1);transition:.25s}
+.bdg.on{opacity:1;filter:none;border-color:var(--verde);background:var(--verde-cl)}
+.bdg.gold{border-color:#e6a800;background:#fff6db;box-shadow:0 0 0 2px #ffe9a8 inset}
+.bdg .ic{font-size:1.9rem;line-height:1}
+.bdg .nm{font-size:.72rem;font-weight:700;margin-top:4px;line-height:1.15}
+.bdg .st{font-size:.66rem;color:var(--gris);margin-top:2px}
+#toasts{position:fixed;top:96px;right:16px;z-index:70;display:flex;flex-direction:column;gap:8px}
+.toast{background:#fff;border-left:5px solid var(--verde);box-shadow:0 8px 24px rgba(0,0,0,.2);border-radius:10px;padding:11px 15px;font-weight:700;font-size:.9rem;transform:translateX(130%);transition:transform .4s;max-width:250px}
+.toast.show{transform:translateX(0)}
+.toast.lvl{border-left-color:var(--morado)}
+.toast.gold{border-left-color:#e6a800}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:65;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall2 linear forwards}
+@keyframes fall2{to{transform:translateY(112vh) rotate(680deg)}}
+@media print{.rankhero{background:#eee;color:#000}#toasts,.confetti{display:none}}
+.docente ul{margin:.3em 0 .6em 1.2em;padding:0}
+.pdfbox{background:var(--azul-cl);border-radius:12px;padding:16px;margin:16px 0}
+.pdfrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pdfrow input{flex:1;min-width:200px;padding:10px 12px;border:2px solid #cdd8e1;border-radius:10px;font-size:.95rem}
+.pdfhint{font-size:.82rem;color:var(--gris);margin-top:8px}
+#report{display:none}
+@media print{
+  body.reporting > *{display:none !important}
+  body.reporting > #report{display:block !important}
+}
+@media(max-width:600px){.gpanel{top:auto; bottom:10px; right:10px; padding:7px 12px} .gpanel .n{font-size:1.15rem}}
+@media print{.gpanel{display:none}}
+.footer{text-align:center; color:var(--gris); font-size:.85rem; margin-top:30px}
+details.self{background:var(--gris-cl); border-radius:10px; padding:6px 14px; margin:10px 0}
+details.self summary{cursor:pointer; font-weight:600; color:var(--azul-osc)}
+svg{max-width:100%}
+.progress-bar{position:sticky; top:0; z-index:40; height:6px; background:#dbe3ea}
+.progress-bar > div{height:100%; width:0; background:linear-gradient(90deg,var(--verde),var(--azul)); transition:width .3s}
+@media print{body{background:#fff} .progress-bar{display:none} section.card,nav.toc{box-shadow:none; border:1px solid #ddd} .btn,.rub-toggle{display:none} .esf{cursor:default}}
+</style>
+</head>
+<body>
+<div class="progress-bar"><div id="pbar"></div></div>
+<div class="gpanel" id="gpanel"><span class="lbl">⭐ Mis puntos</span><span class="n"><span id="gpts">0</span> / <span id="gmax">29</span></span><small>actividades puntuables</small><span class="grank" id="grank">🧱 Aprendiz de obra</span><div class="gbar"><div id="gbarfill"></div></div></div>
+
+<header class="hero">
+  <div class="in">
+    <div class="eyebrow">Tecnoloxía e Dixitalización · 2º ESO · v3</div>
+    <h1>Las Estructuras 🏗️</h1>
+    <p>Descubre cómo puentes, edificios, bateas y hasta una tela de araña consiguen aguantar sin romperse. ¡Vas a pensar como ingeniera o ingeniero!</p>
+    <div class="badges">
+      <span class="badge">🧠 3 bloques de teoría</span>
+      <span class="badge">🎮 Actividades puntuables</span>
+      <span class="badge">🎬 Fuerzas animadas</span>
+      <span class="badge">🏆 Reto de diseño</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h2>¿Qué vamos a aprender?</h2>
+  <ol>
+    <li><a href="#s1">Introducción: ¿qué es una estructura y para qué sirve?</a></li>
+    <li><a href="#s2">Cargas y esfuerzos: las fuerzas que aguanta una estructura</a></li>
+    <li><a href="#s3">Propiedades: resistencia, rigidez y estabilidad</a></li>
+    <li><a href="#reto">🏆 Reto de diseño + rúbrica de evaluación</a></li>
+  </ol>
+</nav>
+
+<!-- ============ GUÍA DIDÁCTICA (PROFESORADO) ============ -->
+<details class="docente">
+  <summary>🧭 Guía didáctica · para el profesorado (LOMLOE)</summary>
+  <div class="body">
+    <p>Material de la unidad <b>Las Estructuras</b> (puntos I–III). Diseñado para los dos grupos de 2º ESO del <b>IES da Illa de Arousa</b> (12 alumnos/as por grupo), centro <b>E-Dixgal</b>. Marco normativo: <b>Decreto 156/2022</b> (DOG 26/09/2022), modificado por el Decreto 117/2023, y RD 217/2022 (Perfil de salida).</p>
+    <h4>📌 Encaje curricular</h4>
+    <p><b>Bloque 3.</b> «Elementos de máquinas, sistemas e robots» (conocimientos sobre estructuras), con apoyo transversal de los bloques 1, 2 y 5.</p>
+    <table>
+      <tr><th>Actividad</th><th>Criterios de evaluación</th><th>Objetivos</th></tr>
+      <tr><td>Cazadores de estructuras (I, puntuable)</td><td>CA1.2, CA1.3</td><td>OBX1, OBX7</td></tr>
+      <tr><td>Equilibrio de fuerzas · simulador (I, puntuable)</td><td>CA1.2</td><td>OBX1</td></tr>
+      <tr><td>Tipos de esfuerzo animados y experimentos (II)</td><td>CA1.2, CA3.1</td><td>OBX1, OBX3</td></tr>
+      <tr><td>Triangulación, estabilidad y c.d.g. (III)</td><td>CA3.1</td><td>OBX3</td></tr>
+      <tr><td>Reto de diseño «Torre» + cuaderno</td><td>CA2.1, CA2.2, CA2.3, CA5.1</td><td>OBX2, OBX3, OBX4</td></tr>
+      <tr><td>Rúbrica de auto y coevaluación</td><td>CA2.2 (evidencia de proceso)</td><td>OBX2</td></tr>
+    </table>
+    <p><b>Competencias clave</b> (descriptores del Perfil de salida):</p>
+    <span class="pill">STEM 1·2·3·5</span><span class="pill">CPSAA 1·3·5</span><span class="pill">CE 1·3</span><span class="pill">CD 4·5</span><span class="pill">CCL 3</span><span class="pill">CC 3</span>
+    <h4>🧱 Saberes básicos que se movilizan</h4>
+    <p>Análisis de productos y sistemas tecnológicos sencillos · desarrollo tecnológico e impacto social/ambiental (Bloque 1) · ideación y diseño de soluciones, selección y planificación de materiales y herramientas, técnicas de mecanización y normas de seguridad e higiene (Bloque 2) · componentes y función estructural de un sistema (Bloque 3) · herramientas digitales para documentación técnica (Bloque 5).</p>
+    <h4>🎯 Objetivos didácticos</h4>
+    <ul>
+      <li>Identificar estructuras naturales y artificiales del entorno y sus funciones.</li>
+      <li>Diferenciar <b>carga</b> (fuerza externa) y <b>esfuerzo</b> (tensión interna) e identificar los seis tipos de esfuerzo.</li>
+      <li>Explicar el <b>equilibrio de fuerzas</b> (por qué el peso propio no mueve ni deforma apreciablemente un cuerpo rígido).</li>
+      <li>Relacionar <b>resistencia, rigidez y estabilidad</b> con el material, la forma, la triangulación y el centro de gravedad.</li>
+      <li>Diseñar, construir y evaluar una estructura resistente y estable trabajando de forma cooperativa.</li>
+    </ul>
+    <h4>🧩 Situación de aprendizaje y producto final</h4>
+    <p>Contexto cercano: las estructuras de A Illa de Arousa (el puente, las bateas, las embarcaciones). <b>Reto:</b> «la torre más alta y estable». <b>Productos finales evaluables:</b> la maqueta (con prueba de carga), el <b>cuaderno de ingeniería</b> y el <b>boletín de puntuaciones en PDF</b> que genera el propio material.</p>
+    <h4>🧪 Metodología</h4>
+    <p>Enfoque práctico y competencial: <b>aprendizaje basado en retos/proyectos</b> (ABP), <b>aprendizaje por descubrimiento</b> con simuladores interactivos, <b>gamificación</b> (puntos, niveles e insignias), <b>trabajo cooperativo</b> con reparto de roles y <b>evaluación formativa</b> con retroalimentación inmediata. Uso intensivo de las herramientas digitales del entorno E-Dixgal.</p>
+    <h4>♿ Diseño Universal para el Aprendizaje (DUA)</h4>
+    <div class="dua">
+      <div class="d"><b>Representación</b><br>El mismo concepto llega por varias vías: texto breve, diagramas SVG animados, ejemplos reales, tablas y experimentos manipulativos. Glosario visual en las tarjetas.</div>
+      <div class="d"><b>Acción y expresión</b><br>El alumnado demuestra lo aprendido de formas distintas: arrastrar-soltar, test puntuables, desplegables, construcción de maqueta y cuaderno de ingeniería. El reto se entrega en formato físico o digital.</div>
+      <div class="d"><b>Implicación</b><br>Reto lúdico por equipos, conexión con el entorno de la Illa (puente, bateas, embarcaciones) y feedback inmediato con puntuación que da control sobre el propio progreso.</div>
+    </div>
+    <h4>🎯 Atención a la diversidad</h4>
+    <p><b>Refuerzo:</b> versión reducida a los 3 esfuerzos básicos (tracción, compresión, flexión); plantilla guiada para el boceto; instrucciones paso a paso; tutoría entre iguales y reparto de roles según fortalezas. Tiempo adicional en las pruebas.</p>
+    <p><b>Ampliación:</b> investigar cúpulas geodésicas y estructuras neumáticas; calcular la relación altura/base de su torre; proponer una segunda versión optimizada justificada con vocabulario técnico.</p>
+    <h4>📊 Evaluación: instrumentos, evidencias y criterios</h4>
+    <p><b>Instrumentos y evidencias:</b> actividades interactivas autocorregibles (con boletín PDF de puntuaciones), cuaderno de ingeniería, maqueta y prueba de carga, y <b>rúbrica</b> de auto y coevaluación. <b>Retroalimentación:</b> inmediata en cada actividad; la rúbrica se comparte con el alumnado antes del reto.</p>
+    <table>
+      <tr><th>Instrumento</th><th>Evidencia</th><th>Criterios (CA)</th><th>Peso*</th></tr>
+      <tr><td>Reto de diseño (rúbrica)</td><td>Maqueta + prueba de carga</td><td>CA2.1, CA2.2, CA2.3, CA3.1</td><td>40 %</td></tr>
+      <tr><td>Cuaderno de ingeniería</td><td>Boceto y documentación</td><td>CA5.1</td><td>20 %</td></tr>
+      <tr><td>Actividades interactivas</td><td>Boletín PDF de puntos</td><td>CA1.2, CA1.3</td><td>20 %</td></tr>
+      <tr><td>Trabajo cooperativo y actitud</td><td>Observación en el aula taller</td><td>CA2.2</td><td>20 %</td></tr>
+    </table>
+    <p style="font-size:.85rem;opacity:.85">*Pesos orientativos, adaptables a la programación de aula y a las adaptaciones del alumnado.</p>
+    <h4>🏫 Contexto y recursos del centro</h4>
+    <span class="pill">💻 E-Dixgal · portátiles Linux</span><span class="pill">🛠️ Aula taller</span><span class="pill">🖥️ Aula Windows</span><span class="pill">🎨 Polos Creativos</span>
+    <p>El HTML funciona <b>sin conexión</b> en los portátiles Linux. La teoría se trabaja en el portátil; el <b>reto de la torre</b> en el <b>aula taller</b>; los <b>Polos Creativos</b> permiten prototipar uniones o piezas (impresión 3D / corte).</p>
+    <h4>⏱️ Temporalización orientativa</h4>
+    <p>4–5 sesiones: (1) Introducción + cazadores de estructuras; (2) Cargas y esfuerzos + experimentos; (3) Propiedades + triangulación y c.d.g.; (4–5) Reto de la torre y evaluación con rúbrica.</p>
+    <h4>🌍 Transversalidad, ODS e igualdad</h4>
+    <p><b>ODS:</b> 9 (industria, innovación e infraestructura), 12 (consumo responsable: reutilización de periódico y materiales) y 4 (educación de calidad). <b>Igualdad y perspectiva de género:</b> reparto equitativo de roles, visibilización de mujeres ingenieras y reducción de la brecha digital y de género que persigue el currículo. <b>Valores:</b> cooperación, esfuerzo y resiliencia (el error como parte del aprendizaje). Se trabajan además la <b>comprensión lectora</b>, la expresión y el <b>vocabulario técnico</b>.</p>
+    <p style="margin-top:16px;font-size:.85rem;opacity:.85">📄 Versión editable en <b>.docx</b> disponible bajo petición. Fuentes al final, distinguiendo lo <b>verificado</b> de lo <b>inferido</b>.</p>
+  </div>
+</details>
+
+<!-- ============ SECCIÓN 1 ============ -->
+<section class="card" id="s1">
+  <h2 class="sec"><span class="n">I</span> Introducción a las estructuras</h2>
+  <p class="lead">Todo objeto necesita un "esqueleto" que lo sostenga. Vamos a entender por qué.</p>
+
+  <h3 class="sub">Primero: ¿qué es una fuerza?</h3>
+  <p>Si aplastas una goma de borrar con los dedos, la <b>deformas</b>. Si empujas un lápiz, lo <b>mueves</b>. La Tierra tira de ti hacia abajo con la fuerza de la <b>gravedad</b>. En todos estos casos actúa una fuerza.</p>
+  <div class="def"><b>Fuerza:</b> todo aquello capaz de <b>deformar</b> un cuerpo o de <b>modificar su estado</b> de movimiento o de reposo.</div>
+  <div class="fuerza-demo">
+    <svg viewBox="0 0 620 170" height="170" style="max-width:620px">
+      <line x1="310" y1="14" x2="310" y2="156" stroke="#e3e9ee" stroke-width="2"/>
+      <!-- Panel A: deforma -->
+      <text x="150" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#2e9e5b">1 · DEFORMA un cuerpo</text>
+      <rect x="206" y="66" width="10" height="68" rx="3" fill="#c3ccd4"/>
+      <ellipse class="fd-ball" cx="172" cy="100" rx="36" ry="36" fill="#2e9e5b"/>
+      <g class="fd-pushA"><line x1="66" y1="100" x2="120" y2="100" stroke="#d64545" stroke-width="7"/><polygon points="120,100 104,91 104,109" fill="#d64545"/></g>
+      <text x="150" y="150" text-anchor="middle" font-size="12" fill="#5a6672">La fuerza aplasta la pelota</text>
+      <!-- Panel B: mueve -->
+      <text x="466" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1b6ca8">2 · CAMBIA el movimiento</text>
+      <line x1="358" y1="132" x2="600" y2="132" stroke="#5a6672" stroke-width="3"/>
+      <g class="fd-box"><rect x="382" y="92" width="54" height="40" rx="4" fill="#1b6ca8"/></g>
+      <g class="fd-pushB"><line x1="344" y1="112" x2="380" y2="112" stroke="#d64545" stroke-width="7"/><polygon points="380,112 364,103 364,121" fill="#d64545"/></g>
+      <text x="466" y="150" text-anchor="middle" font-size="12" fill="#5a6672">La fuerza mueve la caja</text>
+    </svg>
+    <div class="cap">👀 Una fuerza puede hacer <b>dos cosas</b>: <b style="color:#2e9e5b">deformar</b> un objeto (izquierda) o <b style="color:#1b6ca8">cambiar su movimiento o reposo</b> (derecha).</div>
+  </div>
+
+  <h3 class="sub">Entonces, ¿qué es una estructura?</h3>
+  <p>Cualquier producto tecnológico, por sencillo que sea, necesita un armazón que soporte su propio peso, lo proteja de las fuerzas externas y mantenga unidas todas sus piezas.</p>
+  <div class="def"><b>Estructura:</b> conjunto de elementos unidos entre sí que permiten mantener el tamaño y la forma de un objeto (sin deformarse en exceso) cuando sobre él actúan fuerzas externas.</div>
+
+  <h3 class="sub">¿Para qué sirve una estructura? Sus funciones</h3>
+  <div class="grid">
+    <div class="esf tra"><div class="ico">🏛️</div><h4>Soportar peso</h4><div class="ej">Los pilares de un edificio o de un puente sostienen todo lo que tienen encima.</div></div>
+    <div class="esf com"><div class="ico">🌊</div><h4>Resistir fuerzas externas</h4><div class="ej">La pared de una presa aguanta el empuje del agua; un rompeolas, el del mar.</div></div>
+    <div class="esf fle"><div class="ico">🌉</div><h4>Salvar obstáculos</h4><div class="ej">Puentes, viaductos y túneles nos dejan cruzar ríos y montañas.</div></div>
+    <div class="esf tor"><div class="ico">🥫</div><h4>Almacenar materiales</h4><div class="ej">Latas, botellas, bombonas de gas o estanterías guardan cosas dentro.</div></div>
+    <div class="esf ciz"><div class="ico">☂️</div><h4>Mantener la forma</h4><div class="ej">Las varillas de un paraguas o de una tienda de campaña; también tu esqueleto.</div></div>
+    <div class="esf pan"><div class="ico">📱</div><h4>Proteger</h4><div class="ej">La carcasa del móvil protege lo de dentro; el chasis del coche, a los pasajeros.</div></div>
+  </div>
+
+  <h3 class="sub">Estructuras naturales y artificiales</h3>
+  <p>Las estructuras están en todo lo que nos rodea, tanto en los seres vivos como en los objetos. Según su origen se clasifican en:</p>
+  <div class="ejemplo"><b>🌿 Naturales</b> — creadas por la naturaleza. De origen <b>animal</b> (panal de abejas, telaraña, caparazón de caracol, nido), <b>vegetal</b> (tronco y ramas de un árbol, tallo de una planta) o <b>geológico</b> (cuevas, arcos naturales, montañas).</div>
+  <div class="ejemplo"><b>🏗️ Artificiales</b> — creadas por el ser humano: puentes, barcos, edificios, torres, carcasas...</div>
+
+  <!-- Actividad 1: clasificar arrastrando -->
+  <div class="act obs">
+    <span class="tag">🎮 Actividad 1 · Interactiva</span>
+    <h4>¿Natural o artificial? Clasifica arrastrando</h4>
+    <p>Arrastra cada estructura a su caja correcta y comprueba al final.</p>
+    <div class="dnd" id="dnd1">
+      <div class="pool" id="pool1">
+        <span class="chip" draggable="true" data-cat="nat">🕸️ Telaraña</span>
+        <span class="chip" draggable="true" data-cat="art">🌉 Puente</span>
+        <span class="chip" draggable="true" data-cat="nat">🐚 Caparazón de caracol</span>
+        <span class="chip" draggable="true" data-cat="art">🏢 Edificio</span>
+        <span class="chip" draggable="true" data-cat="nat">🌳 Tronco de árbol</span>
+        <span class="chip" draggable="true" data-cat="art">🗼 Torre de alta tensión</span>
+        <span class="chip" draggable="true" data-cat="nat">🐝 Panal de abejas</span>
+        <span class="chip" draggable="true" data-cat="art">🚗 Chasis de coche</span>
+      </div>
+      <div class="zones">
+        <div class="zone" data-cat="nat"><div class="zt">🌿 NATURALES</div><div class="drop"></div></div>
+        <div class="zone" data-cat="art"><div class="zt">🏗️ ARTIFICIALES</div><div class="drop"></div></div>
+      </div>
+      <div style="margin-top:12px"><button class="btn mini g" onclick="checkDnd('dnd1')">Comprobar</button> <span id="dnd1-fb" style="font-weight:700;margin-left:10px"></span></div>
+    </div>
+  </div>
+
+  <!-- Actividad 2: observación PUNTUABLE -->
+  <div class="act obs">
+    <span class="tag">🔎 Actividad 2 · Cazadores de estructuras (puntúa)</span>
+    <h4>Observa y clasifica estas estructuras reales</h4>
+    <p>Para cada estructura, elige en los desplegables si es <b>natural o artificial</b> y cuál es su <b>función principal</b>. Al terminar, pulsa <b>Corregir</b> y obtén tu puntuación.</p>
+    <div class="obshead"><div>Estructura</div><div>Origen</div><div>Función principal</div></div>
+    <div id="obs">
+      <div class="obsrow" data-o="nat" data-f="forma"><div class="item">🕸️ Telaraña</div>
+        <select><option value="">—</option><option value="nat">Natural</option><option value="art">Artificial</option></select>
+        <select><option value="">—</option><option value="peso">Soportar peso</option><option value="forma">Mantener la forma</option><option value="proteger">Proteger</option><option value="obstaculo">Salvar obstáculo</option><option value="almacenar">Almacenar</option></select>
+      </div>
+      <div class="obsrow" data-o="art" data-f="obstaculo"><div class="item">🌉 Puente de A Illa</div>
+        <select><option value="">—</option><option value="nat">Natural</option><option value="art">Artificial</option></select>
+        <select><option value="">—</option><option value="peso">Soportar peso</option><option value="forma">Mantener la forma</option><option value="proteger">Proteger</option><option value="obstaculo">Salvar obstáculo</option><option value="almacenar">Almacenar</option></select>
+      </div>
+      <div class="obsrow" data-o="nat" data-f="proteger"><div class="item">🐚 Caparazón de caracol</div>
+        <select><option value="">—</option><option value="nat">Natural</option><option value="art">Artificial</option></select>
+        <select><option value="">—</option><option value="peso">Soportar peso</option><option value="forma">Mantener la forma</option><option value="proteger">Proteger</option><option value="obstaculo">Salvar obstáculo</option><option value="almacenar">Almacenar</option></select>
+      </div>
+      <div class="obsrow" data-o="art" data-f="almacenar"><div class="item">🥫 Lata de refresco</div>
+        <select><option value="">—</option><option value="nat">Natural</option><option value="art">Artificial</option></select>
+        <select><option value="">—</option><option value="peso">Soportar peso</option><option value="forma">Mantener la forma</option><option value="proteger">Proteger</option><option value="obstaculo">Salvar obstáculo</option><option value="almacenar">Almacenar</option></select>
+      </div>
+      <div class="obsrow" data-o="art" data-f="peso"><div class="item">🏢 Pilares de un edificio</div>
+        <select><option value="">—</option><option value="nat">Natural</option><option value="art">Artificial</option></select>
+        <select><option value="">—</option><option value="peso">Soportar peso</option><option value="forma">Mantener la forma</option><option value="proteger">Proteger</option><option value="obstaculo">Salvar obstáculo</option><option value="almacenar">Almacenar</option></select>
+      </div>
+      <div class="obsrow" data-o="art" data-f="proteger"><div class="item">📱 Carcasa del móvil</div>
+        <select><option value="">—</option><option value="nat">Natural</option><option value="art">Artificial</option></select>
+        <select><option value="">—</option><option value="peso">Soportar peso</option><option value="forma">Mantener la forma</option><option value="proteger">Proteger</option><option value="obstaculo">Salvar obstáculo</option><option value="almacenar">Almacenar</option></select>
+      </div>
+    </div>
+    <div style="margin-top:12px"><button class="btn mini g" onclick="checkObs()">Corregir</button></div>
+    <div class="scorebox" id="obs-score" style="display:none"></div>
+    <div class="tip" style="margin-top:14px"><b>Ahora en tu cuaderno:</b> sal al patio o mira por la ventana y añade <b>3 estructuras más</b> de A Illa (bateas, farolas, el puerto...), indicando su origen y su función.</div>
+  </div>
+
+  <!-- Actividad 3: equilibrio de fuerzas (simulador PUNTUABLE) -->
+  <div class="act">
+    <span class="tag">⚖️ Actividad 3 · Equilibrio de fuerzas (puntúa)</span>
+    <h4>¿Por qué nuestro propio peso no nos aplasta ni nos mueve?</h4>
+    <p>Tu <b>peso</b> es una fuerza que tira de ti hacia abajo… y, sin embargo, ni te mueves ni te deformas a simple vista. ¿Por qué? Juega con el simulador: quita el suelo y cambia el tipo de cuerpo para descubrirlo.</p>
+    <div class="sim">
+      <div class="sim-controls">
+        <div class="grp">🧍 ¿Hay suelo?: <button id="fl-on" class="active" onclick="setFloor(true)">Con suelo</button><button id="fl-off" onclick="setFloor(false)">Sin suelo</button></div>
+        <div class="grp">🧱 Cuerpo: <button id="bd-rig" class="active" onclick="setBody('rigid')">Rígido (huesos)</button><button id="bd-soft" onclick="setBody('soft')">Blando (plastilina)</button></div>
+      </div>
+      <div style="text-align:center">
+        <svg id="simsvg" viewBox="0 0 320 250" height="250" style="max-width:340px">
+          <line id="simground" x1="20" y1="200" x2="300" y2="200" stroke="#5a6672" stroke-width="4"/>
+          <g id="arrowR"><line x1="120" y1="200" x2="120" y2="150" stroke="#2e9e5b" stroke-width="6"/><polygon points="120,142 112,158 128,158" fill="#2e9e5b"/><text x="30" y="176" font-size="13" fill="#2e9e5b" font-weight="700">Reacción</text></g>
+          <g id="person">
+            <circle cx="170" cy="66" r="18" fill="#f4b98a"/>
+            <rect x="156" y="84" width="28" height="72" rx="8" fill="#1b6ca8"/>
+            <rect x="160" y="154" width="8" height="46" fill="#0d3b66"/>
+            <rect x="172" y="154" width="8" height="46" fill="#0d3b66"/>
+          </g>
+          <g id="arrowW"><line x1="240" y1="120" x2="240" y2="185" stroke="#d64545" stroke-width="6"/><polygon points="240,193 232,177 248,177" fill="#d64545"/><text x="252" y="158" font-size="13" fill="#d64545" font-weight="700">Peso</text></g>
+        </svg>
+      </div>
+      <div class="simstate" id="simstate"></div>
+    </div>
+    <p style="font-size:.92rem;color:var(--gris)">👉 Prueba las 4 combinaciones y luego responde:</p>
+    <div id="quizE">
+      <div class="q" data-answer="1">
+        <div class="pregunta">1. Estás de pie y quieto. Si el peso tira de ti hacia abajo, ¿por qué no te caes?</div>
+        <div class="opts"><label class="opt">Porque el peso desaparece cuando estás quieto</label><label class="opt">Porque el suelo te empuja hacia arriba con una fuerza igual: las dos se equilibran</label><label class="opt">Porque eres más fuerte que la gravedad</label></div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-answer="0">
+        <div class="pregunta">2. Si de repente desapareciera el suelo bajo tus pies...</div>
+        <div class="opts"><label class="opt">Caerías, porque el peso ya no estaría equilibrado</label><label class="opt">Seguirías quieto en el aire</label><label class="opt">Saldrías disparado hacia arriba</label></div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-answer="2">
+        <div class="pregunta">3. ¿Por qué tu propio peso apenas te deforma?</div>
+        <div class="opts"><label class="opt">Porque el peso no produce ningún esfuerzo</label><label class="opt">Porque no pesas casi nada</label><label class="opt">Porque tu esqueleto es una estructura rígida y resistente que aguanta la carga</label></div>
+        <div class="fb"></div>
+      </div>
+    </div>
+    <div class="scorebox" id="quizE-score" style="display:none"></div>
+    <div class="curio" style="margin-top:14px"><b>🤔 ¿Sabías que...?</b> Tu peso <b>sí</b> te deforma un poquito: comprime los discos de tu columna. Por eso medimos entre <b>1 y 2 cm menos por la noche</b> que por la mañana, y los astronautas <b>“crecen”</b> unos centímetros en el espacio, donde no hay peso que los comprima.</div>
+  </div>
+</section>
+
+<!-- ============ SECCIÓN 2 ============ -->
+<section class="card" id="s2">
+  <h2 class="sec"><span class="n">II</span> Cargas y esfuerzos</h2>
+  <p class="lead">Las fuerzas que llegan desde fuera (cargas) provocan tensiones dentro de la estructura (esfuerzos).</p>
+
+  <h3 class="sub">2.1 · Definiciones clave</h3>
+  <p>Toda estructura soporta fuerzas externas: su propio peso, el de las personas y objetos, el viento, el oleaje, la nieve... Unas son <b>fijas</b> (el peso de un muro) y otras <b>variables</b> (el viento).</p>
+  <div class="def"><b>Cargas:</b> las fuerzas <b>externas</b> que actúan sobre una estructura (vienen de fuera).</div>
+  <p>Esas cargas generan dentro del material unas fuerzas internas (tensiones) que tienden a deformarlo o romperlo.</p>
+  <div class="def"><b>Esfuerzo:</b> la tensión <b>interna</b> que experimenta un cuerpo sometido a la acción de una o varias fuerzas (aparece dentro del material).</div>
+
+  <div class="curio"><b>🤝 Truco para no confundirlos:</b> la <b>carga</b> es lo que <b>empuja o tira desde fuera</b>; el <b>esfuerzo</b> es lo que <b>siente el material por dentro</b>. Si un compañero te tira de un dedo: los <b>huesos</b> son la <b>estructura</b>, la <b>fuerza de su mano</b> es la <b>carga</b>, y la <b>tensión</b> que notas dentro del dedo es el <b>esfuerzo</b>.</div>
+
+  <p><b>Más ejemplos para verlo claro.</b> Fíjate en que la carga siempre viene de fuera y el esfuerzo es la reacción interna:</p>
+  <table class="cs">
+    <tr><th>Situación</th><th>Carga (fuerza externa)</th><th>Esfuerzo (tensión interna)</th></tr>
+    <tr><td>📚 Estantería con libros</td><td>El peso de los libros</td><td>La balda se dobla → flexión</td></tr>
+    <tr><td>🌉 Puente con un camión encima</td><td>El peso del camión</td><td>El tablero se curva → flexión; los pilares se aplastan → compresión</td></tr>
+    <tr><td>🏢 Edificio con viento fuerte</td><td>El empuje del viento</td><td>La estructura tiende a torcerse y a doblarse</td></tr>
+    <tr><td>🏔️ Tejado con nieve</td><td>El peso de la nieve</td><td>Las vigas soportan compresión y flexión</td></tr>
+    <tr><td>🪝 Grúa levantando una carga</td><td>El peso que cuelga</td><td>El cable se estira → tracción</td></tr>
+    <tr><td>🦪 Batea con cuerdas de mejillón</td><td>El peso del mejillón y el agua</td><td>Las cuerdas se estiran → tracción; la estructura flota y se flexiona con el oleaje</td></tr>
+  </table>
+
+  <h3 class="sub">2.2 · Los seis tipos de esfuerzo</h3>
+  <p><b>👆 Pulsa cada tarjeta</b> y verás cómo el material <b>se deforma</b>: se estira, se aplasta, se dobla o se retuerce según el esfuerzo. Vuelve a pulsar para parar.</p>
+  <div class="grid">
+
+    <div class="esf tra" onclick="togglePlay(this)"><span class="play">▶ animar</span>
+      <div class="ico">
+        <svg viewBox="0 0 200 100" height="100">
+        <path fill="#2e9e5b" d="M70 42 Q100 42 130 42 L130 62 Q100 62 70 62 Z">
+          <animate attributeName="d" begin="indefinite" dur="1.5s" repeatCount="indefinite"
+            values="M70 42 Q100 42 130 42 L130 62 Q100 62 70 62 Z;M56 42 Q100 54 144 42 L144 62 Q100 50 56 62 Z;M70 42 Q100 42 130 42 L130 62 Q100 62 70 62 Z"/>
+        </path>
+        <g class="frc fL"><line x1="66" y1="52" x2="22" y2="52" stroke="#0d3b66" stroke-width="4"/><polygon points="22,52 36,46 36,58" fill="#0d3b66"/></g>
+        <g class="frc fR"><line x1="134" y1="52" x2="178" y2="52" stroke="#0d3b66" stroke-width="4"/><polygon points="178,52 164,46 164,58" fill="#0d3b66"/></g></svg>
+      </div>
+      <h4>🟢 Tracción</h4>
+      <p>La fuerza tiende a <b>alargar</b> el objeto. Las cargas van en sentidos opuestos, hacia <b>afuera</b>.</p>
+      <div class="ej"><b>Ej.:</b> cable del que cuelga un peso, tirantes de un puente, cadenas de un columpio, cuerdas de una batea.</div>
+    </div>
+
+    <div class="esf com" onclick="togglePlay(this)"><span class="play">▶ animar</span>
+      <div class="ico">
+        <svg viewBox="0 0 200 100" height="100">
+        <path fill="#d64545" d="M70 42 Q100 42 130 42 L130 62 Q100 62 70 62 Z">
+          <animate attributeName="d" begin="indefinite" dur="1.5s" repeatCount="indefinite"
+            values="M70 42 Q100 42 130 42 L130 62 Q100 62 70 62 Z;M82 42 Q100 32 118 42 L118 62 Q100 72 82 62 Z;M70 42 Q100 42 130 42 L130 62 Q100 62 70 62 Z"/>
+        </path>
+        <g class="frc fL"><line x1="20" y1="52" x2="66" y2="52" stroke="#0d3b66" stroke-width="4"/><polygon points="66,52 52,46 52,58" fill="#0d3b66"/></g>
+        <g class="frc fR"><line x1="180" y1="52" x2="134" y2="52" stroke="#0d3b66" stroke-width="4"/><polygon points="134,52 148,46 148,58" fill="#0d3b66"/></g></svg>
+      </div>
+      <h4>🔴 Compresión</h4>
+      <p>La fuerza tiende a <b>acortar o aplastar</b> el objeto. Las cargas van hacia <b>adentro</b>.</p>
+      <div class="ej"><b>Ej.:</b> tus piernas de pie, patas de una silla, dovelas de un arco, pilares.</div>
+    </div>
+
+    <div class="esf fle" onclick="togglePlay(this)"><span class="play">▶ animar</span>
+      <div class="ico">
+        <svg viewBox="0 0 200 100" height="100">
+        <polygon points="30,58 22,74 38,74" fill="#8a97a3"/><polygon points="170,58 162,74 178,74" fill="#8a97a3"/>
+        <path d="M30 52 Q100 52 170 52" stroke="#1b6ca8" stroke-width="11" fill="none" stroke-linecap="round">
+          <animate attributeName="d" begin="indefinite" dur="1.5s" repeatCount="indefinite"
+            values="M30 52 Q100 52 170 52;M30 52 Q100 82 170 52;M30 52 Q100 52 170 52"/>
+        </path>
+        <circle cx="30" cy="52" r="4" fill="#0d3b66"/><circle cx="170" cy="52" r="4" fill="#0d3b66"/>
+        <g class="frc fD"><line x1="100" y1="14" x2="100" y2="44" stroke="#d64545" stroke-width="4"/><polygon points="100,48 94,34 106,34" fill="#d64545"/></g></svg>
+      </div>
+      <h4>🔵 Flexión</h4>
+      <p>La fuerza tiende a <b>curvar o doblar</b>. Una cara se comprime y la otra se estira (tracción).</p>
+      <div class="ej"><b>Ej.:</b> un estante lleno de libros, el tablero de un puente, las vigas de un edificio.</div>
+    </div>
+
+    <div class="esf tor" onclick="togglePlay(this)"><span class="play">▶ animar</span>
+      <div class="ico">
+        <svg viewBox="0 0 200 100" height="100">
+        <!-- reposo = rectángulo; al animar se retuerce en reloj de arena -->
+        <path fill="#b7b2df" stroke="#3b3a6b" stroke-width="1.5" d="M55 38 Q100 38 145 38 L145 62 Q100 62 55 62 Z">
+          <animate attributeName="d" begin="indefinite" dur="1.9s" repeatCount="indefinite"
+            values="M55 38 Q100 38 145 38 L145 62 Q100 62 55 62 Z;M55 38 Q100 50 145 38 L145 62 Q100 50 55 62 Z;M55 38 Q100 38 145 38 L145 62 Q100 62 55 62 Z"/>
+        </path>
+        <g stroke="#3b3a6b" stroke-width="1">
+          <line x1="55" y1="40" x2="145" y2="40"><animate attributeName="y2" begin="indefinite" dur="1.9s" repeatCount="indefinite" values="40;56;40"/></line>
+          <line x1="55" y1="43" x2="145" y2="43"><animate attributeName="y2" begin="indefinite" dur="1.9s" repeatCount="indefinite" values="43;54;43"/></line>
+          <line x1="55" y1="46" x2="145" y2="46"><animate attributeName="y2" begin="indefinite" dur="1.9s" repeatCount="indefinite" values="46;52;46"/></line>
+          <line x1="55" y1="50" x2="145" y2="50"/>
+          <line x1="55" y1="54" x2="145" y2="54"><animate attributeName="y2" begin="indefinite" dur="1.9s" repeatCount="indefinite" values="54;48;54"/></line>
+          <line x1="55" y1="57" x2="145" y2="57"><animate attributeName="y2" begin="indefinite" dur="1.9s" repeatCount="indefinite" values="57;46;57"/></line>
+          <line x1="55" y1="60" x2="145" y2="60"><animate attributeName="y2" begin="indefinite" dur="1.9s" repeatCount="indefinite" values="60;44;60"/></line>
+        </g>
+        <g class="frc fT1"><path d="M46 34 A20 20 0 1 1 42 58" stroke="#0d3b66" stroke-width="4" fill="none"/><polygon points="42,58 34,47 50,48" fill="#0d3b66"/></g>
+        <g class="frc fT2"><path d="M154 66 A20 20 0 1 1 158 42" stroke="#0d3b66" stroke-width="4" fill="none"/><polygon points="158,42 166,53 150,52" fill="#0d3b66"/></g></svg>
+      </div>
+      <h4>🟣 Torsión</h4>
+      <p>La fuerza tiende a <b>retorcer</b> el objeto: unas secciones giran respecto a otras.</p>
+      <div class="ej"><b>Ej.:</b> el eje de un motor, la llave al girar en la cerradura, un destornillador.</div>
+    </div>
+
+    <div class="esf ciz" onclick="togglePlay(this)"><span class="play">▶ animar</span>
+      <div class="ico">
+        <!-- Cizalla rediseñada: dos placas que deslizan en sentidos opuestos -->
+        <svg viewBox="0 0 200 100" height="100">
+        <g class="frc blkL"><rect x="60" y="28" width="40" height="44" rx="2" fill="#f4713b"/></g>
+        <g class="frc blkR"><rect x="100" y="28" width="40" height="44" rx="2" fill="#c85a28"/></g>
+        <line x1="100" y1="18" x2="100" y2="82" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+        <g><line x1="86" y1="6" x2="86" y2="24" stroke="#0d3b66" stroke-width="4"/><polygon points="86,28 80,18 92,18" fill="#0d3b66"/></g>
+        <g><line x1="114" y1="94" x2="114" y2="76" stroke="#0d3b66" stroke-width="4"/><polygon points="114,72 108,82 120,82" fill="#0d3b66"/></g></svg>
+      </div>
+      <h4>🟠 Cizalla (o cortadura)</h4>
+      <p>Dos fuerzas opuestas y <b>muy próximas</b> hacen que una parte <b>deslice</b> sobre la otra, como al cortar.</p>
+      <div class="ej"><b>Ej.:</b> las tijeras al cortar, la mina del lápiz al escribir, un tornillo que une dos chapas.</div>
+    </div>
+
+    <div class="esf pan" onclick="togglePlay(this)"><span class="play">▶ animar</span>
+      <div class="ico">
+        <svg viewBox="0 0 200 100" height="100">
+        <g class="frc barP" style="transform-origin:100px 50px"><path d="M100 20 Q128 50 100 80" stroke="#f6c445" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+        <g class="frc fPt"><line x1="100" y1="6" x2="100" y2="20" stroke="#0d3b66" stroke-width="4"/><polygon points="100,22 94,10 106,10" fill="#0d3b66"/></g>
+        <g class="frc fPb"><line x1="100" y1="94" x2="100" y2="80" stroke="#0d3b66" stroke-width="4"/><polygon points="100,78 94,90 106,90" fill="#0d3b66"/></g></svg>
+      </div>
+      <h4>🟡 Pandeo</h4>
+      <p>Aparece en elementos <b>largos y finos</b> comprimidos, que se curvan de lado. Es una flexión provocada por comprimir.</p>
+      <div class="ej"><b>Ej.:</b> una regla, un espagueti o una pajita apretados por sus extremos; pilares muy esbeltos.</div>
+    </div>
+  </div>
+
+  <!-- Experimento esfuerzos -->
+  <div class="act exp">
+    <span class="tag">🔬 Experimento · Siente los esfuerzos</span>
+    <h4>El laboratorio del espagueti y la goma</h4>
+    <p>Con materiales de casa vas a <b>notar en tus manos</b> cada esfuerzo. Ve probando y clasifica cuál aparece.</p>
+    <div class="mats">
+      <span>🍝 Espaguetis crudos</span><span>📏 Una regla de plástico</span><span>🎈 Una goma elástica</span><span>🧽 Una esponja</span><span>📄 Una hoja de papel</span><span>✂️ Tijeras</span>
+    </div>
+    <ol class="pasos">
+      <li><b>Estira</b> la goma elástica con las dos manos → ¿qué esfuerzo es?</li>
+      <li><b>Aprieta</b> la esponja entre las palmas → ¿qué esfuerzo es?</li>
+      <li><b>Apoya</b> un espagueti sobre <b>dos vasos</b> (uno en cada extremo) y presiona <b>en el centro</b> hasta partirlo → ¿flexión o pandeo?</li>
+      <li><b>Comprime</b> otro espagueti <b>por sus dos extremos</b>: verás cómo se curva de lado antes de romper → ¿flexión o pandeo?</li>
+      <li><b>Retuerce</b> una esponja como si escurrieras un trapo → ¿qué esfuerzo?</li>
+      <li><b>Corta</b> la hoja de papel con las tijeras → ¿qué esfuerzo?</li>
+    </ol>
+    <div class="tip"><b>Ojo con los pasos 3 y 4:</b> parecen iguales pero no lo son. En el <b>paso 3</b> el espagueti está <b>apoyado en los extremos</b> y la fuerza empuja <b>en el centro y hacia abajo</b>: se dobla → es <b>flexión</b>. En el <b>paso 4</b> aprietas <b>a lo largo</b>, en la misma línea del espagueti, y este se <b>arquea de lado</b> → es <b>pandeo</b> (una compresión que acaba curvando la barra).</div>
+    <details class="self"><summary>Ver todas las soluciones</summary>
+      <p>1) Tracción · 2) Compresión · 3) <b>Flexión</b> · 4) <b>Pandeo</b> · 5) Torsión · 6) Cizalla. 🎉</p>
+    </details>
+  </div>
+
+  <!-- Actividad 3: arrastrar esfuerzos -->
+  <div class="act">
+    <span class="tag">🎮 Actividad 4 · Relaciona</span>
+    <h4>Cada ejemplo con su esfuerzo</h4>
+    <p>Arrastra cada situación al esfuerzo correcto.</p>
+    <div class="dnd" id="dnd2">
+      <div class="pool" id="pool2">
+        <span class="chip" draggable="true" data-cat="tra">🪝 Cable que cuelga un peso</span>
+        <span class="chip" draggable="true" data-cat="com">🪑 Patas de una silla</span>
+        <span class="chip" draggable="true" data-cat="fle">📚 Estante lleno de libros</span>
+        <span class="chip" draggable="true" data-cat="tor">🔑 Llave girando en la cerradura</span>
+        <span class="chip" draggable="true" data-cat="ciz">✂️ Tijeras cortando</span>
+        <span class="chip" draggable="true" data-cat="pan">🍝 Espagueti aplastado por los extremos</span>
+      </div>
+      <div class="zones">
+        <div class="zone" data-cat="tra"><div class="zt">Tracción</div><div class="drop"></div></div>
+        <div class="zone" data-cat="com"><div class="zt">Compresión</div><div class="drop"></div></div>
+        <div class="zone" data-cat="fle"><div class="zt">Flexión</div><div class="drop"></div></div>
+        <div class="zone" data-cat="tor"><div class="zt">Torsión</div><div class="drop"></div></div>
+        <div class="zone" data-cat="ciz"><div class="zt">Cizalla</div><div class="drop"></div></div>
+        <div class="zone" data-cat="pan"><div class="zt">Pandeo</div><div class="drop"></div></div>
+      </div>
+      <div style="margin-top:12px"><button class="btn mini g" onclick="checkDnd('dnd2')">Comprobar</button> <span id="dnd2-fb" style="font-weight:700;margin-left:10px"></span></div>
+    </div>
+  </div>
+
+  <!-- Actividad 4: test PUNTUABLE -->
+  <div class="act">
+    <span class="tag">✅ Actividad 5 · Test rápido (puntúa)</span>
+    <h4>¿Lo has pillado?</h4>
+    <div id="quiz4">
+      <div class="q" data-answer="1">
+        <div class="pregunta">1. A las fuerzas <b>externas</b> que actúan sobre una estructura las llamamos...</div>
+        <div class="opts"><label class="opt">Esfuerzos</label><label class="opt">Cargas</label><label class="opt">Tensiones internas</label></div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-answer="2">
+        <div class="pregunta">2. Cuando colocas muchos libros en un estante y este se dobla, aparece un esfuerzo de...</div>
+        <div class="opts"><label class="opt">Torsión</label><label class="opt">Tracción</label><label class="opt">Flexión</label></div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-answer="0">
+        <div class="pregunta">3. El esfuerzo que aparece en un pilar largo y fino cuando lo comprimimos y se curva de lado se llama...</div>
+        <div class="opts"><label class="opt">Pandeo</label><label class="opt">Cizalla</label><label class="opt">Compresión pura</label></div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-answer="1">
+        <div class="pregunta">4. El <b>esfuerzo</b> es una fuerza que aparece...</div>
+        <div class="opts"><label class="opt">Fuera del objeto, empujándolo</label><label class="opt">Dentro del material, como tensión interna</label><label class="opt">Solo en los objetos que se mueven</label></div>
+        <div class="fb"></div>
+      </div>
+    </div>
+    <div class="scorebox" id="quiz4-score" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ============ SECCIÓN 3 ============ -->
+<section class="card" id="s3">
+  <h2 class="sec"><span class="n">III</span> Propiedades básicas de las estructuras</h2>
+  <p class="lead">Para hacer bien su trabajo, una estructura debe ser <b>resistente</b>, <b>rígida</b> y <b>estable</b>.</p>
+
+  <h3 class="sub">3.1 · Resistencia</h3>
+  <div class="def"><b>Resistencia:</b> capacidad de una estructura de soportar las cargas <b>sin romperse</b>.</div>
+  <p>Depende de tres cosas: el <b>tipo de material</b> (acero, hormigón, madera, papel...), la <b>cantidad de material</b> y la <b>forma</b> de la estructura.</p>
+  <div class="tip"><b>Piénsalo:</b> una hoja de papel plana no aguanta nada... pero enrollada en un tubo o plegada en acordeón ¡puede sostener un libro! No ha cambiado el material, solo la forma.</div>
+
+  <h3 class="sub">3.2 · Rigidez</h3>
+  <div class="def"><b>Rigidez:</b> capacidad de una estructura de soportar cargas <b>sin deformarse</b> (sin cambiar de forma).</div>
+  <p>Está muy ligada a la <b>forma</b>. Por ejemplo, cuanto más <b>canto</b> (altura) tenga una viga, más rígida es. Y hay un truco geométrico clave: el <b>triángulo</b>.</p>
+
+  <div class="curio">
+    <b>🔺 Descúbrelo tú:</b> el <b>triángulo</b> es el único polígono que <b>no se deforma</b> al aplicar fuerza en sus vértices. Pulsa el botón para "empujar" las figuras y compáralas.
+    <div style="text-align:center;margin-top:12px">
+      <svg id="tri-demo" viewBox="0 0 360 150" height="150" style="max-width:420px">
+        <g id="sq"><polygon points="30,120 30,40 110,40 110,120" fill="none" stroke="#d64545" stroke-width="6" stroke-linejoin="round"/></g>
+        <text x="70" y="140" text-anchor="middle" font-size="13" fill="#5a6672">Cuadrado</text>
+        <g id="tr"><polygon points="150,120 230,120 190,45" fill="none" stroke="#2e9e5b" stroke-width="6" stroke-linejoin="round"/></g>
+        <text x="190" y="140" text-anchor="middle" font-size="13" fill="#5a6672">Triángulo</text>
+        <g id="sqt"><polygon points="270,120 270,40 350,40 350,120" fill="none" stroke="#1b6ca8" stroke-width="6" stroke-linejoin="round"/><line id="diag" x1="270" y1="120" x2="350" y2="40" stroke="#1b6ca8" stroke-width="6"/></g>
+        <text x="310" y="140" text-anchor="middle" font-size="13" fill="#5a6672">Cuadrado triangulado</text>
+      </svg>
+      <div style="margin-top:8px"><button class="btn mini" onclick="pushShapes()">↔️ Aplicar fuerza</button></div>
+    </div>
+  </div>
+  <p>Por eso, para conseguir estructuras rígidas se hace que las barras formen <b>triángulos</b>. Esta técnica se llama <b>triangulación</b> y se usa en cerchas, armaduras, grúas y andamios.</p>
+
+  <div class="act exp">
+    <span class="tag">🔬 Experimento · La magia del triángulo</span>
+    <h4>Construye y empuja</h4>
+    <div class="mats"><span>🥤 Pajitas (o palillos)</span><span>🧷 Limpiapipas o plastilina para las uniones</span></div>
+    <ol class="pasos">
+      <li>Construye un <b>cuadrado</b> con 4 pajitas y uniones flexibles. Empuja un vértice: se deforma en rombo. 😕</li>
+      <li>Añade una <b>pajita en diagonal</b>. Vuelve a empujar: ¡ahora aguanta firme! 💪</li>
+      <li>Construye un <b>triángulo</b> con 3 pajitas y compruébalo: no hay forma de deformarlo.</li>
+    </ol>
+    <p><b>Conclusión que debes escribir:</b> ¿por qué las grúas y las torres eléctricas están llenas de triángulos?</p>
+  </div>
+
+  <h3 class="sub">3.3 · Estabilidad y centro de gravedad</h3>
+  <div class="def"><b>Estabilidad:</b> capacidad de una estructura de mantenerse en su posición <b>sin volcar</b> ni caerse cuando actúan las cargas.</div>
+  <p>La estabilidad depende mucho del <b>centro de gravedad</b>: el punto donde podemos imaginar concentrado <b>todo el peso</b> del objeto. Desde ese punto cae una línea vertical imaginaria (como una plomada). La regla de oro es:</p>
+  <div class="def" style="border-color:var(--rojo);background:#fbe6e6"><b>Regla del vuelco:</b> si la <b>vertical del centro de gravedad</b> cae <b>DENTRO</b> de la base de apoyo → la estructura <b>NO vuelca</b>. Si cae <b>FUERA</b> de la base → <b>vuelca</b>.</div>
+
+  <p><b>Compara los dos casos.</b> La zona verde del suelo es la <b>base de apoyo</b>; el punto azul es el <b>centro de gravedad</b> y la línea de puntos es su <b>vertical</b>:</p>
+  <div class="cgcomp">
+    <figure class="estable">
+      <svg viewBox="0 0 200 170" height="170">
+        <line x1="10" y1="150" x2="190" y2="150" stroke="#5a6672" stroke-width="3"/>
+        <rect x="70" y="150" width="60" height="6" fill="#2e9e5b"/>
+        <text x="100" y="168" text-anchor="middle" font-size="11" fill="#2e9e5b">base de apoyo</text>
+        <rect x="72" y="70" width="56" height="80" fill="#f4713b" opacity=".85" rx="4"/>
+        <line x1="100" y1="110" x2="100" y2="150" stroke="#0d3b66" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="100" cy="110" r="6" fill="#0d3b66"/>
+        <text x="100" y="55" text-anchor="middle" font-size="11" fill="#0d3b66">c.d.g.</text>
+        <circle cx="100" cy="150" r="4" fill="#2e9e5b"/>
+      </svg>
+      <figcaption>✅ La vertical cae DENTRO de la base → NO vuelca</figcaption>
+    </figure>
+    <figure class="vuelca">
+      <svg viewBox="0 0 200 170" height="170">
+        <line x1="10" y1="150" x2="190" y2="150" stroke="#5a6672" stroke-width="3"/>
+        <rect x="55" y="150" width="45" height="6" fill="#2e9e5b"/>
+        <text x="77" y="168" text-anchor="middle" font-size="11" fill="#2e9e5b">base de apoyo</text>
+        <g transform="rotate(22 100 150)">
+          <rect x="72" y="70" width="56" height="80" fill="#d64545" opacity=".85" rx="4"/>
+          <circle cx="100" cy="110" r="6" fill="#0d3b66"/>
+          <text x="100" y="55" text-anchor="middle" font-size="11" fill="#0d3b66">c.d.g.</text>
+        </g>
+        <line x1="131" y1="96" x2="131" y2="150" stroke="#d64545" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="131" cy="150" r="4" fill="#d64545"/>
+        <text x="150" y="146" font-size="10" fill="#d64545">¡fuera!</text>
+      </svg>
+      <figcaption>❌ La vertical cae FUERA de la base → vuelca</figcaption>
+    </figure>
+  </div>
+
+  <div class="curio">
+    <b>⚖️ Pruébalo tú:</b> inclina la caja con el deslizador. Vigila el punto rojo del suelo (donde cae la vertical del c.d.g.): mientras esté <b>dentro</b> de la zona verde (la base), aguanta; en cuanto se sale, ¡vuelca!
+    <div style="text-align:center;margin-top:12px">
+      <svg id="vuelco" viewBox="0 0 300 210" height="210" style="max-width:380px">
+        <line x1="20" y1="180" x2="280" y2="180" stroke="#5a6672" stroke-width="4"/>
+        <rect x="110" y="180" width="80" height="7" fill="#2e9e5b" id="baseline"/>
+        <text x="150" y="200" text-anchor="middle" font-size="12" fill="#2e9e5b">base de apoyo</text>
+        <g id="box">
+          <rect x="110" y="98" width="80" height="80" fill="#f4713b" opacity=".9" rx="4"/>
+          <circle cx="150" cy="138" r="6" fill="#0d3b66"/>
+          <text x="150" y="90" text-anchor="middle" font-size="11" fill="#0d3b66">c.d.g.</text>
+        </g>
+        <line id="plomo" x1="150" y1="138" x2="150" y2="180" stroke="#0d3b66" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <circle id="land" cx="150" cy="180" r="5" fill="#0d3b66"/>
+      </svg>
+      <div style="margin-top:6px">Inclinación: <input type="range" id="ang" min="0" max="55" value="0" oninput="tilt(this.value)" style="width:60%"> <span id="angv" style="font-weight:700">0°</span></div>
+      <div id="vstate" style="font-weight:800;margin-top:6px;color:var(--verde)">✅ Estable — la vertical cae dentro de la base</div>
+    </div>
+  </div>
+
+  <p><b>Reglas de la estabilidad.</b> Una estructura es más estable si:</p>
+  <div class="grid">
+    <div class="esf tra"><div class="ico">🧱</div><h4>Base ancha</h4><div class="ej">Cuanto mayor es la base de apoyo, más difícil es que la vertical del c.d.g. se salga.</div></div>
+    <div class="esf com"><div class="ico">⬇️</div><h4>Centro de gravedad bajo</h4><div class="ej">Cuanto más abajo esté, más hay que inclinar el objeto para que vuelque.</div></div>
+    <div class="esf fle"><div class="ico">⚓</div><h4>Anclaje o tirantes</h4><div class="ej">Fijar la estructura al suelo o sujetarla con cables evita que se mueva.</div></div>
+  </div>
+
+  <!-- NUEVA Actividad: centro de gravedad PUNTUABLE -->
+  <div class="act">
+    <span class="tag">🎯 Actividad 6 · ¿Vuelca o no vuelca? (puntúa)</span>
+    <h4>Aplica la regla del vuelco</h4>
+    <p>En cada caso, mira dónde cae la <b>vertical del c.d.g.</b> (línea de puntos) respecto a la <b>base verde</b> y decide. Pulsa tu respuesta.</p>
+    <div class="cgquiz" id="cgquiz">
+      <div class="cgcase" data-v="no">
+        <svg viewBox="0 0 120 120" height="110">
+          <line x1="10" y1="100" x2="110" y2="100" stroke="#5a6672" stroke-width="3"/>
+          <rect x="40" y="100" width="40" height="5" fill="#2e9e5b"/>
+          <rect x="42" y="45" width="36" height="55" fill="#f4713b" opacity=".85" rx="3"/>
+          <circle cx="60" cy="72" r="5" fill="#0d3b66"/>
+          <line x1="60" y1="72" x2="60" y2="100" stroke="#0d3b66" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>
+        <div class="qbtns"><button onclick="cgAns(this,'no')">No vuelca</button><button onclick="cgAns(this,'si')">Vuelca</button></div>
+        <div class="r"></div>
+      </div>
+      <div class="cgcase" data-v="si">
+        <svg viewBox="0 0 120 120" height="110">
+          <line x1="10" y1="100" x2="110" y2="100" stroke="#5a6672" stroke-width="3"/>
+          <rect x="30" y="100" width="34" height="5" fill="#2e9e5b"/>
+          <g transform="rotate(20 47 100)"><rect x="30" y="48" width="34" height="52" fill="#f4713b" opacity=".85" rx="3"/><circle cx="47" cy="72" r="5" fill="#0d3b66"/></g>
+          <line x1="73" y1="60" x2="73" y2="100" stroke="#d64545" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="73" cy="100" r="4" fill="#d64545"/>
+        </svg>
+        <div class="qbtns"><button onclick="cgAns(this,'no')">No vuelca</button><button onclick="cgAns(this,'si')">Vuelca</button></div>
+        <div class="r"></div>
+      </div>
+      <div class="cgcase" data-v="no">
+        <svg viewBox="0 0 120 120" height="110">
+          <line x1="10" y1="100" x2="110" y2="100" stroke="#5a6672" stroke-width="3"/>
+          <rect x="25" y="100" width="70" height="5" fill="#2e9e5b"/>
+          <path d="M45 100 L75 100 L82 55 L38 55 Z" fill="#f4713b" opacity=".85"/>
+          <circle cx="60" cy="82" r="5" fill="#0d3b66"/>
+          <line x1="60" y1="82" x2="60" y2="100" stroke="#0d3b66" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>
+        <div class="qbtns"><button onclick="cgAns(this,'no')">No vuelca</button><button onclick="cgAns(this,'si')">Vuelca</button></div>
+        <div class="r"></div>
+      </div>
+      <div class="cgcase" data-v="si">
+        <svg viewBox="0 0 120 120" height="110">
+          <line x1="10" y1="100" x2="110" y2="100" stroke="#5a6672" stroke-width="3"/>
+          <rect x="48" y="100" width="24" height="5" fill="#2e9e5b"/>
+          <g transform="rotate(15 60 100)"><rect x="48" y="30" width="24" height="70" fill="#f4713b" opacity=".85" rx="3"/><circle cx="60" cy="60" r="5" fill="#0d3b66"/></g>
+          <line x1="80" y1="42" x2="80" y2="100" stroke="#d64545" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="80" cy="100" r="4" fill="#d64545"/>
+        </svg>
+        <div class="qbtns"><button onclick="cgAns(this,'no')">No vuelca</button><button onclick="cgAns(this,'si')">Vuelca</button></div>
+        <div class="r"></div>
+      </div>
+    </div>
+    <div class="scorebox" id="cg-score" style="display:none"></div>
+    <div class="tip" style="margin-top:14px"><b>Fíjate:</b> las torres altas y estrechas (base pequeña, c.d.g. alto) vuelcan con poca inclinación. Los objetos bajos y anchos son mucho más estables. Por eso un camión de carga lleva el peso abajo y una grúa lleva contrapesos.</div>
+  </div>
+
+  <!-- Actividad 6: V/F PUNTUABLE -->
+  <div class="act">
+    <span class="tag">✅ Actividad 7 · Verdadero o Falso (puntúa)</span>
+    <h4>Demuestra lo que sabes de las propiedades</h4>
+    <div id="vfbox">
+      <div class="vf" data-v="true"><div class="txt">Cuanto más ancha es la base de un objeto, más estable es.</div><button onclick="vfAns(this,true)">Verdadero</button><button onclick="vfAns(this,false)">Falso</button><div class="res"></div></div>
+      <div class="vf" data-v="false"><div class="txt">El cuadrado es el polígono que no se deforma al empujar sus vértices.</div><button onclick="vfAns(this,true)">Verdadero</button><button onclick="vfAns(this,false)">Falso</button><div class="res"></div></div>
+      <div class="vf" data-v="true"><div class="txt">La resistencia depende del material, de la cantidad de material y de la forma.</div><button onclick="vfAns(this,true)">Verdadero</button><button onclick="vfAns(this,false)">Falso</button><div class="res"></div></div>
+      <div class="vf" data-v="false"><div class="txt">La rigidez es la capacidad de aguantar cargas sin romperse.</div><button onclick="vfAns(this,true)">Verdadero</button><button onclick="vfAns(this,false)">Falso</button><div class="res"></div></div>
+      <div class="vf" data-v="true"><div class="txt">Si la vertical del centro de gravedad cae fuera de la base, la estructura vuelca.</div><button onclick="vfAns(this,true)">Verdadero</button><button onclick="vfAns(this,false)">Falso</button><div class="res"></div></div>
+      <div class="vf" data-v="true"><div class="txt">Bajar el centro de gravedad hace más estable una estructura.</div><button onclick="vfAns(this,true)">Verdadero</button><button onclick="vfAns(this,false)">Falso</button><div class="res"></div></div>
+    </div>
+    <div class="scorebox" id="vf-score" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ============ RETO + RÚBRICA ============ -->
+<section class="card" id="reto">
+  <h2 class="sec">🏆 Reto de diseño</h2>
+  <p class="lead">Ahora eres ingeniera/o. Vas a aplicar TODO lo aprendido en un desafío por equipos.</p>
+
+  <h3 class="sub">🌉 Misión: la Torre más alta y estable</h3>
+  <p>En equipos de 3-4 personas, construid una <b>torre</b> lo más <b>alta</b> posible que aguante encima el <b>peso de una pelota</b> (o un vaso con arena) durante 10 segundos sin caerse ni deformarse en exceso.</p>
+  <div class="mats"><span>📰 20 hojas de periódico</span><span>🧻 1 rollo de cinta adhesiva</span><span>✂️ Tijeras</span><span>⚽ Un peso para la prueba</span><span>📏 Regla o metro</span></div>
+  <p><b>Reglas del juego:</b></p>
+  <ol class="pasos">
+    <li>Solo se pueden usar los materiales dados. Tiempo: 40 minutos.</li>
+    <li>La torre debe <b>sostenerse sola</b> (no vale apoyarla en la pared).</li>
+    <li>Antes de construir, haced un <b>boceto</b> y decidid dónde usaréis <b>triángulos</b> (rigidez), cómo será la <b>base</b> (estabilidad) y qué partes trabajarán a <b>compresión</b> y a <b>tracción</b>.</li>
+  </ol>
+  <div class="tip"><b>Pistas de ingeniero/a:</b> base ancha = más estable · triángulos = más rígido · tubos de papel enrollado = más resistentes que hojas planas · centro de gravedad bajo = no vuelca.</div>
+
+  <div class="act obs">
+    <span class="tag">🗒️ Cuaderno de ingeniería</span>
+    <h4>Antes, durante y después</h4>
+    <ol class="pasos">
+      <li><b>Antes:</b> dibujad el boceto y escribid vuestra estrategia (¿cómo lograréis resistencia, rigidez y estabilidad?).</li>
+      <li><b>Durante:</b> anotad un problema que os haya surgido y cómo lo resolvisteis.</li>
+      <li><b>Después:</b> medid la altura, probad el peso y escribid una mejora para una segunda versión.</li>
+    </ol>
+  </div>
+
+  <h3 class="sub">📋 Rúbrica de evaluación</h3>
+  <p>Elige el modo y pulsa en cada celda el nivel que corresponde. La puntuación se calcula sola.</p>
+  <div class="rub-toggle">
+    <button id="mode-auto" class="active" onclick="setMode('auto')">🙋 Autoevaluación</button>
+    <button id="mode-co" onclick="setMode('co')">👥 Coevaluación (otro equipo)</button>
+  </div>
+  <p id="mode-label" style="font-weight:700;color:var(--morado)">Modo actual: Autoevaluación — evalúa el trabajo de <b>tu propio equipo</b> con honestidad.</p>
+
+  <table class="rub" id="rubrica">
+    <thead><tr><th>Criterio</th><th>Excelente (4)</th><th>Bien (3)</th><th>Regular (2)</th><th>Mejorable (1)</th></tr></thead>
+    <tbody>
+      <tr><td class="crit">🧱 Resistencia<br><small>Aguanta el peso</small></td><td class="lvl" data-p="4">Sostiene el peso sin problema y sobra margen.</td><td class="lvl" data-p="3">Sostiene el peso justo.</td><td class="lvl" data-p="2">Aguanta pero se nota que sufre.</td><td class="lvl" data-p="1">No llega a sostener el peso.</td></tr>
+      <tr><td class="crit">📐 Rigidez<br><small>Uso de triángulos</small></td><td class="lvl" data-p="4">Triangulación clara; apenas se deforma.</td><td class="lvl" data-p="3">Usa algún triángulo; se deforma poco.</td><td class="lvl" data-p="2">Casi sin triángulos; se deforma bastante.</td><td class="lvl" data-p="1">Sin triangulación; muy deformable.</td></tr>
+      <tr><td class="crit">⚖️ Estabilidad<br><small>No vuelca</small></td><td class="lvl" data-p="4">Base ancha y c.d.g. bajo; muy firme.</td><td class="lvl" data-p="3">Estable, aunque se podría mejorar la base.</td><td class="lvl" data-p="2">Se tambalea con facilidad.</td><td class="lvl" data-p="1">Vuelca o casi vuelca.</td></tr>
+      <tr><td class="crit">📏 Altura lograda</td><td class="lvl" data-p="4">Muy alta para los materiales dados.</td><td class="lvl" data-p="3">Altura notable.</td><td class="lvl" data-p="2">Altura escasa.</td><td class="lvl" data-p="1">Muy baja.</td></tr>
+      <tr><td class="crit">🗒️ Cuaderno y diseño<br><small>Boceto y explicación</small></td><td class="lvl" data-p="4">Boceto claro y explica resistencia, rigidez y estabilidad.</td><td class="lvl" data-p="3">Boceto y explicación correctos.</td><td class="lvl" data-p="2">Boceto o explicación incompletos.</td><td class="lvl" data-p="1">Sin boceto ni explicación.</td></tr>
+      <tr><td class="crit">🤝 Trabajo en equipo</td><td class="lvl" data-p="4">Todos participan y se reparten tareas.</td><td class="lvl" data-p="3">Buen reparto, con pequeños desajustes.</td><td class="lvl" data-p="2">Trabaja solo una parte del equipo.</td><td class="lvl" data-p="1">Poca colaboración.</td></tr>
+    </tbody>
+  </table>
+  <div style="text-align:center;margin-top:10px">
+    <span class="score">Puntuación: <span id="rub-score">0</span> / 24</span>
+    <div id="rub-msg" style="margin-top:6px;color:var(--gris)">Selecciona un nivel en cada fila.</div>
+    <button class="btn mini" style="margin-top:10px" onclick="resetRub()">↺ Reiniciar rúbrica</button>
+  </div>
+  <div class="tip" style="margin-top:20px"><b>Para reflexionar en clase:</b> comparad la autoevaluación de cada equipo con la coevaluación que le dio otro grupo. ¿Coinciden? ¿En qué criterio sois más críticos con vosotros mismos?</div>
+</section>
+
+<!-- ============ RESULTADOS ============ -->
+<section class="card" id="resultados">
+  <h2 class="sec">⭐ Tu puntuación total</h2>
+  <p class="lead">Aquí se suman automáticamente los puntos que consigues en las actividades puntuables. ¡Sube de nivel y desbloquea insignias!</p>
+  <div class="rankhero">
+    <div class="rk-emoji" id="rk-emoji">🧱</div>
+    <div class="rk-info">
+      <div class="rk-name" id="rk-name">Aprendiz de obra</div>
+      <div class="rk-next" id="rk-next">Empieza a completar actividades para subir de nivel.</div>
+      <div class="rk-prog"><div id="rk-prog-fill"></div></div>
+    </div>
+  </div>
+  <div class="badges2" id="badges2"></div>
+  <div class="brk" id="breakdown"></div>
+  <div class="scorebox" id="global-score">Todavía no has completado ninguna actividad puntuable. ¡Empieza a jugar! 🎮</div>
+  <div class="pdfbox">
+    <label for="studentName"><b>📄 Genera tu boletín para entregar al profe</b></label>
+    <div class="pdfrow">
+      <input id="studentName" type="text" placeholder="Escribe tu nombre y apellidos">
+      <button class="btn" onclick="genPDF()">Generar PDF</button>
+    </div>
+    <div class="pdfhint">Se abrirá el cuadro de impresión: elige <b>“Guardar como PDF”</b>. El boletín incluye tu nombre, la fecha, tu nivel y todas tus puntuaciones.</div>
+  </div>
+  <p style="font-size:.85rem;color:var(--gris);margin-top:10px">💡 Las actividades de <b>arrastrar y soltar</b> (1 y 4) y los <b>experimentos</b> no suman aquí, pero también cuentan para aprender. El marcador de arriba a la derecha te sigue a medida que avanzas.</p>
+</section>
+
+<!-- ============ FUENTES ============ -->
+<div class="fuentes">
+  <h3>📚 Fuentes y referencias</h3>
+  <p style="font-size:.9rem;color:var(--gris)"><span class="v">● Verificado</span> = consultado en fuente oficial o fiable. <span class="i">● Inferido</span> = elaboración pedagógica propia a partir del currículo y del documento base de aula.</p>
+  <ul>
+    <li><span class="v">● Verificado</span> — <b>Decreto 156/2022, de 15 de septiembre</b>, ordenación y currículo de la ESO en Galicia (DOG núm. 183, 26/09/2022). Tecnoloxía e Dixitalización, 2º ESO. <a href="https://www.xunta.gal/dog/Publicados/2022/20220926/AnuncioG0655-190922-0002_gl.html" target="_blank" rel="noopener">Texto oficial (DOG)</a></li>
+    <li><span class="v">● Verificado</span> — <b>Decreto 117/2023, de 27 de julio</b> (modificación del Decreto 156/2022). <a href="https://www.xunta.gal/dog" target="_blank" rel="noopener">Diario Oficial de Galicia</a></li>
+    <li><span class="v">● Verificado</span> — <b>Real Decreto 217/2022</b>, enseñanzas mínimas de la ESO (Perfil de salida y competencias clave). <a href="https://www.boe.es/eli/es/rd/2022/03/29/217" target="_blank" rel="noopener">BOE</a></li>
+    <li><span class="i">● Inferido</span> — Contenidos teóricos (definiciones de fuerza, estructura, cargas, esfuerzos y propiedades) adaptados del documento de aula <i>«Estructuras»</i> aportado por la docente.</li>
+    <li><span class="i">● Inferido</span> — Actividades, experimentos, animaciones, reto, rúbrica y medidas DUA: elaboración pedagógica propia alineada con el currículo citado.</li>
+  </ul>
+  <p style="font-size:.82rem;color:var(--gris)">Figuras del documento original no incluidas por derechos de autor; sustituidas por diagramas propios (SVG). Recomendado verificar los enlaces del DOG/BOE antes de su uso en clase.</p>
+</div>
+
+<p class="footer">Material didáctico · Las Estructuras (I–III) · v3 · Tecnoloxía e Dixitalización · 2º ESO · IES da Illa de Arousa<br>Alineado con el Decreto 156/2022 · Hecho para aprender haciendo 🛠️<br><b>Creado por Susana Oubiña Falcón y Claude Opus 4.8 · Material educativo para el aula en la materia de Tecnología y Digitalización</b></p>
+
+</div>
+
+<div id="report"></div>
+
+<script>
+/* Barra de progreso */
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('pbar').style.width=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100+'%';});
+
+/* Animar tarjetas de esfuerzo */
+function togglePlay(card){
+  const on=card.classList.toggle('playing');
+  card.querySelectorAll('animate, animateTransform').forEach(function(a){ try{ on ? a.beginElement() : a.endElement(); }catch(e){} });
+  const tag=card.querySelector('.play');
+  if(tag) tag.textContent = on ? '⏸ parar' : '▶ animar';
+}
+
+/* ===== Marcador global de puntos ===== */
+const RES={
+  obs:{p:0,max:12,done:false,label:'🔎 Actividad 2 · Cazadores de estructuras'},
+  equil:{p:0,max:3,done:false,label:'⚖️ Actividad 3 · Equilibrio de fuerzas'},
+  quiz4:{p:0,max:4,done:false,label:'✅ Actividad 5 · Test rápido'},
+  cg:{p:0,max:4,done:false,label:'🎯 Actividad 6 · ¿Vuelca o no vuelca?'},
+  vf:{p:0,max:6,done:false,label:'✅ Actividad 7 · Verdadero o Falso'}
+};
+/* ===== Gamificación: rangos e insignias ===== */
+const RANKS=[
+  {min:0,emoji:'🧱',name:'Aprendiz de obra'},
+  {min:9,emoji:'👷',name:'Constructor/a'},
+  {min:16,emoji:'📐',name:'Ingeniero/a junior'},
+  {min:23,emoji:'🏗️',name:'Ingeniero/a de estructuras'},
+  {min:29,emoji:'🏆',name:'Maestro/a de estructuras'}
+];
+const BADGES=[
+  {key:'obs',ic:'🔎',nm:'Cazador/a'},
+  {key:'equil',ic:'⚖️',nm:'Equilibrista'},
+  {key:'quiz4',ic:'🧠',nm:'Sabio/a'},
+  {key:'cg',ic:'🎯',nm:'Antivuelco'},
+  {key:'vf',ic:'✅',nm:'Sin mitos'}
+];
+function rankFor(p){let r=RANKS[0]; for(const x of RANKS) if(p>=x.min) r=x; return r;}
+function nextRank(p){for(const x of RANKS) if(x.min>p) return x; return null;}
+let prevRank=null;
+function setRes(key,p){
+  const was=RES[key].done; RES[key].p=p; RES[key].done=true;
+  if(!was) toast('+'+p+' ⭐'+(p===RES[key].max?' · ¡insignia dorada! 🥇':''), p===RES[key].max?'gold':'pts');
+  renderGlobal();
+}
+function renderGlobal(){
+  let sum=0,max=0;
+  for(const k in RES){sum+=RES[k].p; max+=RES[k].max;}
+  document.getElementById('gpts').textContent=sum;
+  document.getElementById('gmax').textContent=max;
+  document.getElementById('gbarfill').style.width=(sum/max*100)+'%';
+  const rk=rankFor(sum), nx=nextRank(sum);
+  document.getElementById('grank').textContent=rk.emoji+' '+rk.name;
+  const rhE=document.getElementById('rk-emoji'),rhN=document.getElementById('rk-name'),rhX=document.getElementById('rk-next'),rhP=document.getElementById('rk-prog-fill');
+  if(rhE){
+    rhE.textContent=rk.emoji; rhN.textContent=rk.name;
+    if(nx){const span=nx.min-rk.min,into=sum-rk.min; rhP.style.width=Math.min(100,into/span*100)+'%'; rhX.textContent='Te faltan '+(nx.min-sum)+' pts para '+nx.emoji+' '+nx.name;}
+    else{rhP.style.width='100%'; rhX.textContent='¡Nivel máximo alcanzado! 🎉';}
+  }
+  const bc=document.getElementById('badges2');
+  if(bc){
+    bc.innerHTML='';
+    BADGES.forEach(b=>{const r=RES[b.key],on=r.done,gold=r.done&&r.p===r.max;
+      const d=document.createElement('div'); d.className='bdg'+(on?' on':'')+(gold?' gold':'');
+      d.innerHTML='<div class="ic">'+b.ic+'</div><div class="nm">'+b.nm+'</div><div class="st">'+(on?(r.p+'/'+r.max):'🔒')+'</div>'; bc.appendChild(d);});
+    const perfect=sum===max&&max>0;
+    const dm=document.createElement('div'); dm.className='bdg'+(perfect?' on gold':'');
+    dm.innerHTML='<div class="ic">🏆</div><div class="nm">Maestro/a</div><div class="st">'+(perfect?'¡Todo!':'🔒')+'</div>'; bc.appendChild(dm);
+  }
+  const brk=document.getElementById('breakdown'); brk.innerHTML='';
+  for(const k in RES){const r=RES[k]; const row=document.createElement('div'); row.className='row'+(r.done?' done':''); row.innerHTML='<span>'+r.label+'</span><span class="p">'+(r.done?(r.p+' / '+r.max):'— / '+r.max)+'</span>'; brk.appendChild(row);}
+  const anyDone=Object.values(RES).some(r=>r.done);
+  const sb=document.getElementById('global-score');
+  sb.innerHTML=anyDone?('Llevas <span class="big">'+sum+' / '+max+'</span> puntos '+medal(sum,max)):'Todavía no has completado ninguna actividad puntuable. ¡Empieza a jugar! 🎮';
+  if(prevRank!==null && rk.name!==prevRank && sum>0){ toast('¡Subiste de nivel! '+rk.emoji+' '+rk.name,'level'); confetti(); }
+  prevRank=rk.name;
+}
+function toast(msg,type){
+  let c=document.getElementById('toasts'); if(!c){c=document.createElement('div');c.id='toasts';document.body.appendChild(c);}
+  const t=document.createElement('div'); t.className='toast'+(type==='level'?' lvl':'')+(type==='gold'?' gold':''); t.textContent=msg;
+  c.appendChild(t); requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{t.classList.remove('show'); setTimeout(()=>t.remove(),400);},2600);
+}
+function confetti(){
+  const c=document.createElement('div'); c.className='confetti'; document.body.appendChild(c);
+  const cols=['#f4713b','#2e9e5b','#1b6ca8','#f6c445','#7b52ab','#d64545'];
+  for(let i=0;i<46;i++){const p=document.createElement('i'); p.style.left=Math.random()*100+'vw'; p.style.background=cols[i%cols.length]; p.style.animationDuration=(1.6+Math.random()*1.4)+'s'; p.style.transform='rotate('+Math.random()*360+'deg)'; c.appendChild(p);}
+  setTimeout(()=>c.remove(),3200);
+}
+
+/* ===== Boletín PDF con el nombre del alumno/a ===== */
+function escapeHTML(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function genPDF(){
+  const name=((document.getElementById('studentName')||{}).value||'').trim()||'Alumno/a';
+  let sum=0,max=0,rows='';
+  for(const k in RES){const r=RES[k]; sum+=r.p; max+=r.max;
+    rows+='<tr><td style="padding:7px 6px;border-bottom:1px solid #ccc">'+r.label+'</td><td style="padding:7px 6px;border-bottom:1px solid #ccc;text-align:center">'+(r.done?(r.p+' / '+r.max):'no realizada')+'</td></tr>';}
+  const rk=rankFor(sum);
+  const badges=BADGES.filter(b=>RES[b.key].done).map(b=>b.ic+' '+b.nm+(RES[b.key].p===RES[b.key].max?' 🥇':'')).join('  ·  ')||'—';
+  const date=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'});
+  const stamp=new Date().toLocaleString('es-ES');
+  document.getElementById('report').innerHTML=
+    '<div style="max-width:720px;margin:0 auto;padding:34px;font-family:Segoe UI,Arial,sans-serif;color:#111">'
+    +'<h1 style="margin:0 0 4px;font-size:22px">🏗️ Las Estructuras · 2º ESO — Boletín de actividades</h1>'
+    +'<p style="margin:0;color:#555">Tecnoloxía e Dixitalización · IES da Illa de Arousa</p>'
+    +'<hr style="margin:14px 0;border:none;border-top:3px solid #1b6ca8">'
+    +'<p style="font-size:17px"><b>Alumno/a:</b> '+escapeHTML(name)+'</p>'
+    +'<p><b>Fecha:</b> '+date+' &nbsp;&nbsp;|&nbsp;&nbsp; <b>Nivel alcanzado:</b> '+rk.emoji+' '+rk.name+'</p>'
+    +'<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:15px">'
+    +'<thead><tr><th style="text-align:left;padding:8px 6px;border-bottom:2px solid #333">Actividad</th><th style="padding:8px 6px;border-bottom:2px solid #333">Puntuación</th></tr></thead>'
+    +'<tbody>'+rows
+    +'<tr><td style="padding:9px 6px;border-top:2px solid #333"><b>PUNTUACIÓN TOTAL</b></td><td style="padding:9px 6px;border-top:2px solid #333;text-align:center;font-size:18px"><b>'+sum+' / '+max+'</b></td></tr>'
+    +'</tbody></table>'
+    +'<p><b>Insignias conseguidas:</b> '+badges+'</p>'
+    +'<div style="margin-top:40px;padding:12px 14px;border:1px solid #ccc;border-radius:8px;background:#f6f8fa;color:#444;font-size:13px">'
+    +'🔒 <b>Identificación digital.</b> Boletín generado automáticamente el '+stamp+' a nombre de <b>'+escapeHTML(name)+'</b>. Las puntuaciones se calculan de forma automática a partir de las respuestas registradas en la aplicación.'
+    +'</div>'
+    +'<p style="color:#555;font-size:13px;margin-top:12px">➡️ Entrega este PDF a tu profesor/a a través del aula virtual (E-Dixgal).</p>'
+    +'</div>';
+  const safe=name.replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim();
+  window._prevTitle=document.title;
+  document.title='Estructuras_'+safe;
+  document.body.classList.add('reporting');
+  window.print();
+}
+window.addEventListener('afterprint',function(){
+  document.body.classList.remove('reporting');
+  if(window._prevTitle!=null){document.title=window._prevTitle;}
+});
+function medal(c,t){const p=c/t; if(p===1)return'🏆 ¡Perfecto!'; if(p>=.66)return'👍 ¡Muy bien!'; if(p>=.34)return'🙂 Sigue repasando'; return'💪 Vuelve a intentarlo';}
+
+/* Quiz opción múltiple con puntuación */
+function initQuiz(quizId,scoreId,resKey){
+  const quiz=document.getElementById(quizId);
+  const qs=quiz.querySelectorAll('.q');
+  const total=qs.length; let answered=0, correct=0;
+  qs.forEach(q=>{
+    const ans=+q.dataset.answer, opts=q.querySelectorAll('.opt'), fb=q.querySelector('.fb');
+    opts.forEach((o,i)=>o.addEventListener('click',()=>{
+      if(q.dataset.done) return; q.dataset.done=1; answered++;
+      opts.forEach(x=>x.classList.add('dis'));
+      if(i===ans){o.classList.add('ok'); fb.textContent='✅ ¡Correcto!'; fb.className='fb show good'; correct++;}
+      else{o.classList.add('no'); opts[ans].classList.add('ok'); fb.textContent='❌ La respuesta correcta está marcada en verde.'; fb.className='fb show bad';}
+      if(answered===total){
+        const sb=document.getElementById(scoreId); sb.style.display='block';
+        sb.innerHTML='Tu puntuación: <span class="big">'+correct+' / '+total+'</span> '+medal(correct,total);
+        if(resKey) setRes(resKey,correct);
+      }
+    }));
+  });
+}
+
+/* Verdadero / Falso con puntuación */
+let vfCorrect=0, vfAnswered=0;
+const vfTotal=document.querySelectorAll('#vfbox .vf').length;
+function vfAns(btn,val){
+  const row=btn.closest('.vf'); if(row.dataset.done) return; row.dataset.done=1; vfAnswered++;
+  const correct=row.dataset.v==='true', res=row.querySelector('.res');
+  row.querySelectorAll('button').forEach(b=>b.disabled=true);
+  if(val===correct){btn.classList.add('ok'); res.textContent='✅ ¡Correcto!'; vfCorrect++;}
+  else{btn.classList.add('no'); res.textContent='❌ Era '+(correct?'Verdadero':'Falso')+'.';}
+  res.classList.add('show');
+  if(vfAnswered===vfTotal){const sb=document.getElementById('vf-score'); sb.style.display='block'; sb.innerHTML='Tu puntuación: <span class="big">'+vfCorrect+' / '+vfTotal+'</span> '+medal(vfCorrect,vfTotal); setRes('vf',vfCorrect);}
+}
+
+/* Observación puntuable */
+function checkObs(){
+  const rows=document.querySelectorAll('#obs .obsrow'); let pts=0; const max=rows.length*2;
+  rows.forEach(r=>{
+    const sels=r.querySelectorAll('select');
+    const [origen,funcion]=[r.dataset.o,r.dataset.f];
+    if(sels[0].value===origen){sels[0].classList.add('ok');sels[0].classList.remove('no');pts++;} else{sels[0].classList.add('no');sels[0].classList.remove('ok');}
+    if(sels[1].value===funcion){sels[1].classList.add('ok');sels[1].classList.remove('no');pts++;} else{sels[1].classList.add('no');sels[1].classList.remove('ok');}
+  });
+  const sb=document.getElementById('obs-score'); sb.style.display='block';
+  sb.innerHTML='Aciertos: <span class="big">'+pts+' / '+max+'</span> '+medal(pts,max)+'<br><span style="font-size:.85rem;color:#5a6672">Verde = correcto · Rojo = revísalo</span>';
+  setRes('obs',pts);
+}
+
+/* Centro de gravedad puntuable */
+let cgCorrect=0, cgAnswered=0;
+const cgTotal=document.querySelectorAll('#cgquiz .cgcase').length;
+function cgAns(btn,val){
+  const c=btn.closest('.cgcase'); if(c.dataset.done) return; c.dataset.done=1; cgAnswered++;
+  const correct=c.dataset.v, r=c.querySelector('.r');
+  c.querySelectorAll('button').forEach(b=>b.disabled=true);
+  if(val===correct){btn.classList.add('ok'); r.textContent='✅ ¡Correcto!'; r.style.color='var(--verde)'; cgCorrect++;}
+  else{btn.classList.add('no'); r.textContent='❌ Era: '+(correct==='si'?'vuelca':'no vuelca'); r.style.color='var(--rojo)';}
+  r.classList.add('show');
+  if(cgAnswered===cgTotal){const sb=document.getElementById('cg-score'); sb.style.display='block'; sb.innerHTML='Tu puntuación: <span class="big">'+cgCorrect+' / '+cgTotal+'</span> '+medal(cgCorrect,cgTotal); setRes('cg',cgCorrect);}
+}
+
+/* Arrastrar y soltar */
+let dragged=null;
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('dragstart',()=>dragged=c));
+document.querySelectorAll('.zone').forEach(z=>{
+  z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over');});
+  z.addEventListener('dragleave',()=>z.classList.remove('over'));
+  z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');if(dragged)z.querySelector('.drop').appendChild(dragged);});
+});
+document.querySelectorAll('.pool').forEach(p=>{
+  p.addEventListener('dragover',e=>e.preventDefault());
+  p.addEventListener('drop',e=>{e.preventDefault();if(dragged)p.appendChild(dragged);});
+});
+function checkDnd(id){
+  const box=document.getElementById(id); let ok=0,total=0;
+  box.querySelectorAll('.zone').forEach(z=>{z.classList.remove('err');const cat=z.dataset.cat;z.querySelectorAll('.chip').forEach(ch=>{total++;if(ch.dataset.cat===cat)ok++;else z.classList.add('err');});});
+  const poolLeft=box.querySelector('.pool').querySelectorAll('.chip').length;
+  const fb=document.getElementById(id+'-fb');
+  if(poolLeft>0){fb.textContent='⚠️ Te quedan fichas sin colocar.';fb.style.color='#c67b12';return;}
+  if(ok===total){fb.textContent='🎉 ¡Perfecto! '+ok+'/'+total;fb.style.color='var(--verde)';}
+  else{fb.textContent='Casi... '+ok+'/'+total+' bien. Revisa las cajas en rojo.';fb.style.color='var(--rojo)';}
+}
+
+/* Demo triangulación */
+let pushed=false;
+function pushShapes(){
+  pushed=!pushed;
+  const sq=document.querySelector('#sq polygon');
+  sq.setAttribute('points', pushed ? '30,120 55,40 135,40 110,120' : '30,120 30,40 110,40 110,120');
+}
+
+/* Demo vuelco */
+function tilt(a){
+  a=+a; document.getElementById('angv').textContent=a+'°';
+  document.getElementById('box').setAttribute('transform','rotate('+a+' 190 180)');
+  // recalcular dónde cae la vertical del c.d.g. tras rotar sobre el pivote (190,180)
+  const cx=150, cy=138, px=190, py=180, rad=a*Math.PI/180;
+  const nx=px+(cx-px)*Math.cos(rad)-(cy-py)*Math.sin(rad);
+  const ny=py+(cx-px)*Math.sin(rad)+(cy-py)*Math.cos(rad);
+  const plomo=document.getElementById('plomo'); const land=document.getElementById('land');
+  plomo.setAttribute('x1',nx); plomo.setAttribute('y1',ny); plomo.setAttribute('x2',nx); plomo.setAttribute('y2',180);
+  land.setAttribute('cx',nx);
+  const st=document.getElementById('vstate');
+  const inside = nx<=190 && nx>=110;
+  if(inside){plomo.setAttribute('stroke','#0d3b66');land.setAttribute('fill','#0d3b66');st.textContent='✅ Estable — la vertical cae dentro de la base';st.style.color='var(--verde)';}
+  else{plomo.setAttribute('stroke','#d64545');land.setAttribute('fill','#d64545');st.textContent='⚠️ ¡Vuelca! La vertical del c.d.g. se salió de la base';st.style.color='var(--rojo)';}
+}
+
+/* Rúbrica */
+let mode='auto'; const scores={auto:{},co:{}};
+function setMode(m){
+  mode=m;
+  document.getElementById('mode-auto').classList.toggle('active',m==='auto');
+  document.getElementById('mode-co').classList.toggle('active',m==='co');
+  document.getElementById('mode-label').innerHTML= m==='auto'
+    ? 'Modo actual: <b>Autoevaluación</b> — evalúa el trabajo de <b>tu propio equipo</b> con honestidad.'
+    : 'Modo actual: <b>Coevaluación</b> — evalúa la torre de <b>otro equipo</b> de forma justa.';
+  renderRub();
+}
+document.querySelectorAll('#rubrica td.lvl').forEach(td=>td.addEventListener('click',()=>{
+  const row=td.parentElement; const rowIdx=[...row.parentElement.children].indexOf(row);
+  scores[mode][rowIdx]=+td.dataset.p; renderRub();
+}));
+function renderRub(){
+  const rows=document.querySelectorAll('#rubrica tbody tr'); let total=0,count=0;
+  rows.forEach((row,ri)=>{row.querySelectorAll('td.lvl').forEach(td=>td.classList.toggle('sel',scores[mode][ri]===+td.dataset.p));if(scores[mode][ri]){total+=scores[mode][ri];count++;}});
+  document.getElementById('rub-score').textContent=total;
+  const msg=document.getElementById('rub-msg');
+  if(count<6){msg.textContent='Faltan '+(6-count)+' criterios por evaluar.';}
+  else{let t; if(total>=21)t='🏆 ¡Excelente estructura! Sois grandes ingenieros/as.'; else if(total>=15)t='👍 Buen trabajo, con detalles que pulir.'; else if(total>=9)t='🔧 Aceptable: repasad rigidez y estabilidad.'; else t='💡 Toca rediseñar. ¡Cada intento enseña!'; msg.textContent=t;}
+}
+function resetRub(){scores[mode]={};renderRub();}
+
+/* Simulador de equilibrio de fuerzas */
+let simFloor=true, simBody='rigid';
+function setFloor(v){simFloor=v; document.getElementById('fl-on').classList.toggle('active',v); document.getElementById('fl-off').classList.toggle('active',!v); renderSim();}
+function setBody(b){simBody=b; document.getElementById('bd-rig').classList.toggle('active',b==='rigid'); document.getElementById('bd-soft').classList.toggle('active',b==='soft'); renderSim();}
+function renderSim(){
+  const p=document.getElementById('person'), aR=document.getElementById('arrowR'), st=document.getElementById('simstate');
+  if(!simFloor){
+    p.classList.add('falling'); p.style.transform=''; aR.style.display='none';
+    st.innerHTML='❌ <b>Sin suelo:</b> solo actúa el <b style="color:#d64545">peso</b> (hacia abajo). No hay nada que lo equilibre → el cuerpo <b>cae</b>.';
+  }else{
+    p.classList.remove('falling'); aR.style.display='';
+    if(simBody==='soft'){p.style.transform='scaleY(0.72)'; st.innerHTML='🟠 <b>Cuerpo blando:</b> el <b style="color:#d64545">peso</b> y la <b style="color:#2e9e5b">reacción</b> se equilibran (no se mueve), pero al ser poco rígido <b>se deforma</b> mucho.';}
+    else{p.style.transform='scaleY(0.97)'; st.innerHTML='✅ <b>Cuerpo rígido:</b> <b style="color:#d64545">peso</b> = <b style="color:#2e9e5b">reacción</b> → fuerzas <b>equilibradas</b> → no se mueve. Y al ser rígido, casi no se deforma.';}
+  }
+}
+
+/* Inicializar quizzes puntuables y marcador */
+initQuiz('quiz4','quiz4-score','quiz4');
+initQuiz('quizE','quizE-score','equil');
+renderSim();
+renderGlobal();
+</script>
+</body>
+</html>
