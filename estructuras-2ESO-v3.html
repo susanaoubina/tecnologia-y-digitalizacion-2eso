@@ -1001,7 +1001,7 @@ svg{max-width:100%}
   <div class="brk" id="breakdown"></div>
   <div class="scorebox" id="global-score">Todavía no has completado ninguna actividad puntuable. ¡Empieza a jugar! 🎮</div>
   <div class="pdfbox">
-    <label for="studentName"><b>📄 Genera tu boletín para entregar al profe</b></label>
+    <label for="studentName"><b>📄 Genera tu boletín para entregar a tu profesor/a</b></label>
     <div class="pdfrow">
       <input id="studentName" type="text" placeholder="Escribe tu nombre y apellidos">
       <button class="btn" onclick="genPDF()">Generar PDF</button>
@@ -1146,7 +1146,7 @@ function genPDF(){
     +'<div style="margin-top:40px;padding:12px 14px;border:1px solid #ccc;border-radius:8px;background:#f6f8fa;color:#444;font-size:13px">'
     +'🔒 <b>Identificación digital.</b> Boletín generado automáticamente el '+stamp+' a nombre de <b>'+escapeHTML(name)+'</b>. Las puntuaciones se calculan de forma automática a partir de las respuestas registradas en la aplicación.'
     +'</div>'
-    +'<p style="color:#555;font-size:13px;margin-top:12px">➡️ Entrega este PDF a tu profesor/a a través del aula virtual (E-Dixgal).</p>'
+    +'<p style="color:#555;font-size:13px;margin-top:12px">➡️ Entrega este PDF a tu profesor/a a través del aula virtual (o EVA E-Dixgal).</p>'
     +'</div>';
   const safe=name.replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim();
   window._prevTitle=document.title;
