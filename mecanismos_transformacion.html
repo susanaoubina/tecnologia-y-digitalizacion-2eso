@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mecanismos de transformación de movimiento · Tecnoloxía e Dixitalización 2ESO</title>
+<style>
+  :root{
+    --bg:#f6e9cf; --panel:#fffaf0; --panel2:#f3e3c4; --ink:#402a15; --muted:#8a6a45;
+    --line:#e4cfa4; --gold:#e08a1a; --canvas:#fdf4e3;
+    --c-torno:#c0392b; --c-cremallera:#e67e22; --c-tornillo:#c99a1e;
+    --c-leva:#c2417a;   --c-biela:#b5651d;    --c-cig:#7f8b2e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-y:scroll;scrollbar-gutter:stable}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+       background:radial-gradient(1100px 650px at 80% -8%,#fbf1d8 0%,var(--bg) 60%);
+       color:var(--ink);line-height:1.6}
+  header.hero{padding:44px 22px 30px;text-align:center;
+       background:linear-gradient(135deg,#f6a623 0%,#e8663d 42%,#d1462f 72%,#a8324e 100%);
+       color:#fff8ee;box-shadow:0 10px 40px rgba(120,60,20,.28)}
+  .hero .kicker{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;opacity:.95;font-weight:700}
+  .hero h1{margin:.35em auto .25em;font-size:clamp(1.5rem,3.6vw,2.6rem);max-width:900px;text-shadow:0 2px 10px rgba(80,30,10,.3)}
+  .hero p{max-width:720px;margin:0 auto;opacity:.98;font-size:1.02rem}
+  .hero .meta{margin-top:14px;font-size:.85rem;opacity:.95}
+  .badge-v{display:inline-block;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.5);border-radius:999px;
+       padding:2px 10px;font-size:.72rem;font-weight:700;letter-spacing:.1em;margin-top:10px}
+  .wrap{max-width:1000px;margin:0 auto;padding:22px}
+  .intro{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:26px 0;box-shadow:0 4px 18px rgba(150,100,40,.10)}
+  .intro h2{margin:.1em 0 .5em;font-size:1.25rem}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  .split .box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .split .box h3{margin:.1em 0 .4em;font-size:1rem}
+  .split .box.tras{border-left:4px solid var(--c-torno)}
+  .split .box.trans{border-left:4px solid var(--c-cig)}
+  @media(max-width:640px){.split{grid-template-columns:1fr}}
+  nav.pills{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+       padding:12px;background:rgba(246,233,207,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.pills a{color:var(--ink);text-decoration:none;font-size:.82rem;font-weight:600;padding:7px 12px;border-radius:999px;
+       border:1px solid var(--line);background:var(--panel);transition:.15s;white-space:nowrap}
+  nav.pills a:hover{transform:translateY(-1px);border-color:var(--gold)}
+  .blocklabel{margin:34px 0 4px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:center}
+  .mech{--c:#888;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);
+        border-radius:20px;padding:22px 22px 24px;margin:16px 0 30px;box-shadow:0 8px 26px rgba(150,100,40,.14);scroll-margin-top:64px}
+  .mech .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+        color:#fff8ee;background:var(--c);padding:4px 10px;border-radius:999px}
+  .mech h2{margin:.5em 0 .1em;font-size:1.5rem;color:var(--c)}
+  .mech .sub{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+  .stage{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+  @media(max-width:760px){.stage{grid-template-columns:1fr}}
+  .simbox{background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:10px}
+  .simbox svg{width:100%;height:auto;display:block;border-radius:8px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+  .btn{cursor:pointer;border:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:.85rem;color:#fff8ee;background:var(--c)}
+  .btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+  .controls label{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+  input[type=range]{accent-color:var(--c)}
+  .segmented{display:inline-flex;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .segmented button{cursor:pointer;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:.8rem;padding:6px 11px;border-radius:8px}
+  .segmented button.active{background:var(--c);color:#fff8ee}
+  .readout{font-family:'Consolas',monospace;font-size:.82rem;color:var(--ink);background:var(--panel2);
+        border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:8px;
+        font-variant-numeric:tabular-nums;min-height:2.6em}
+  .readout b{color:var(--c)}
+  .explain h4{margin:2px 0 4px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+  .explain p{margin:0 0 12px;font-size:.96rem}
+  .formula{background:var(--panel2);border:1px dashed var(--c);border-radius:12px;padding:10px 14px;margin:4px 0 12px;font-size:.95rem}
+  .formula code{font-family:'Consolas',monospace;color:#9a4a10;font-weight:700;font-size:1rem}
+  .uses{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px}
+  .uses li{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.8rem}
+  .reto{background:linear-gradient(135deg,rgba(224,138,26,.16),rgba(224,138,26,.04));border:1px solid rgba(224,138,26,.4);
+        border-radius:12px;padding:12px 14px;margin-top:10px}
+  .reto b{color:#b5650f}
+  .reto details{margin-top:8px}
+  .reto summary{cursor:pointer;font-weight:700;color:#b5650f;font-size:.85rem;list-style:none}
+  .reto summary::-webkit-details-marker{display:none}
+  .reto summary::before{content:"▸ ";}
+  .reto details[open] summary::before{content:"▾ ";}
+  .reto .pistatxt{margin:.5em 0 0;font-size:.9rem;background:var(--panel);border:1px dashed rgba(224,138,26,.5);border-radius:8px;padding:8px 10px}
+  .levatypes{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+  .levatypes p{margin:.2em 0;font-size:.88rem}
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:24px 22px 50px}
+  footer h2{font-size:1.1rem;margin:0 0 10px}
+  footer ul{margin:0;padding-left:18px}
+  footer a{color:#9a4a10;word-break:break-all;font-size:.85rem}
+  .note{color:var(--muted);font-size:.82rem;margin-top:14px}
+  .top{position:fixed;right:16px;bottom:16px;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+        border-radius:50%;width:46px;height:46px;font-size:1.2rem;cursor:pointer;z-index:30;box-shadow:0 6px 16px rgba(150,100,40,.3)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">Tecnoloxía e Dixitalización · 2.º ESO · IES da Illa de Arousa</div>
+  <h1>Mecanismos de transformación del movimiento</h1>
+  <p>De un giro a un empujón. Descubre, moviendo tú mismo las máquinas, cómo seis mecanismos convierten un tipo de movimiento en otro completamente distinto.</p>
+  <div class="meta">6 simulaciones interactivas · con el nombre de cada pieza · 3 tipos de leva</div>
+</header>
+
+<nav class="pills">
+  <a href="#torno">Manivela-torno</a>
+  <a href="#cremallera">Piñón-cremallera</a>
+  <a href="#tornillo">Tornillo-tuerca</a>
+  <a href="#leva">Excéntrica y levas</a>
+  <a href="#biela">Biela-manivela</a>
+  <a href="#cig">Cigüeñal</a>
+</nav>
+
+<div class="wrap">
+
+  <section class="intro">
+    <h2>¿Transmitir o transformar? Esa es la cuestión 🤔</h2>
+    <p>Ya conoces los mecanismos de <em>transmisión</em>: engranajes, poleas o correas que pasan el movimiento de un sitio a otro <strong>manteniendo su tipo</strong> (un giro sigue siendo un giro). Los mecanismos de <em>transformación</em> son más ambiciosos: <strong>cambian la naturaleza del movimiento</strong>.</p>
+    <div class="split">
+      <div class="box trans">
+        <h3>🔁 Transmisión (lo que ya sabes)</h3>
+        <p style="margin:0">Giro ➜ giro. Un engranaje mueve a otro; la rueda de una bici mueve al piñón. El movimiento viaja, pero no cambia de forma.</p>
+      </div>
+      <div class="box tras">
+        <h3>✨ Transformación (lo nuevo)</h3>
+        <p style="margin:0">Giro ➜ desplazamiento (o al revés). Una manivela que sube un cubo, un motor que empuja pistones. El movimiento <strong>se convierte</strong> en otro.</p>
+      </div>
+    </div>
+    <p style="margin-top:14px;color:var(--muted)">Dos familias: mecanismos que pasan de <strong>circular a lineal continuo</strong> (y viceversa), y mecanismos que pasan de <strong>circular a lineal alternativo</strong> (de ida y vuelta, como un pistón). Cada simulación lleva el nombre de sus piezas: ¡obsérvalas y muévelas!</p>
+  </section>
+
+  <div class="blocklabel">Bloque 1 · Movimiento circular ↔ lineal continuo</div>
+
+  <!-- 1. MANIVELA-TORNO -->
+  <section class="mech" id="torno" style="--c:var(--c-torno)">
+    <span class="tag">Circular ➜ Lineal</span>
+    <h2>1 · Conjunto manivela-torno</h2>
+    <p class="sub">Giras una manivela y una carga sube. El invento que sacó agua de los pozos durante siglos.</p>
+    <div class="stage">
+      <div>
+        <div class="simbox"><svg id="svg-torno" viewBox="0 0 460 320"></svg></div>
+        <div class="controls">
+          <button class="btn" data-play="torno">⏸ Pausa</button>
+          <label>Velocidad <input type="range" min="0.2" max="2.5" step="0.1" value="0.3" data-speed="torno"></label>
+          <button class="btn ghost" data-reset="torno">↺ Reiniciar</button>
+        </div>
+        <div class="readout" id="out-torno"></div>
+      </div>
+      <div class="explain">
+        <h4>¿Cómo funciona?</h4>
+        <p>La <strong>manivela</strong> (en rojo) describe un círculo grande de radio <em>R</em>. Está unida al mismo <strong>eje</strong> que el <strong>torno</strong> (en amarillo), el cilindro de radio <em>r</em>, mucho menor. Al girar en un sentido, el <strong>cable</strong> (en marrón) se enrolla y la carga <strong>sube</strong>; al girar en el otro, se desenrolla y <strong>baja</strong>. En la simulación puedes comparar el tamaño de <em>R</em> frente a <em>r</em>: por eso ganas fuerza.</p>
+        <h4>La clave: ganas fuerza</h4>
+        <div class="formula">Ventaja mecánica: <code>VM = R / r</code><br>Con poca fuerza en la manivela levantas mucho peso… a cambio de girar más.</div>
+        <h4>¿Dónde lo ves?</h4>
+        <ul class="uses"><li>Pozos de agua</li><li>Grúas manuales</li><li>Anclas de barcos</li><li>Cabrestantes</li></ul>
+        <div class="reto"><b>🎯 Reto:</b> Si la manivela mide 40 cm y el torno 8 cm, ¿cuántas veces multiplicas tu fuerza?
+          <details><summary>💡 Ver pista</summary><p class="pistatxt">La ventaja mecánica es <em>VM = R/r</em>. Aquí R = 40 cm (manivela) y r = 8 cm (torno): solo tienes que dividir 40 entre 8.</p></details></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PIÑÓN-CREMALLERA -->
+  <section class="mech" id="cremallera" style="--c:var(--c-cremallera)">
+    <span class="tag">Circular ⇄ Lineal · Reversible</span>
+    <h2>2 · Piñón-cremallera</h2>
+    <p class="sub">Una rueda dentada y una barra dentada. Elige quién manda: el piñón puede mover a la cremallera… o la cremallera al piñón.</p>
+    <div class="stage">
+      <div>
+        <div class="simbox"><svg id="svg-cremallera" viewBox="0 0 400 300"></svg></div>
+        <div class="controls">
+          <span class="segmented" data-seg="motriz">
+            <button data-motriz="pinon" class="active">⚙ Motriz: piñón</button>
+            <button data-motriz="rack">▭ Motriz: cremallera</button>
+          </span>
+          <button class="btn" data-play="cremallera">⏸ Pausa</button>
+          <label>Velocidad <input type="range" min="0.2" max="2.5" step="0.1" value="0.5" data-speed="cremallera"></label>
+          <button class="btn ghost" data-dir="cremallera">⇆ Invertir sentido</button>
+        </div>
+        <div class="readout" id="out-cremallera"></div>
+      </div>
+      <div class="explain">
+        <h4>¿Cómo funciona?</h4>
+        <p>El <strong>piñón</strong> es una rueda dentada que engrana con la <strong>cremallera</strong>, una barra recta con dientes. Cada diente del piñón empuja un diente de la barra. Es un mecanismo <strong>reversible</strong>: si el motriz es el piñón, su giro mueve la barra en línea recta; si el motriz es la cremallera, empujarla hace girar el piñón. Prueba el selector.</p>
+        <h4>La clave: avance por vuelta</h4>
+        <div class="formula">Por cada vuelta completa del piñón, la cremallera avanza:<br><code>avance = π · d</code> (d = diámetro del piñón)</div>
+        <h4>¿Dónde lo ves?</h4>
+        <ul class="uses"><li>Dirección del coche</li><li>Trenes de cremallera</li><li>Puertas correderas</li><li>Sacacorchos de palanca</li></ul>
+        <div class="reto"><b>🎯 Reto:</b> En la dirección del coche, el volante gira el piñón (motriz) y mueve la cremallera. En un tren de cremallera de montaña, ¿quién es el motriz?
+          <details><summary>💡 Ver pista</summary><p class="pistatxt">La cremallera va fija en el suelo, a lo largo de toda la vía. Piensa qué pieza lleva el motor de la locomotora y "trepa" sobre esa cremallera.</p></details></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TORNILLO-TUERCA -->
+  <section class="mech" id="tornillo" style="--c:var(--c-tornillo)">
+    <span class="tag">Circular ➜ Lineal</span>
+    <h2>3 · Tornillo-tuerca</h2>
+    <p class="sub">Giras y algo avanza muy despacio pero con una fuerza enorme. La magia está en la rosca.</p>
+    <div class="stage">
+      <div>
+        <div class="simbox"><svg id="svg-tornillo" viewBox="0 0 400 300"></svg></div>
+        <div class="controls">
+          <button class="btn" data-play="tornillo">⏸ Pausa</button>
+          <label>Velocidad <input type="range" min="0.2" max="2.5" step="0.1" value="0.5" data-speed="tornillo"></label>
+          <button class="btn ghost" data-reset="tornillo">↺ Reiniciar</button>
+        </div>
+        <div class="readout" id="out-tornillo"></div>
+      </div>
+      <div class="explain">
+        <h4>¿Cómo funciona?</h4>
+        <p>El <strong>tornillo</strong> gira sobre su eje pero no se desplaza. Como la <strong>tuerca</strong> no puede girar (una guía se lo impide), no le queda otra que deslizar por la rosca. Al girar en un sentido la tuerca <strong>avanza</strong>; al girar en el otro, <strong>retrocede</strong>. Un giro completo la mueve exactamente <strong>un paso de rosca</strong>: poco recorrido, pero muchísima fuerza.</p>
+        <h4>La clave: el paso de rosca</h4>
+        <div class="formula">Avance de la tuerca:<br><code>avance = paso × nº de vueltas</code></div>
+        <p style="margin:.2em 0 12px"><strong>⚠️ No es reversible:</strong> una fuerza longitudinal (empujar en línea recta) <strong>no hace girar</strong> el tornillo ni la tuerca. La rosca se autobloquea y por eso aguanta cargas sin aflojarse.</p>
+        <h4>¿Dónde lo ves?</h4>
+        <ul class="uses"><li>Tornillo de banco (taller)</li><li>Gatos de coche</li><li>Prensas</li><li>Grifos</li></ul>
+        <div class="reto"><b>🎯 Reto:</b> El tornillo de banco aprieta con fuerza aunque giras suave. ¿Por qué casi no avanza en cada vuelta?
+          <details><summary>💡 Ver pista</summary><p class="pistatxt">En cada vuelta la tuerca avanza justo un <em>paso de rosca</em>. Piensa qué pasa con la fuerza cuando ese paso es muy pequeño (recorrido corto ↔ mucha fuerza).</p></details></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="blocklabel">Bloque 2 · Movimiento circular ➜ lineal alternativo (de ida y vuelta)</div>
+
+  <!-- 4. EXCÉNTRICA Y LEVAS -->
+  <section class="mech" id="leva" style="--c:var(--c-leva)">
+    <span class="tag">Circular ➜ Alternativo</span>
+    <h2>4 · Excéntrica y tipos de leva</h2>
+    <p class="sub">Una pieza gira y empuja un seguidor arriba y abajo. Según su forma, el movimiento cambia por completo. ¡Cambia de tipo y observa!</p>
+    <div class="stage">
+      <div>
+        <div class="simbox"><svg id="svg-leva" viewBox="0 0 440 330"></svg></div>
+        <div class="controls">
+          <span class="segmented" data-seg="cam">
+            <button data-cam="exc" class="active">Excéntrica</button>
+            <button data-cam="caracol">Leva de caracol</button>
+            <button data-cam="cor">Leva de corazón</button>
+          </span>
+        </div>
+        <div class="controls">
+          <button class="btn" data-play="leva">⏸ Pausa</button>
+          <label>Velocidad <input type="range" min="0.2" max="2.5" step="0.1" value="1" data-speed="leva"></label>
+          <button class="btn ghost" data-reset="leva">↺ Reiniciar</button>
+        </div>
+        <div class="readout" id="out-leva"></div>
+      </div>
+      <div class="explain">
+        <h4>¿Cómo funciona?</h4>
+        <p>La pieza que gira empuja un vástago apoyado encima, el <strong>seguidor</strong>, que termina en una <strong>rueda loca</strong> (un rodillo que gira libre para no rozar). Un <strong>muelle</strong> mantiene el seguidor siempre en contacto. Al girar, el <strong>radio de contacto</strong> (la línea azul, del eje al punto donde toca el seguidor) <strong>va cambiando</strong> entre <em>r</em> (mínimo) y <em>R</em> (máximo): cuando crece, el seguidor sube; cuando disminuye, baja. La <strong>forma del perfil</strong> decide ese ritmo.</p>
+        <div class="levatypes" id="leva-desc"></div>
+        <h4>La clave: la carrera</h4>
+        <div class="formula">Recorrido del seguidor (carrera <em>d</em>):<br><code>d = R − r</code> (radios mayor y menor de la leva)</div>
+        <h4>¿Dónde lo ves?</h4>
+        <ul class="uses"><li>Válvulas del motor</li><li>Cajas de música</li><li>Máquinas de coser</li><li>Autómatas</li></ul>
+        <div class="reto"><b>🎯 Reto:</b> ¿Qué leva usarías para un empuje que suba despacio y caiga de golpe (como un martillo repetido)? Pruébalas y fíjate en las flechas del seguidor.
+          <details><summary>💡 Ver pista</summary><p class="pistatxt">Fíjate en el perfil: busca la que tiene un <em>escalón</em>, donde el radio crece poco a poco y luego cae de repente. Observa el "radio actual" en el panel.</p></details></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BIELA-MANIVELA -->
+  <section class="mech" id="biela" style="--c:var(--c-biela)">
+    <span class="tag">Circular ⇄ Alternativo</span>
+    <h2>5 · Biela-manivela</h2>
+    <p class="sub">El mecanismo estrella: convierte un giro en un ir y venir recto… y también al revés. Es el corazón de tu locomotora y tu motor.</p>
+    <div class="stage">
+      <div>
+        <div class="simbox"><svg id="svg-biela" viewBox="0 0 440 300"></svg></div>
+        <div class="controls">
+          <button class="btn" data-play="biela">⏸ Pausa</button>
+          <label>Velocidad <input type="range" min="0.2" max="2.5" step="0.1" value="1" data-speed="biela"></label>
+          <button class="btn ghost" data-reset="biela">↺ Reiniciar</button>
+        </div>
+        <div class="readout" id="out-biela"></div>
+      </div>
+      <div class="explain">
+        <h4>¿Cómo funciona?</h4>
+        <p>La <strong>manivela</strong> gira describiendo un círculo. La <strong>biela</strong> une la manivela con un <strong>émbolo</strong> que solo puede moverse en línea recta dentro de una <strong>guía</strong>. El giro se transforma en vaivén lineal. Es <strong>reversible</strong>: en un motor el émbolo empuja y hace girar; en una locomotora de vapor pasa lo mismo.</p>
+        <h4>La clave: la carrera</h4>
+        <div class="formula">El émbolo recorre siempre:<br><code>carrera = 2 × radio de la manivela</code></div>
+        <h4>¿Dónde lo ves?</h4>
+        <ul class="uses"><li>Motores de explosión</li><li>Locomotoras de vapor</li><li>Compresores</li><li>Sierras de vaivén</li></ul>
+        <div class="reto"><b>🎯 Reto:</b> El émbolo va más rápido por el centro y se "para" un instante en los extremos (puntos muertos). ¿Lo ves en la simulación?
+          <details><summary>💡 Ver pista</summary><p class="pistatxt">Baja la velocidad y sigue la marca central del émbolo: al llegar a las líneas de PMI y PMS (los extremos de la carrera) se frena un instante antes de volver.</p></details></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CIGÜEÑAL -->
+  <section class="mech" id="cig" style="--c:var(--c-cig)">
+    <span class="tag">Alternativo ➜ Circular</span>
+    <h2>6 · Cigüeñal</h2>
+    <p class="sub">Varias bielas-manivelas trabajando en equipo sobre un mismo eje. Así respira un motor de 4 cilindros.</p>
+    <div class="stage">
+      <div>
+        <div class="simbox"><svg id="svg-cig" viewBox="0 0 420 300"></svg></div>
+        <div class="controls">
+          <button class="btn" data-play="cig">⏸ Pausa</button>
+          <label>Velocidad <input type="range" min="0.2" max="2.5" step="0.1" value="1" data-speed="cig"></label>
+          <button class="btn ghost" data-reset="cig">↺ Reiniciar</button>
+        </div>
+        <div class="readout" id="out-cig"></div>
+      </div>
+      <div class="explain">
+        <h4>¿Cómo funciona?</h4>
+        <p>El <strong>cigüeñal</strong> es un eje con varias manivelas colocadas en distintos ángulos. Cada <strong>pistón</strong> sube y baja gracias a su <strong>biela</strong>, pero <strong>desfasados</strong>: cuando unos bajan, otros suben. Sumando el empuje de todos, el cigüeñal gira de forma suave y continua. Conviertes muchos movimientos <strong>alternativos</strong> en un único movimiento <strong>circular</strong>.</p>
+        <h4>La clave: el desfase</h4>
+        <div class="formula">4 cilindros con desfases 0°–180°–180°–0°<br><code>→ giro continuo y equilibrado</code></div>
+        <h4>¿Dónde lo ves?</h4>
+        <ul class="uses"><li>Motor del coche</li><li>Motos</li><li>Generadores</li><li>Barcos</li></ul>
+        <div class="reto"><b>🎯 Reto:</b> Nunca están los cuatro pistones arriba a la vez. ¿Por qué eso hace que el motor gire sin "tirones"?
+          <details><summary>💡 Ver pista</summary><p class="pistatxt">Mira las flechas de los pistones: mientras unos bajan (empujando el cigüeñal), otros suben. Así, en cada momento hay alguno dando fuerza y el giro no se detiene.</p></details></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="wrap">
+  <h2>📚 Fuentes y recursos (Xunta de Galicia y otros)</h2>
+  <ul>
+    <li><a href="https://centros.edu.xunta.gal/cafi/aulavirtual/mod/page/view.php?id=25207" target="_blank">Aula Virtual CAFI · Xunta de Galicia — Mecanismos de transformación</a></li>
+    <li><a href="https://recursos.edu.xunta.gal/sites/default/files/recurso/1464947673/51_pincremallera.html" target="_blank">Recursos Educativos Xunta — Piñón-cremallera</a></li>
+    <li><a href="https://recursos.edu.xunta.gal/sites/default/files/recurso/1464947673/54_tornillotuerca.html" target="_blank">Recursos Educativos Xunta — Tornillo-tuerca</a></li>
+    <li><a href="https://recursos.edu.xunta.gal/sites/default/files/recurso/1464947673/55_leva_y_excntrica.html" target="_blank">Recursos Educativos Xunta — Leva y excéntrica</a></li>
+    <li><a href="https://recursos.edu.xunta.gal/sites/default/files/recurso/1464947673/53_bielamanivela.html" target="_blank">Recursos Educativos Xunta — Biela-manivela</a></li>
+    <li><a href="https://recursos.edu.xunta.gal/sites/default/files/recurso/1464947673/56_cigeal.html" target="_blank">Recursos Educativos Xunta — Cigüeñal</a></li>
+    <li><a href="https://sites.google.com/site/migueltecnologia/3%C2%BA-eso/3o-eso/teor%C3%ADa/tema-6-mquinas-simples" target="_blank">Miguel · Tecnología — Máquinas y mecanismos</a></li>
+    <li><a href="https://tecnoeinfomgr.wixsite.com/tecnologia/mecanismos-de-transformaci%C3%B3n" target="_blank">Tecno e Info MGR — Mecanismos de transformación</a></li>
+    <li><a href="https://www.youtube.com/watch?v=_QBiukpslws" target="_blank">Vídeo de apoyo (YouTube) — Mecanismos de transformación</a></li>
+  </ul>
+  <p class="note">Material didáctico para Tecnoloxía e Dixitalización de 2.º ESO (LOMLOE). Las simulaciones son modelos educativos: representan el principio de funcionamiento de forma simplificada, no dimensiones reales. Diseñado para portátiles E-Dixgal (Linux) y para proyección en el aula. Verificado con fuentes de la Consellería de Educación (Xunta de Galicia).</p>
+  <p class="note" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px;text-align:center">
+    Creado por <strong>Susana Oubiña Falcón</strong> y <strong>Claude Opus 4.8</strong> · Material educativo para el aula en la materia de Tecnología y Digitalización<br>
+    Simulación interactiva · Transformación de movimiento · Tecnoloxía e Dixitalización 2.º ESO ·
+  </p>
+</footer>
+
+<button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Subir">↑</button>
+
+<script>
+"use strict";
+const SVGNS="http://www.w3.org/2000/svg";
+const DARK="#4a2f16",BODY="#fff7ea",CANVAS="#fdf4e3",REF="#cbb488",SUP="#e8d0a4",SUPS="#b98f57",METAL="#d9c8ad";
+function el(t,a){const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function norm(a){a%=(2*Math.PI);if(a<0)a+=2*Math.PI;return a;}
+function T(svg,x,y,txt,anchor){const t=el("text",{x,y,"font-size":"12.5","font-weight":"700",fill:DARK,"text-anchor":anchor||"start","paint-order":"stroke",stroke:CANVAS,"stroke-width":"3.5","stroke-linejoin":"round"});t.textContent=txt;svg.appendChild(t);return t;}
+function LDR(svg,x1,y1,x2,y2){svg.appendChild(el("line",{x1,y1,x2,y2,stroke:DARK,"stroke-width":1,opacity:.45}));}
+const sims={};
+function register(id,builder){const svg=document.getElementById("svg-"+id);const api=builder(svg);sims[id]={theta:0,speed:1,running:true,dir:1,update:api.update,svg,api};api.update(0);}
+
+/* 1. MANIVELA-TORNO (rediseñada) */
+register("torno",function(svg){
+  const cx=210,cy=150,R=80,r=28;
+  const MAN="#c0392b",TOR="#e08a1a",CAB="#8a5a2b";       // colores propios
+  function polar(c,k,rr,deg){const a=(deg-90)*Math.PI/180;return[c+rr*Math.cos(a),k+rr*Math.sin(a)];}
+  function arcPath(c,k,rr,s,e){const p1=polar(c,k,rr,e),p2=polar(c,k,rr,s),lg=(e-s)<=180?0:1;return "M "+p1[0].toFixed(1)+" "+p1[1].toFixed(1)+" A "+rr+" "+rr+" 0 "+lg+" 0 "+p2[0].toFixed(1)+" "+p2[1].toFixed(1);}
+  // soporte
+  svg.appendChild(el("path",{d:"M "+(cx-44)+" 280 L "+(cx+44)+" 280 L "+(cx+16)+" "+(cy+6)+" L "+(cx-16)+" "+(cy+6)+" Z",fill:SUP,stroke:SUPS,"stroke-width":2}));
+  // rail de la carga
+  svg.appendChild(el("rect",{x:362,y:34,width:44,height:236,fill:"none",stroke:REF,"stroke-width":2,rx:6}));
+  // marcadores de flecha
+  const defs=el("defs",{});
+  [["mR",MAN],["mr",TOR]].forEach(([idm,col])=>{const mk=el("marker",{id:idm,markerWidth:9,markerHeight:9,refX:4.5,refY:4.5,orient:"auto"});mk.appendChild(el("path",{d:"M0 0 L9 4.5 L0 9 Z",fill:col}));defs.appendChild(mk);});
+  svg.appendChild(defs);
+  // trayectoria de la manivela (círculo de radio R)
+  svg.appendChild(el("circle",{cx,cy,r:R,fill:"none",stroke:MAN,"stroke-width":1.5,"stroke-dasharray":"4 5",opacity:.4}));
+  // cable + arrollamiento
+  const cable=el("line",{x1:384,y1:120,x2:cx,y2:cy-r,stroke:CAB,"stroke-width":3.5});svg.appendChild(cable);
+  const wind=el("path",{d:"",fill:"none",stroke:CAB,"stroke-width":4});svg.appendChild(wind);
+  // torno (tambor)
+  svg.appendChild(el("circle",{cx,cy,r,fill:METAL,stroke:TOR,"stroke-width":4}));
+  // ---- radios R (manivela) y r (torno) dibujados sobre el mecanismo ----
+  svg.appendChild(el("line",{x1:cx,y1:cy,x2:cx-R,y2:cy,stroke:MAN,"stroke-width":2,"marker-end":"url(#mR)"}));
+  svg.appendChild(el("line",{x1:cx,y1:cy,x2:cx-r,y2:cy,stroke:TOR,"stroke-width":2,"marker-end":"url(#mr)"}));
+  const tR=el("text",{x:cx-R+22,y:cy-8,"text-anchor":"middle","font-size":"15","font-weight":"800",fill:MAN,"paint-order":"stroke",stroke:CANVAS,"stroke-width":4});tR.textContent="R";svg.appendChild(tR);
+  const tr=el("text",{x:cx-r+2,y:cy+18,"text-anchor":"middle","font-size":"14","font-weight":"800",fill:TOR,"paint-order":"stroke",stroke:CANVAS,"stroke-width":4});tr.textContent="r";svg.appendChild(tr);
+  // carga
+  const load=el("rect",{x:365,y:120,width:38,height:38,fill:MAN,stroke:DARK,"stroke-width":2,rx:6});svg.appendChild(load);
+  const loadTxt=el("text",{x:384,y:144,"text-anchor":"middle","font-size":"18",fill:"#fff8ee"});loadTxt.textContent="⬆";svg.appendChild(loadTxt);
+  // manivela (delante)
+  const arm=el("line",{x1:cx,y1:cy,x2:cx,y2:cy-R,stroke:MAN,"stroke-width":7,"stroke-linecap":"round"});svg.appendChild(arm);
+  const knob=el("circle",{cx,cy:cy-R,r:11,fill:"var(--gold)",stroke:DARK,"stroke-width":2});svg.appendChild(knob);
+  svg.appendChild(el("circle",{cx,cy,r:6,fill:BODY,stroke:TOR,"stroke-width":2})); // eje
+  // etiquetas fijas
+  LDR(svg,cx+46,cy+40,cx,cy);T(svg,cx+48,cy+44,"Eje");
+  LDR(svg,cx-36,272,cx-12,258);T(svg,cx-104,276,"Soporte");
+  LDR(svg,352,150,362,150);T(svg,350,150,"Carga","end");
+  // ---- leyenda de colores ----
+  [["Manivela",MAN],["Torno",TOR],["Cable",CAB]].forEach((L,i)=>{
+    const y=24+i*21;
+    svg.appendChild(el("rect",{x:14,y:y-11,width:15,height:15,rx:3,fill:L[1]}));
+    const t=el("text",{x:35,y,"font-size":"14","font-weight":"800",fill:L[1],"paint-order":"stroke",stroke:CANVAS,"stroke-width":3});t.textContent=L[0];svg.appendChild(t);
+  });
+  const out=document.getElementById("out-torno");
+  function update(a){
+    const u=a*0.5,m=((u%2)+2)%2,frac=m<1?m:2-m,rising=m<1;   // triángulo 0..1
+    const topY=44,botY=214,ly=botY-(botY-topY)*frac;
+    load.setAttribute("y",ly);loadTxt.setAttribute("y",ly+24);
+    cable.setAttribute("y1",ly);
+    wind.setAttribute("d",arcPath(cx,cy,r-4,0,10+frac*300));
+    const th=frac*2*2*Math.PI;                               // giro coherente con subir/bajar (más pausado)
+    const hx=cx+R*Math.cos(th-Math.PI/2),hy=cy+R*Math.sin(th-Math.PI/2);
+    arm.setAttribute("x2",hx);arm.setAttribute("y2",hy);
+    knob.setAttribute("cx",hx);knob.setAttribute("cy",hy);
+    out.innerHTML=(rising?"<b>Subiendo ⬆ (giro →)</b>":"<b>Bajando ⬇ (giro ←)</b>")+" · Vueltas: <b>"+(th/(2*Math.PI)).toFixed(1)+"</b> · Altura: <b>"+((frac*100)|0)+"%</b> · VM = R/r ≈ <b>2,9×</b>";
+  }
+  return {update};
+});
+
+/* 2. PIÑÓN-CREMALLERA (v5) */
+register("cremallera",function(svg){
+  const cx=200,cy=120,Rp=58,N=16,toothH=12,CR="#e67e22";
+  function polar(c,k,rr,deg){const a=(deg-90)*Math.PI/180;return (c+rr*Math.cos(a)).toFixed(1)+" "+(k+rr*Math.sin(a)).toFixed(1);}
+  function arc(c,k,rr,a0,a1){const large=Math.abs(a1-a0)>180?1:0,sweep=a1>a0?1:0;return "M "+polar(c,k,rr,a0)+" A "+rr+" "+rr+" 0 "+large+" "+sweep+" "+polar(c,k,rr,a1);}
+  const defs=el("defs",{});const mk=el("marker",{id:"arrC",markerWidth:8,markerHeight:8,refX:6,refY:4,orient:"auto",markerUnits:"userSpaceOnUse"});mk.appendChild(el("path",{d:"M0 0 L8 4 L0 8 Z",fill:DARK}));defs.appendChild(mk);svg.appendChild(defs);
+  const gear=el("g",{});svg.appendChild(gear);
+  gear.appendChild(el("circle",{cx,cy,r:Rp-toothH/2,fill:METAL,stroke:CR,"stroke-width":3}));
+  for(let i=0;i<N;i++){const a=i*2*Math.PI/N,x=cx+Math.cos(a)*(Rp-toothH/2),y=cy+Math.sin(a)*(Rp-toothH/2);const tt=el("rect",{x:-5,y:-toothH,width:10,height:toothH,fill:CR,rx:2});tt.setAttribute("transform","translate("+x+","+y+") rotate("+(a*180/Math.PI+90)+")");gear.appendChild(tt);}
+  gear.appendChild(el("circle",{cx,cy,r:8,fill:CR}));
+  gear.appendChild(el("line",{x1:cx,y1:cy,x2:cx,y2:cy-(Rp-toothH),stroke:DARK,"stroke-width":3}));
+  const rackY=cy+Rp-toothH/2+2;const rack=el("g",{});svg.appendChild(rack);
+  const spacing=2*Math.PI*(Rp-toothH/2)/N;
+  rack.appendChild(el("rect",{x:-80,y:rackY+toothH,width:600,height:22,fill:METAL,stroke:CR,"stroke-width":2}));
+  for(let i=-3;i<31;i++)rack.appendChild(el("rect",{x:i*spacing,y:rackY,width:spacing*0.55,height:toothH,fill:CR,rx:2}));
+  // etiquetas fijas
+  LDR(svg,318,78,cx+34,cy-16);T(svg,318,74,"Piñón");
+  LDR(svg,318,228,272,rackY+16);T(svg,318,232,"Cremallera");
+  // flechas de sentido
+  const rot=el("path",{d:"",fill:"none",stroke:DARK,"stroke-width":3,"marker-end":"url(#arrC)"});svg.appendChild(rot);
+  const rackArr=el("line",{x1:290,y1:rackY-8,x2:330,y2:rackY-8,stroke:DARK,"stroke-width":3,"marker-end":"url(#arrC)"});svg.appendChild(rackArr);
+  // pastillas MOTRIZ (cambian de color)
+  function pill(x,y,w,txt){const rc=el("rect",{x,y,width:w,height:22,rx:11,fill:CR,stroke:DARK,"stroke-width":1});const t=el("text",{x:x+w/2,y:y+15,"text-anchor":"middle","font-size":"12.5","font-weight":"800",fill:"#fff8ee"});t.textContent=txt;svg.appendChild(rc);svg.appendChild(t);return {rc,t};}
+  const pinPill=pill(cx-47,6,94,"⚙ MOTRIZ");
+  const rackPill=pill(22,rackY+36,104,"▭ MOTRIZ");
+  function setPill(p,on){p.rc.setAttribute("fill",on?"#2e7d32":"#eadfca");p.rc.setAttribute("stroke",on?DARK:"#cbb488");p.t.setAttribute("fill",on?"#fff8ee":"#b09a72");}
+  const out=document.getElementById("out-cremallera");let motriz="pinon";
+  function update(a){
+    const dir=(sims.cremallera&&sims.cremallera.dir)||1;
+    gear.setAttribute("transform","rotate("+(a*180/Math.PI)+","+cx+","+cy+")");
+    rack.setAttribute("transform","translate("+(-((a*(Rp-toothH/2))%spacing))+",0)"); // engrane correcto
+    rot.setAttribute("d", dir>0?arc(cx,cy,Rp+14,-66,66):arc(cx,cy,Rp+14,66,-66)); // piñón: horario si dir>0
+    const cxA=306,tip=cxA-dir*30,tail=cxA+dir*30;                                   // cremallera: izq si dir>0
+    rackArr.setAttribute("x1",tail);rackArr.setAttribute("x2",tip);
+    setPill(pinPill,motriz==="pinon");setPill(rackPill,motriz==="rack");
+    out.innerHTML=motriz==="pinon"?"Motriz: <b>piñón</b> → el giro EMPUJA la cremallera (giro ➜ recta)":"Motriz: <b>cremallera</b> → empujar la barra HACE GIRAR el piñón (recta ➜ giro)";
+  }
+  return {update,setMotriz:m=>{motriz=m;}};
+});
+
+/* 3. TORNILLO-TUERCA (v6) */
+register("tornillo",function(svg){
+  const x0=66,x1=346,axisY=150,rTh=30,TN="#c99a1e";
+  function polar(c,k,rr,deg){const a=(deg-90)*Math.PI/180;return (c+rr*Math.cos(a)).toFixed(1)+" "+(k+rr*Math.sin(a)).toFixed(1);}
+  function arc(c,k,rr,a0,a1){const large=Math.abs(a1-a0)>180?1:0,sweep=a1>a0?1:0;return "M "+polar(c,k,rr,a0)+" A "+rr+" "+rr+" 0 "+large+" "+sweep+" "+polar(c,k,rr,a1);}
+  const defs=el("defs",{});
+  const mk=el("marker",{id:"arrT",markerWidth:8,markerHeight:8,refX:6,refY:4,orient:"auto",markerUnits:"userSpaceOnUse"});mk.appendChild(el("path",{d:"M0 0 L8 4 L0 8 Z",fill:DARK}));defs.appendChild(mk);
+  const cp=el("clipPath",{id:"clipTor"});cp.appendChild(el("rect",{x:x0,y:axisY-rTh,width:x1-x0,height:rTh*2,rx:6}));defs.appendChild(cp);
+  svg.appendChild(defs);
+  // guía anti-giro (barra superior); la tuerca no puede girar, solo deslizar
+  svg.appendChild(el("rect",{x:x0,y:axisY-rTh-32,width:x1-x0,height:9,fill:SUP,stroke:SUPS,"stroke-width":1.5}));
+  // cuerpo del tornillo
+  svg.appendChild(el("rect",{x:x0,y:axisY-rTh,width:x1-x0,height:rTh*2,fill:METAL,stroke:TN,"stroke-width":3,rx:6}));
+  // rosca: clip en el grupo PADRE (sin transform), scroll en el hijo -> nunca se sale
+  const clipG=el("g",{"clip-path":"url(#clipTor)"});svg.appendChild(clipG);
+  const threads=el("g",{});clipG.appendChild(threads);
+  const step=22;
+  for(let x=x0-2*step;x<x1+2*step;x+=step)threads.appendChild(el("line",{x1:x,y1:axisY-rTh,x2:x+13,y2:axisY+rTh,stroke:TN,"stroke-width":3,opacity:.6}));
+  // cabeza / giro del tornillo
+  svg.appendChild(el("circle",{cx:x0-8,cy:axisY,r:15,fill:SUP,stroke:TN,"stroke-width":3}));
+  const spin=el("line",{x1:x0-8,y1:axisY,x2:x0-8,y2:axisY-15,stroke:"var(--gold)","stroke-width":4,"stroke-linecap":"round"});svg.appendChild(spin);
+  const rot=el("path",{d:"",fill:"none",stroke:DARK,"stroke-width":2.5,"marker-end":"url(#arrT)"});svg.appendChild(rot);
+  // tuerca (con pestaña que corre por la guía)
+  const nutW=42;
+  const nutTab=el("rect",{x:150,y:axisY-rTh-26,width:14,height:20,fill:TN,stroke:DARK,"stroke-width":1.5,rx:2});svg.appendChild(nutTab);
+  const nut=el("rect",{x:150,y:axisY-rTh-8,width:nutW,height:(rTh+8)*2,fill:TN,stroke:DARK,"stroke-width":2,rx:6,opacity:.95});svg.appendChild(nut);
+  const nutTxt=el("text",{x:0,y:axisY+5,"text-anchor":"middle","font-size":"13",fill:"#fff8ee","font-weight":"bold"});nutTxt.textContent="tuerca";svg.appendChild(nutTxt);
+  const nutArr=el("line",{x1:0,y1:axisY+rTh+24,x2:0,y2:axisY+rTh+24,stroke:DARK,"stroke-width":3,"marker-end":"url(#arrT)"});svg.appendChild(nutArr);
+  // etiquetas
+  LDR(svg,300,96,300,axisY-rTh);T(svg,286,92,"Tornillo");
+  T(svg,x0-8,axisY+44,"giro","middle");
+  const out=document.getElementById("out-tornillo"),travMin=x0+24,travMax=x1-nutW-16;
+  function update(a){
+    const u=a*0.5,m=((u%2)+2)%2,p=m<1?m:2-m,adv=m<1;      // triángulo; adv = avanzando
+    const th=p*6*2*Math.PI;                                // giro ligado al avance/retroceso
+    spin.setAttribute("x2",x0-8+15*Math.sin(th));spin.setAttribute("y2",axisY-15*Math.cos(th));
+    rot.setAttribute("d", adv?arc(x0-8,axisY,26,-58,58):arc(x0-8,axisY,26,58,-58));
+    threads.setAttribute("transform","translate("+(((th*3.5)%step+step)%step)+",0)");
+    const nx=travMin+(travMax-travMin)*p;
+    nut.setAttribute("x",nx);nutTab.setAttribute("x",nx+nutW/2-7);nutTxt.setAttribute("x",nx+nutW/2);
+    const c=nx+nutW/2,dd=adv?1:-1;nutArr.setAttribute("x1",c-dd*24);nutArr.setAttribute("x2",c+dd*24);
+    out.innerHTML=(adv?"<b>Avanzando →</b>":"<b>Retrocediendo ←</b>")+" · Vueltas: <b>"+(th/(2*Math.PI)).toFixed(1)+"</b> · Avance = paso × vueltas · mucho par, poco recorrido";
+  }
+  return {update};
+});
+
+/* 4. EXCÉNTRICA Y LEVAS (v7) */
+register("leva",function(svg){
+  const cx=210,cy=232,baseR=42,H=40,rollerR=12;
+  const CAM="#c2417a",SEG="#b5651d",ROL="#e0a020",SPR="#6f8f3f";
+  const descs={
+    exc:"<b>Excéntrica:</b> una rueda circular con el eje descentrado. El seguidor sube y baja de forma <b>suave y continua</b>. Fíjate: el eje de giro no está en el centro del círculo.",
+    caracol:"<b>Leva de caracol (o espiral):</b> el radio crece poco a poco, así el seguidor <b>sube de forma gradual</b> y, al llegar al escalón, <b>baja de golpe</b>. Da un empuje repetido.",
+    cor:"<b>Leva de corazón:</b> el seguidor sube y baja a <b>velocidad uniforme</b> (constante). Se usa para enrollar hilo de forma regular."
+  };
+  function camR(type,b){
+    b=norm(b);
+    if(type==="exc"){const Rc=48,E=18;return E*Math.cos(b)+Math.sqrt(Rc*Rc-E*E*Math.sin(b)*Math.sin(b));}
+    if(type==="caracol"){return baseR+H*(1-b/(2*Math.PI));} // espiral: crece gradual + escalón
+    return baseR+H*(1-Math.abs(1-b/Math.PI)); // corazón: triangular
+  }
+  const range={};["exc","caracol","cor"].forEach(t=>{let mn=1e9,mx=-1e9;for(let i=0;i<360;i++){const r=camR(t,i*Math.PI/180);mn=Math.min(mn,r);mx=Math.max(mx,r);}range[t]=[mn,mx];});
+  const defs=el("defs",{});const mk=el("marker",{id:"arrL",markerWidth:8,markerHeight:8,refX:6,refY:4,orient:"auto",markerUnits:"userSpaceOnUse"});mk.appendChild(el("path",{d:"M0 0 L8 4 L0 8 Z",fill:DARK}));defs.appendChild(mk);svg.appendChild(defs);
+  function polar(c,k,rr,deg){const a=(deg-90)*Math.PI/180;return (c+rr*Math.cos(a)).toFixed(1)+" "+(k+rr*Math.sin(a)).toFixed(1);}
+  function arc(c,k,rr,a0,a1){const large=Math.abs(a1-a0)>180?1:0,sweep=a1>a0?1:0;return "M "+polar(c,k,rr,a0)+" A "+rr+" "+rr+" 0 "+large+" "+sweep+" "+polar(c,k,rr,a1);}
+  function polarN(c,k,rr,deg){const a=(deg-90)*Math.PI/180;return [c+rr*Math.cos(a),k+rr*Math.sin(a)];}
+  // techo con rayado + guía del vástago
+  svg.appendChild(el("rect",{x:150,y:40,width:130,height:16,fill:SUP,stroke:SUPS,"stroke-width":2}));
+  for(let x=152;x<280;x+=10)svg.appendChild(el("line",{x1:x,y1:40,x2:x-8,y2:32,stroke:SUPS,"stroke-width":1.5}));
+  svg.appendChild(el("rect",{x:cx-4,y:40,width:8,height:16,fill:METAL,stroke:SUPS,"stroke-width":1}));
+  // (los radios r y R se dibujan como acotación sobre la leva, más abajo)
+  // leva (grupo giratorio)
+  const camG=el("g",{});svg.appendChild(camG);
+  const cam=el("path",{d:"",fill:METAL,stroke:CAM,"stroke-width":4,"stroke-linejoin":"round"});camG.appendChild(cam);
+  // (el giro se ve por la forma de la leva y por la flecha de giro; el radio se dibuja como línea viva)
+  camG.appendChild(el("circle",{cx,cy,r:6,fill:"var(--gold)",stroke:DARK,"stroke-width":1.5})); // eje de giro
+  // r (radio menor) y R (radio mayor): círculos FIJOS de referencia
+  const circR=el("circle",{cx,cy,r:0,fill:"none",stroke:DARK,"stroke-width":1,"stroke-dasharray":"4 4",opacity:.55});svg.appendChild(circR);
+  const circr=el("circle",{cx,cy,r:0,fill:"none",stroke:DARK,"stroke-width":1,"stroke-dasharray":"2 4",opacity:.55});svg.appendChild(circr);
+  function bigLbl(t,col,sz){const e=el("text",{x:0,y:0,"font-size":sz||"15","font-weight":"800",fill:col||DARK,"text-anchor":"middle","paint-order":"stroke",stroke:CANVAS,"stroke-width":4});e.textContent=t;svg.appendChild(e);return e;}
+  const tRlab=bigLbl("R"),trlab=bigLbl("r");
+  // radio ACTUAL: línea viva del eje al punto de contacto (varía entre r y R)
+  const liveR=el("line",{x1:cx,y1:cy,x2:cx,y2:cy,stroke:"#1f7a90","stroke-width":3.5,"stroke-linecap":"round"});svg.appendChild(liveR);
+  const liveDot=el("circle",{cx,cy,r:4,fill:"#1f7a90"});svg.appendChild(liveDot);
+  const liveLbl=bigLbl("radio actual","#1f7a90","11.5");liveLbl.setAttribute("text-anchor","start");
+  // muelle, seguidor, rueda loca
+  const stemW=8;
+  const spring=el("polyline",{points:"",fill:"none",stroke:SPR,"stroke-width":3});svg.appendChild(spring);
+  const rod=el("rect",{x:cx-stemW/2,y:20,width:stemW,height:120,fill:SEG,rx:3});svg.appendChild(rod);
+  const tip=el("rect",{x:cx-6,y:14,width:12,height:12,fill:SEG,stroke:DARK,"stroke-width":1,rx:2});svg.appendChild(tip);
+  const collar=el("rect",{x:cx-16,y:100,width:32,height:8,fill:SEG,rx:2});svg.appendChild(collar);
+  const roller=el("circle",{cx,cy:0,r:rollerR,fill:ROL,stroke:DARK,"stroke-width":2});svg.appendChild(roller);
+  // flechas de sentido
+  const rot=el("path",{d:"",fill:"none",stroke:DARK,"stroke-width":2.5,"marker-end":"url(#arrL)"});svg.appendChild(rot);
+  const segArr=el("line",{x1:cx+26,y1:80,x2:cx+26,y2:110,stroke:DARK,"stroke-width":3,"marker-end":"url(#arrL)"});svg.appendChild(segArr);
+  // etiquetas fijas
+  LDR(svg,322,242,cx+8,cy);T(svg,318,242,"Eje de giro","end");
+  const camLbl=T(svg,20,258,"Rueda excéntrica");LDR(svg,118,254,cx-baseR*0.6,cy+16);
+  // desplazamiento d
+  svg.appendChild(el("line",{x1:330,y1:64,x2:330,y2:104,stroke:DARK,"stroke-width":1.5,"marker-end":"url(#arrL)","marker-start":"url(#arrL)"}));
+  T(svg,336,88,"d");
+  // leyenda de colores
+  let legLevaText=null;
+  [["Leva",CAM],["Seguidor",SEG],["Rueda loca",ROL],["Muelle",SPR]].forEach((L,i)=>{
+    const y=22+i*20;svg.appendChild(el("rect",{x:14,y:y-11,width:14,height:14,rx:3,fill:L[1]}));
+    const t=el("text",{x:34,y,"font-size":"13","font-weight":"800",fill:L[1],"paint-order":"stroke",stroke:CANVAS,"stroke-width":3});t.textContent=L[0];svg.appendChild(t);
+    if(L[0]==="Leva")legLevaText=t;
+  });
+  const out=document.getElementById("out-leva"),descBox=document.getElementById("leva-desc");
+  let type="exc";
+  function springPts(x,yT,yB,w,coils){let p=x+","+yT+" ";const n=coils*2;for(let i=1;i<=n;i++){const y=yT+(yB-yT)*i/(n+1);p+=(x+((i%2)?w:-w)).toFixed(1)+","+y.toFixed(1)+" ";}return p+x+","+yB;}
+  function buildPath(){
+    let d="";for(let deg=0;deg<=360;deg+=3){const b=deg*Math.PI/180,r=camR(type,b),x=cx+r*Math.sin(b),y=cy-r*Math.cos(b);d+=(deg===0?"M":"L")+x.toFixed(1)+" "+y.toFixed(1)+" ";}
+    cam.setAttribute("d",d+"Z");descBox.innerHTML="<p>"+descs[type]+"</p>";
+    camLbl.textContent=(type==="exc")?"Rueda excéntrica":"Leva";
+    if(legLevaText)legLevaText.textContent=(type==="exc")?"Excéntrica":"Leva";
+    // fijar los círculos r y R y sus etiquetas
+    const rmin=range[type][0],rmax=range[type][1];
+    circR.setAttribute("r",rmax.toFixed(1));circr.setAttribute("r",rmin.toFixed(1));
+    const RL=polarN(cx,cy,rmax+12,150),rL=polarN(cx,cy,rmin+12,150);
+    tRlab.setAttribute("x",RL[0].toFixed(1));tRlab.setAttribute("y",(RL[1]+4).toFixed(1));
+    trlab.setAttribute("x",rL[0].toFixed(1));trlab.setAttribute("y",(rL[1]+4).toFixed(1));
+  }
+  function update(a){
+    const dir=(sims.leva&&sims.leva.dir)||1;
+    camG.setAttribute("transform","rotate("+(a*180/Math.PI)+","+cx+","+cy+")");
+    const r=camR(type,norm(-a)),rollCy=cy-r-rollerR;
+    roller.setAttribute("cy",rollCy);
+    rod.setAttribute("y",20);rod.setAttribute("height",rollCy-rollerR-20+2);
+    const collarY=rollCy-rollerR-18;collar.setAttribute("y",collarY);
+    spring.setAttribute("points",springPts(cx,56,collarY,9,5));
+    rot.setAttribute("d", dir>0?arc(cx,cy,92,-100,-30):arc(cx,cy,92,-30,-100)); // giro de la leva (a la izquierda, libre de textos)
+    const rising=camR(type,norm(-(a+0.05*dir)))>r, yc=92, h=15;             // sentido del seguidor
+    if(rising){segArr.setAttribute("y1",yc+h);segArr.setAttribute("y2",yc-h);}
+    else{segArr.setAttribute("y1",yc-h);segArr.setAttribute("y2",yc+h);}
+    // radio ACTUAL (línea viva que varía entre r y R)
+    const cyR=(cy-r).toFixed(1);
+    liveR.setAttribute("y2",cyR);liveDot.setAttribute("cy",cyR);
+    liveLbl.setAttribute("x",cx+15);liveLbl.setAttribute("y",(cy-r+2).toFixed(1));
+    const rg=range[type],frac=(rg[1]-rg[0]>0.5)?(r-rg[0])/(rg[1]-rg[0]):0;
+    out.innerHTML="Tipo: <b>"+({exc:"excéntrica",caracol:"caracol",cor:"corazón"})[type]+"</b> · "+(rising?"seguidor ⬆":"seguidor ⬇")+" · radio actual: <b>"+((frac*100)|0)+"%</b> (entre r y R)";
+  }
+  buildPath();
+  return {update,setCam:t=>{type=t;buildPath();}};
+});
+
+/* 5. BIELA-MANIVELA (v11) */
+register("biela",function(svg){
+  const cx=100,cy=150,r=44,L=150;
+  const MAN="#2563eb",BIE="#6f8f3f",EMB="#c0392b";
+  function polar(c,k,rr,deg){const a=(deg-90)*Math.PI/180;return (c+rr*Math.cos(a)).toFixed(1)+" "+(k+rr*Math.sin(a)).toFixed(1);}
+  function arc(c,k,rr,a0,a1){const large=Math.abs(a1-a0)>180?1:0,sweep=a1>a0?1:0;return "M "+polar(c,k,rr,a0)+" A "+rr+" "+rr+" 0 "+large+" "+sweep+" "+polar(c,k,rr,a1);}
+  const defs=el("defs",{});const mk=el("marker",{id:"arrB",markerWidth:8,markerHeight:8,refX:6,refY:4,orient:"auto",markerUnits:"userSpaceOnUse"});mk.appendChild(el("path",{d:"M0 0 L8 4 L0 8 Z",fill:DARK}));defs.appendChild(mk);svg.appendChild(defs);
+  // guía: dos raíles; el émbolo desliza entre ellos sin salirse
+  const gx0=176,gx1=344;
+  svg.appendChild(el("rect",{x:gx0,y:cy-34,width:gx1-gx0,height:7,fill:SUP,stroke:SUPS,"stroke-width":1.5,rx:2}));
+  svg.appendChild(el("rect",{x:gx0,y:cy+27,width:gx1-gx0,height:7,fill:SUP,stroke:SUPS,"stroke-width":1.5,rx:2}));
+  // trayectoria de la manivela + eje
+  svg.appendChild(el("circle",{cx,cy,r,fill:"none",stroke:REF,"stroke-width":1,"stroke-dasharray":"3 4"}));
+  svg.appendChild(el("line",{x1:cx,y1:cy,x2:gx0,y2:cy,stroke:REF,"stroke-width":1,"stroke-dasharray":"4 4"}));
+  // biela, manivela, émbolo
+  const rod=el("line",{x1:cx+r,y1:cy,x2:300,y2:cy,stroke:BIE,"stroke-width":7,"stroke-linecap":"round"});svg.appendChild(rod);
+  const crank=el("line",{x1:cx,y1:cy,x2:cx+r,y2:cy,stroke:MAN,"stroke-width":9,"stroke-linecap":"round"});svg.appendChild(crank);
+  const piston=el("rect",{x:280,y:cy-25,width:44,height:50,fill:EMB,stroke:DARK,"stroke-width":2,rx:5});svg.appendChild(piston);
+  const cTick=el("line",{x1:0,y1:cy-25,x2:0,y2:cy+25,stroke:"#ffe8a8","stroke-width":2,opacity:.9});svg.appendChild(cTick); // marca del centro del émbolo
+  const pin=el("circle",{cx:cx+r,cy,r:7,fill:"var(--gold)",stroke:DARK,"stroke-width":2});svg.appendChild(pin);
+  svg.appendChild(el("circle",{cx,cy,r:9,fill:BODY,stroke:MAN,"stroke-width":3})); // eje
+  const rLabel=el("text",{x:0,y:0,"text-anchor":"middle","font-size":"14","font-weight":"800",fill:MAN,"paint-order":"stroke",stroke:CANVAS,"stroke-width":3.5});rLabel.textContent="r";svg.appendChild(rLabel); // radio de la manivela
+  // flechas de sentido
+  const rotA=el("path",{d:"",fill:"none",stroke:DARK,"stroke-width":2.5,"marker-end":"url(#arrB)"});svg.appendChild(rotA);
+  const embA=el("line",{x1:0,y1:cy-46,x2:0,y2:cy-46,stroke:DARK,"stroke-width":3,"marker-end":"url(#arrB)"});svg.appendChild(embA);
+  // carrera = recorrido del CENTRO del émbolo (marca clara) entre PMI y PMS
+  const carY=cy+56;
+  svg.appendChild(el("line",{x1:206,y1:cy-32,x2:206,y2:carY,stroke:DARK,"stroke-width":1,"stroke-dasharray":"3 3",opacity:.5}));
+  svg.appendChild(el("line",{x1:294,y1:cy-32,x2:294,y2:carY,stroke:DARK,"stroke-width":1,"stroke-dasharray":"3 3",opacity:.5}));
+  svg.appendChild(el("line",{x1:206,y1:carY,x2:294,y2:carY,stroke:DARK,"stroke-width":1.5,"marker-start":"url(#arrB)","marker-end":"url(#arrB)"}));
+  const carLbl=el("text",{x:250,y:carY+16,"text-anchor":"middle","font-size":"12","font-weight":"700",fill:DARK,"paint-order":"stroke",stroke:CANVAS,"stroke-width":3});carLbl.textContent="carrera = 2r";svg.appendChild(carLbl);
+  // etiqueta fija Guía
+  LDR(svg,358,110,gx1-14,cy-31);T(svg,350,108,"Guía");
+  // leyenda de colores
+  [["Manivela",MAN],["Biela",BIE],["Émbolo",EMB]].forEach((Lg,i)=>{
+    const y=22+i*20;svg.appendChild(el("rect",{x:14,y:y-11,width:14,height:14,rx:3,fill:Lg[1]}));
+    const t=el("text",{x:34,y,"font-size":"13.5","font-weight":"800",fill:Lg[1],"paint-order":"stroke",stroke:CANVAS,"stroke-width":3});t.textContent=Lg[0];svg.appendChild(t);
+  });
+  const out=document.getElementById("out-biela");
+  function update(a){
+    const dir=(sims.biela&&sims.biela.dir)||1;
+    const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);
+    crank.setAttribute("x2",px);crank.setAttribute("y2",py);pin.setAttribute("cx",px);pin.setAttribute("cy",py);
+    const mmx=(cx+px)/2,mmy=(cy+py)/2,ddx=px-cx,ddy=py-cy,lln=Math.hypot(ddx,ddy)||1;
+    rLabel.setAttribute("x",(mmx-ddy/lln*13).toFixed(1));rLabel.setAttribute("y",(mmy+ddx/lln*13+4).toFixed(1));
+    const s=Math.sqrt(L*L-(r*Math.sin(a))*(r*Math.sin(a))),xp=px+s;
+    rod.setAttribute("x1",px);rod.setAttribute("y1",py);rod.setAttribute("x2",xp);rod.setAttribute("y2",cy);
+    piston.setAttribute("x",xp-22);cTick.setAttribute("x1",xp);cTick.setAttribute("x2",xp);
+    rotA.setAttribute("d", dir>0?arc(cx,cy,r+16,-58,58):arc(cx,cy,r+16,58,-58));
+    const a2=a+0.05*dir,xp2=(cx+r*Math.cos(a2))+Math.sqrt(L*L-(r*Math.sin(a2))*(r*Math.sin(a2))),mr=xp2>=xp?1:-1;
+    embA.setAttribute("x1",xp-mr*20);embA.setAttribute("x2",xp+mr*20);
+    out.innerHTML="Ángulo: <b>"+((a*180/Math.PI)%360|0)+"°</b> · émbolo "+(mr>0?"→":"←")+" · carrera = 2r = <b>"+(2*r)+" px</b>";
+  }
+  return {update};
+});
+
+/* 6. CIGÜEÑAL (v13) */
+register("cig",function(svg){
+  const cy=205,r=28,L=92,phases=[0,Math.PI,Math.PI,0],xs=[95,175,255,335];
+  const PIS="#c0392b",BIE="#6f8f3f",CIG="#8a5a2b";     // biela: mismo color en las cuatro
+  function polar(c,k,rr,deg){const a=(deg-90)*Math.PI/180;return (c+rr*Math.cos(a)).toFixed(1)+" "+(k+rr*Math.sin(a)).toFixed(1);}
+  function arc(c,k,rr,a0,a1){const large=Math.abs(a1-a0)>180?1:0,sweep=a1>a0?1:0;return "M "+polar(c,k,rr,a0)+" A "+rr+" "+rr+" 0 "+large+" "+sweep+" "+polar(c,k,rr,a1);}
+  const defs=el("defs",{});const mk=el("marker",{id:"arrG",markerWidth:8,markerHeight:8,refX:6,refY:4,orient:"auto",markerUnits:"userSpaceOnUse"});mk.appendChild(el("path",{d:"M0 0 L8 4 L0 8 Z",fill:DARK}));defs.appendChild(mk);svg.appendChild(defs);
+  // eje del cigüeñal
+  svg.appendChild(el("line",{x1:55,y1:cy,x2:392,y2:cy,stroke:CIG,"stroke-width":5}));
+  const parts=xs.map((x,i)=>{
+    svg.appendChild(el("rect",{x:x-22,y:35,width:44,height:120,fill:METAL,stroke:CIG,"stroke-width":2,rx:5,opacity:.45}));
+    const rod=el("line",{x1:x,y1:cy,x2:x,y2:80,stroke:BIE,"stroke-width":4,"stroke-linecap":"round"});svg.appendChild(rod);
+    const crank=el("line",{x1:x,y1:cy,x2:x,y2:cy-r,stroke:CIG,"stroke-width":6,"stroke-linecap":"round"});svg.appendChild(crank);
+    const piston=el("rect",{x:x-20,y:60,width:40,height:30,fill:PIS,stroke:DARK,"stroke-width":2,rx:4});svg.appendChild(piston);
+    const pin=el("circle",{cx:x,cy:cy-r,r:5,fill:"var(--gold)",stroke:DARK,"stroke-width":1});svg.appendChild(pin);
+    const parr=el("line",{x1:x+30,y1:cy,x2:x+30,y2:cy,stroke:DARK,"stroke-width":2.5,"marker-end":"url(#arrG)"});svg.appendChild(parr);
+    return {x,rod,crank,piston,pin,parr,ph:phases[i]};
+  });
+  xs.forEach(x=>svg.appendChild(el("circle",{cx:x,cy,r:6,fill:BODY,stroke:CIG,"stroke-width":2})));
+  // flecha del giro del cigüeñal (extremo derecho)
+  svg.appendChild(el("path",{d:arc(392,cy,17,-15,235),fill:"none",stroke:DARK,"stroke-width":2.5,"marker-end":"url(#arrG)"}));
+  // etiqueta fija
+  LDR(svg,352,252,384,cy+8);T(svg,300,264,"Eje de rotación");
+  // leyenda horizontal (todas las bielas del mismo color)
+  [["Pistón",PIS,20],["Biela",BIE,150],["Cigüeñal",CIG,280]].forEach(([txt,col,x])=>{
+    svg.appendChild(el("rect",{x,y:6,width:14,height:14,rx:3,fill:col}));
+    const t=el("text",{x:x+20,y:17,"font-size":"13.5","font-weight":"800",fill:col,"paint-order":"stroke",stroke:CANVAS,"stroke-width":3});t.textContent=txt;svg.appendChild(t);
+  });
+  const out=document.getElementById("out-cig");
+  function update(t){
+    let up=0;
+    parts.forEach(p=>{
+      const a=t+p.ph,pinx=p.x+r*Math.sin(a),piny=cy-r*Math.cos(a);
+      p.crank.setAttribute("x2",pinx);p.crank.setAttribute("y2",piny);p.pin.setAttribute("cx",pinx);p.pin.setAttribute("cy",piny);
+      const py=cy-(r*Math.cos(a)+Math.sqrt(L*L-(r*Math.sin(a))*(r*Math.sin(a))));
+      p.piston.setAttribute("y",py-15);p.rod.setAttribute("x1",pinx);p.rod.setAttribute("y1",piny);p.rod.setAttribute("x2",p.x);p.rod.setAttribute("y2",py);
+      // flecha de sentido del pistón (sube/baja según su instante)
+      const an=a+0.06,pyn=cy-(r*Math.cos(an)+Math.sqrt(L*L-(r*Math.sin(an))*(r*Math.sin(an)))),u=pyn<py?1:-1;
+      p.parr.setAttribute("y1",(py+u*12).toFixed(1));p.parr.setAttribute("y2",(py-u*12).toFixed(1));
+      if(py<95)up++;
+    });
+    out.innerHTML="Vueltas cigüeñal: <b>"+(t/(2*Math.PI)).toFixed(1)+"</b> · Pistones arriba ahora: <b>"+up+"</b>/4 · giro continuo";
+  }
+  return {update};
+});
+
+/* BUCLE */
+let last=performance.now();
+function loop(now){const dt=(now-last)/1000;last=now;for(const id in sims){const s=sims[id];if(s.running)s.theta+=dt*1.8*s.speed*s.dir;s.update(s.theta);}requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+/* CONTROLES */
+document.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>{const s=sims[b.dataset.play];s.running=!s.running;b.textContent=s.running?"⏸ Pausa":"▶ Reproducir";}));
+document.querySelectorAll("[data-speed]").forEach(r=>r.addEventListener("input",()=>{sims[r.dataset.speed].speed=parseFloat(r.value);}));
+document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("click",()=>{sims[b.dataset.dir].dir*=-1;}));
+document.querySelectorAll("[data-reset]").forEach(b=>b.addEventListener("click",()=>{sims[b.dataset.reset].theta=0;}));
+document.querySelectorAll('[data-seg="cam"] button').forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll('[data-seg="cam"] button').forEach(x=>x.classList.remove("active"));b.classList.add("active");sims.leva.api.setCam(b.dataset.cam);}));
+document.querySelectorAll('[data-seg="motriz"] button').forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll('[data-seg="motriz"] button').forEach(x=>x.classList.remove("active"));b.classList.add("active");sims.cremallera.api.setMotriz(b.dataset.motriz);}));
+// velocidad inicial más suave en manivela-torno, piñón-cremallera y tornillo-tuerca
+sims.torno.speed=0.3;sims.cremallera.speed=0.5;sims.tornillo.speed=0.5;
+</script>
+</body>
+</html>
