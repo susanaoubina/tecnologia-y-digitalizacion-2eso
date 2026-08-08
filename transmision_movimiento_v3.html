@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transmisión de Movimiento - Poleas, Engranajes y Tornillo sin fin</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --azul:#185FA5;--azul-c:#E6F1FB;--azul-t:#0C447C;
+  --verde:#3B6D11;--verde-c:#EAF3DE;--verde-t:#27500A;
+  --coral:#D85A30;--coral-c:#FAECE7;--coral-t:#993C1D;
+  --ambar:#BA7517;--ambar-c:#FAEEDA;--ambar-t:#633806;
+  --morado:#6A3D9A;--morado-c:#EFE6F7;--morado-t:#4A2470;
+  --gb:#F5F4F0;--gb2:#D3D1C7;--gt:#5F5E5A;
+  --negro:#2C2C2A;--blanco:#ffffff;--r:10px;--rl:14px
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--gb);color:var(--negro);padding:0 0 3rem}
+.hdr{background:var(--verde);color:#fff;padding:1.75rem 2rem 1.5rem;position:relative;overflow:hidden}
+.hdr::after{content:'';position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hdr-ey{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-bottom:5px}
+.hdr h1{font-size:24px;font-weight:600;line-height:1.2;margin-bottom:10px}
+.fpills{display:flex;gap:10px;flex-wrap:wrap}
+.fpill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:5px 16px;font-size:14px;font-weight:600}
+.cnt{max-width:760px;margin:0 auto;padding:0 1.25rem}
+.stitle{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gt);margin:1.75rem 0 10px;padding-bottom:6px;border-bottom:1px solid var(--gb2)}
+.intro{background:var(--blanco);border:1px solid var(--gb2);border-left:4px solid var(--verde);border-radius:var(--r);padding:1rem 1.15rem;font-size:14px;line-height:1.65;color:var(--negro);margin-bottom:.5rem}
+.tabs{display:flex;flex-wrap:wrap;border-radius:var(--r) var(--r) 0 0;overflow:hidden;border:1px solid var(--gb2)}
+.tbtn{flex:1 1 auto;min-width:120px;padding:11px 6px;border:none;background:var(--blanco);color:var(--gt);font-size:12.5px;font-weight:500;cursor:pointer;border-right:1px solid var(--gb2);transition:background .15s,color .15s}
+.tbtn:last-child{border-right:none}
+.tbtn.active{background:var(--verde);color:#fff}
+.tbtn:hover:not(.active){background:var(--verde-c);color:var(--verde-t)}
+.mdesc{background:var(--verde-c);border:1px solid #C0DD97;border-top:none;border-radius:0 0 var(--r) var(--r);padding:9px 14px;font-size:13px;color:var(--verde-t);margin-bottom:1.25rem}
+.mdesc strong{font-weight:600}
+.cwrap{background:var(--blanco);border:1px solid var(--gb2);border-radius:var(--rl);padding:1rem;margin-bottom:.75rem}
+canvas{display:block;width:100%;height:auto}
+.abar{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:1.25rem;flex-wrap:wrap}
+.bplay{padding:8px 28px;background:var(--verde);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+.bplay:hover{background:var(--verde-t)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+@media(max-width:520px){.cgrid{grid-template-columns:1fr}}
+.ccard{background:var(--blanco);border:1px solid var(--gb2);border-radius:var(--rl);padding:1rem 1.125rem}
+.cctitle{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--gb2)}
+.ccard.m1 .cctitle{color:var(--azul)}
+.ccard.m2 .cctitle{color:var(--coral-t)}
+.crow{margin-bottom:11px}
+.crow:last-child{margin-bottom:0}
+.ctop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.cname{font-size:13px;color:var(--gt)}
+.cval{font-size:14px;font-weight:600}
+.cval.a{color:var(--azul)}
+.cval.c{color:var(--coral-t)}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:var(--gb2);outline:none;cursor:pointer}
+input[type=range].a::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--azul);cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px var(--azul)}
+input[type=range].c::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--coral);cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px var(--coral)}
+input[type=range].a::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--azul);border:2px solid #fff}
+input[type=range].c::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--coral);border:2px solid #fff}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+@media(max-width:460px){.rgrid{grid-template-columns:1fr 1fr}}
+.rcard{background:var(--blanco);border:1px solid var(--gb2);border-radius:var(--r);padding:.875rem 1rem;text-align:center}
+.rlbl{font-size:11px;color:var(--gt);margin-bottom:4px}
+.rnum{font-size:19px;font-weight:600;line-height:1.1}
+.rnum.a{color:var(--azul)}.rnum.c{color:var(--coral-t)}.rnum.v{color:var(--verde)}
+.rbadge{width:100%;text-align:center;padding:10px 16px;border-radius:var(--r);font-size:14px;font-weight:600;margin-bottom:1.5rem}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
+@media(max-width:480px){.tgrid{grid-template-columns:1fr}}
+.tcard{border-radius:var(--r);padding:.875rem 1rem;border:1px solid}
+.tcard.ta{background:var(--azul-c);border-color:#B5D4F4}.tcard.ta h3{color:var(--azul-t)}.tcard.ta p{color:var(--azul-t)}
+.tcard.tc{background:var(--coral-c);border-color:#F5C4B3}.tcard.tc h3{color:var(--coral-t)}.tcard.tc p{color:var(--coral-t)}
+.tcard.tv{background:var(--verde-c);border-color:#C0DD97}.tcard.tv h3{color:var(--verde-t)}.tcard.tv p{color:var(--verde-t)}
+.tcard.tam{background:var(--ambar-c);border-color:#FAC775}.tcard.tam h3{color:var(--ambar-t)}.tcard.tam p{color:var(--ambar-t)}
+.tcard.tm{background:var(--morado-c);border-color:#D6BBEB}.tcard.tm h3{color:var(--morado-t)}.tcard.tm p{color:var(--morado-t)}
+.tcard h3{font-size:13px;font-weight:700;margin-bottom:5px}
+.tcard p{font-size:12px;line-height:1.55}
+.sfbox{background:var(--morado-c);border:1px solid #D6BBEB;border-radius:var(--rl);padding:1.1rem 1.25rem;margin-bottom:1rem}
+.sfbox h3{color:var(--morado-t);font-size:15px;margin-bottom:8px}
+.sfbox p{font-size:13.5px;line-height:1.65;color:var(--negro);margin-bottom:8px}
+.sfbox p:last-child{margin-bottom:0}
+.sfbox strong{color:var(--morado-t)}
+.sflist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+@media(max-width:480px){.sflist{grid-template-columns:1fr}}
+.sflist li{background:var(--blanco);border:1px solid #D6BBEB;border-radius:8px;padding:8px 11px;font-size:12.5px;line-height:1.45}
+.sflist li b{color:var(--morado-t);display:block;margin-bottom:2px}
+.formula{background:var(--blanco);border:1px dashed var(--morado);border-radius:8px;padding:11px 14px;text-align:center;font-size:17px;font-weight:700;color:var(--morado-t);margin:10px 0}
+.steps{display:grid;gap:8px;margin:8px 0}
+.step{display:flex;gap:10px;align-items:flex-start;background:var(--blanco);border:1px solid #D6BBEB;border-radius:9px;padding:9px 12px;font-size:13px;line-height:1.5}
+.step b{color:var(--morado-t)}
+.stepn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--morado);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sfact{background:var(--morado-c);border:1px solid #D6BBEB;border-radius:var(--rl);padding:1.1rem 1.15rem;margin-bottom:1rem}
+.sfact-intro{font-size:13.5px;line-height:1.6;color:var(--negro);margin-bottom:12px}
+.sfact-intro b{color:var(--morado-t)}
+.sfact-ctrls{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+.sffield{display:flex;flex-direction:column;gap:4px}
+.sffield label{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--morado-t)}
+.sffield select{padding:7px 12px;border:1px solid #D6BBEB;border-radius:7px;font-size:14px;background:var(--blanco);color:var(--negro);cursor:pointer;outline:none}
+.sfact-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.sfact-btns .bplay{background:var(--morado)}
+.sfact-btns .bplay:hover{background:var(--morado-t)}
+.sfgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+@media(max-width:520px){.sfgrid{grid-template-columns:1fr 1fr}}
+.sfgrid .rnum{font-size:18px}
+.ejcard{background:var(--blanco);border:1px solid var(--gb2);border-radius:var(--rl);padding:1rem 1.25rem;margin-bottom:.875rem}
+.ejn{display:inline-block;background:var(--verde);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;margin-bottom:7px}
+.ejen{font-size:14px;line-height:1.65;margin-bottom:12px}
+.ejen strong{color:var(--azul)}.ejen em{color:var(--coral-t);font-style:normal;font-weight:600}
+.ejin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.ejin label{font-size:13px;color:var(--gt)}
+.ejin input[type=number]{width:110px;padding:6px 10px;border:1px solid var(--gb2);border-radius:6px;font-size:14px;color:var(--negro);outline:none}
+.ejin input[type=number]:focus{border-color:var(--verde)}
+.ejbtn{padding:7px 18px;background:var(--verde);color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer}
+.ejbtn:hover{background:var(--verde-t)}
+.ejfb{font-size:13px;font-weight:600;padding:8px 14px;border-radius:6px;display:none;margin-top:4px}
+.ejfb.ok{background:var(--verde-c);color:var(--verde-t)}
+.ejfb.err{background:var(--coral-c);color:var(--coral-t)}
+.src{font-size:12.5px;line-height:1.7;color:var(--gt)}
+.src a{color:var(--azul);text-decoration:none}
+.src a:hover{text-decoration:underline}
+.footer{text-align:center;font-size:11px;color:var(--gt);margin-top:2.5rem}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div style="max-width:760px;margin:0 auto;padding:0 1.25rem">
+    <div class="hdr-ey">Tecnoloxía e Dixitalización · 2.º ESO · Mecanismos de transmisión</div>
+    <h1>Transmisión de movimiento: poleas, engranajes y tornillo sin fin</h1>
+    <div class="fpills">
+      <div class="fpill">Poleas: D1·n1 = D2·n2</div>
+      <div class="fpill">Engranajes: Z1·n1 = Z2·n2</div>
+      <div class="fpill">Sin fin: n2 = n1·entradas / Z</div>
+    </div>
+  </div>
+</div>
+
+<div class="cnt">
+  <div class="stitle">¿De qué va esto?</div>
+  <div class="intro">
+    Un <strong>mecanismo de transmisión</strong> lleva el movimiento de giro desde un elemento <strong>motriz</strong> (el que
+    da la fuerza, p. ej. un motor) hasta un elemento <strong>conducido</strong> (el que la recibe). Según cómo estén unidos,
+    podemos <em>conservar</em>, <em>aumentar</em> o <em>reducir</em> la velocidad y cambiar el <em>sentido de giro</em>.
+    En esta ficha interactiva vas a comparar cinco sistemas reales: poleas con correa abierta, poleas con correa cruzada,
+    engranajes, correa dentada y el tornillo sin fin-corona. Mueve los controles y pulsa <strong>Animar</strong> para verlo girar.
+  </div>
+
+  <div class="stitle">Conceptos clave</div>
+  <div class="tgrid">
+    <div class="tcard ta"><h3>Rueda motriz (1)</h3><p>Recibe la fuerza y transmite el movimiento. Lleva el subíndice <strong>1</strong>. En las simulaciones aparece en <strong>azul</strong>.</p></div>
+    <div class="tcard tc"><h3>Rueda conducida (2)</h3><p>Recibe el movimiento de la motriz. Subíndice <strong>2</strong>. Su velocidad depende de la relación de tamaños. En <strong>naranja</strong>.</p></div>
+    <div class="tcard tv"><h3>Relación de transmisión (i)</h3><p>i = n2/n1 = D1/D2 (poleas) = Z1/Z2 (engranajes).<br>i &gt; 1 multiplica velocidad &nbsp;·&nbsp; i &lt; 1 la reduce.</p></div>
+    <div class="tcard tam"><h3>Sentido de giro</h3><p><strong>Correa abierta / dentada:</strong> mismo sentido.<br><strong>Engranajes y correa cruzada:</strong> sentido contrario.</p></div>
+    <div class="tcard tm" style="grid-column:1/-1"><h3>Tornillo sin fin-corona</h3><p>Ejes <strong>perpendiculares (90°)</strong>. El tornillo actúa como una rueda de <strong>1 diente</strong> por cada entrada: por cada vuelta del tornillo, la corona avanza solo <strong>1 diente</strong>. Consigue <strong>grandes reducciones</strong> de velocidad y mucho <strong>par</strong>. Es un mecanismo <strong>irreversible</strong>: la corona nunca puede mover al tornillo.</p></div>
+  </div>
+
+  <div class="stitle">Simulación interactiva</div>
+  <div class="tabs">
+    <button class="tbtn active" onclick="setModo('poleas',this)">Poleas (correa abierta)</button>
+    <button class="tbtn"        onclick="setModo('poleas_cruzadas',this)">Poleas cruzadas</button>
+    <button class="tbtn"        onclick="setModo('engranajes',this)">Engranajes</button>
+    <button class="tbtn"        onclick="setModo('correa_dentada',this)">Correa dentada</button>
+    <button class="tbtn"        onclick="setModo('sinfin',this)">Tornillo sin fin</button>
+  </div>
+  <div class="mdesc" id="mdesc"></div>
+
+  <div class="cwrap"><canvas id="cv" width="680" height="280"></canvas></div>
+
+  <div class="abar">
+    <button class="bplay" id="bplay" onclick="toggleAnim()">Animar</button>
+    <span style="font-size:12px;color:var(--gt)">Velocidad visual:</span>
+    <input type="range" id="vslider" min="0.2" max="3" value="1" step="0.1" style="width:90px" oninput="document.getElementById('vout').textContent=parseFloat(this.value).toFixed(1)+'x'">
+    <span id="vout" style="font-size:13px;font-weight:600;color:var(--verde);min-width:32px">1.0x</span>
+  </div>
+
+  <div class="cgrid">
+    <div class="ccard m1">
+      <div class="cctitle" id="t1">Polea motriz (1)</div>
+      <div class="crow">
+        <div class="ctop"><span class="cname" id="l1">Diámetro D1 (cm)</span><span class="cval a" id="d1o">10 cm</span></div>
+        <input type="range" class="a" id="d1" min="4" max="20" value="10" step="1" oninput="update()">
+      </div>
+      <div class="crow">
+        <div class="ctop"><span class="cname">Velocidad n1 (rpm)</span><span class="cval a" id="n1o">300 rpm</span></div>
+        <input type="range" class="a" id="n1" min="30" max="600" value="300" step="10" oninput="update()">
+      </div>
+    </div>
+    <div class="ccard m2">
+      <div class="cctitle" id="t2">Polea conducida (2)</div>
+      <div class="crow">
+        <div class="ctop"><span class="cname" id="l2">Diámetro D2 (cm)</span><span class="cval c" id="d2o">20 cm</span></div>
+        <input type="range" class="c" id="d2" min="4" max="20" value="20" step="1" oninput="update()">
+      </div>
+      <div class="crow">
+        <div class="ctop"><span class="cname">Velocidad n2 (calculada)</span><span class="cval c" id="n2o">150 rpm</span></div>
+        <input type="range" class="c" id="n2d" min="0" max="1200" value="150" disabled style="opacity:.35">
+      </div>
+    </div>
+  </div>
+
+  <div class="rgrid">
+    <div class="rcard"><div class="rlbl" id="rl1">D1 · n1</div><div class="rnum a" id="rv1">3000</div></div>
+    <div class="rcard"><div class="rlbl" id="rl2">D2 · n2</div><div class="rnum c" id="rv2">3000</div></div>
+    <div class="rcard"><div class="rlbl">Relación i = n2/n1</div><div class="rnum v" id="ri">0.500</div></div>
+  </div>
+  <div class="rbadge" id="rbadge"></div>
+
+  <div class="stitle">El tornillo sin fin-corona a fondo</div>
+  <div class="sfbox">
+    <h3>¿Cómo funciona?</h3>
+    <p>El <strong>tornillo sin fin</strong> es un cilindro con una rosca (como la de un tornillo normal). Al girar, esa
+    rosca empuja los dientes de la <strong>corona</strong>, que es una rueda dentada. Así el movimiento pasa de un eje a
+    otro que está <strong>a 90°</strong> (perpendicular).</p>
+
+    <h3 style="margin-top:12px">La idea clave, paso a paso</h3>
+    <p>Fíjate en <strong>una vuelta completa del tornillo</strong>:</p>
+    <div class="steps">
+      <div class="step"><span class="stepn">1</span><div><b>El tornillo da 1 vuelta entera.</b> La rosca gira 360°, como cuando aprietas un tornillo una vuelta con el destornillador.</div></div>
+      <div class="step"><span class="stepn">2</span><div><b>La corona solo avanza 1 diente.</b> En esa vuelta, la rosca ha empujado a la corona lo justo para que suba un único diente. (Si el tornillo tiene 2 roscas —"2 entradas"— empuja 2 dientes por vuelta).</div></div>
+      <div class="step"><span class="stepn">3</span><div><b>¿Cuántas vueltas del tornillo para 1 vuelta de la corona?</b> Si la corona tiene <b>Z</b> dientes y avanza 1 por vuelta, necesitas dar <b>Z vueltas al tornillo</b> para que la corona dé una vuelta completa.</div></div>
+    </div>
+
+    <p>Ejemplo con números fáciles: corona de <b>Z = 20</b> dientes y tornillo de <b>1 entrada</b>. Cada vuelta del
+    tornillo mueve 1 diente, así que hacen falta <b>20 vueltas del tornillo</b> para <b>1 vuelta de la corona</b>. Es
+    decir, la corona gira <b>20 veces más despacio</b>.</p>
+
+    <h3 style="margin-top:12px">De ahí sale la fórmula</h3>
+    <p>La <em>relación de transmisión</em> (i) compara lo que gira la salida con lo que gira la entrada. Por cada vuelta
+    del tornillo, la corona gira solo <b>1/Z</b> de vuelta (o <b>entradas/Z</b> si tiene varias roscas):</p>
+    <div class="formula">
+      i = <span style="color:var(--coral-t)">n<sub>2</sub></span> / <span style="color:var(--azul-t)">n<sub>1</sub></span>
+      = entradas / Z
+      <div style="font-size:12px;font-weight:400;margin-top:6px;color:var(--gt)">y despejando la velocidad de la corona:</div>
+      <span style="color:var(--coral-t)">n<sub>2</sub></span> =
+      <span style="color:var(--azul-t)">n<sub>1</sub></span> × entradas / Z
+    </div>
+    <p style="font-size:12.5px;color:var(--gt)"><b>Traducción:</b> n<sub>1</sub> = vueltas por minuto del <b>tornillo</b> (entra el movimiento);
+    n<sub>2</sub> = vueltas por minuto de la <b>corona</b> (sale el movimiento); Z = número de <b>dientes de la corona</b>;
+    <em>entradas</em> = número de roscas del tornillo (casi siempre 1).</p>
+    <p>Como Z es un número grande y entradas suele ser 1, el resultado es una <strong>reducción muy grande</strong> de
+    velocidad en muy poco espacio... y a cambio, un gran <strong>aumento de fuerza</strong> (par).</p>
+    <p><strong>Además es irreversible:</strong> el tornillo puede mover la corona, pero la corona <em>nunca</em> puede
+    mover el tornillo. Por eso sirve de freno o bloqueo de seguridad (¡las cuerdas de la guitarra no se destensan solas!).
+    Como contrapartida, roza mucho, se calienta y su rendimiento es bajo.</p>
+    <h3 style="margin-top:12px">¿Dónde lo encuentras?</h3>
+    <ul class="sflist">
+      <li><b>Clavijas de guitarra</b>Afinan la cuerda con precisión y no se aflojan solas (irreversibilidad).</li>
+      <li><b>Puertas automáticas</b>Movimiento lento, con fuerza y con bloqueo al final del recorrido.</li>
+      <li><b>Limpiaparabrisas</b>Reducen la alta velocidad del motorcito a un vaivén lento y potente.</li>
+      <li><b>Dirección del coche</b>Cajas de dirección tornillo sin fin: poco esfuerzo en el volante, mucha fuerza en las ruedas.</li>
+      <li><b>Elevadores y sinfines</b>Transportadores helicoidales y gatos mecánicos que suben cargas pesadas.</li>
+      <li><b>Reductores de motores</b>Motores pequeños y rápidos convertidos en lentos y con par en el taller.</li>
+    </ul>
+  </div>
+
+  <div class="stitle">Actividad: mueve el tornillo paso a paso</div>
+  <div class="sfact">
+    <p class="sfact-intro">Comprueba tú la <b>regla de oro</b>: cada vuelta del tornillo hace que la corona avance <b>tantos dientes como entradas</b> tenga el tornillo. Elige el tornillo y la corona, pulsa <b>Girar 1 vuelta</b> y cuenta cuántas vueltas necesitas para que la corona dé <b>una vuelta entera</b>.</p>
+    <div class="sfact-ctrls">
+      <div class="sffield">
+        <label>Entradas del tornillo</label>
+        <select id="sfEnt" onchange="sfReset()"><option value="1">1 entrada</option><option value="2">2 entradas</option><option value="4">4 entradas</option></select>
+      </div>
+      <div class="sffield">
+        <label>Dientes de la corona (Z)</label>
+        <select id="sfZsel" onchange="sfReset()"><option value="12">12 dientes</option><option value="20" selected>20 dientes</option><option value="30">30 dientes</option><option value="40">40 dientes</option></select>
+      </div>
+    </div>
+    <div class="cwrap"><canvas id="cvSF" width="680" height="250"></canvas></div>
+    <div class="sfact-btns">
+      <button class="bplay" onclick="sfTurn()">▶ Girar 1 vuelta del tornillo</button>
+      <button class="ejbtn" style="background:var(--gt)" onclick="sfReset()">Reiniciar</button>
+    </div>
+    <div class="sfgrid">
+      <div class="rcard"><div class="rlbl">Vueltas del tornillo</div><div class="rnum a" id="sfV">0</div></div>
+      <div class="rcard"><div class="rlbl">Dientes avanzados</div><div class="rnum c" id="sfD">0</div></div>
+      <div class="rcard"><div class="rlbl">Vueltas de la corona</div><div class="rnum v" id="sfC">0.00</div></div>
+      <div class="rcard"><div class="rlbl">Faltan para 1 vuelta</div><div class="rnum" id="sfF" style="color:var(--morado-t)">20</div></div>
+    </div>
+    <div class="rbadge" id="sfBadge" style="background:var(--morado-c);color:var(--morado-t)">Da vueltas al tornillo y observa la corona…</div>
+    <div class="ejcard" style="margin-bottom:0">
+      <span class="ejn" style="background:var(--morado)">Reto</span>
+      <div class="ejen">Con la corona y el tornillo que has elegido, ¿cuántas vueltas del <strong>tornillo</strong> hacen falta para que la <em>corona</em> dé <strong>una vuelta completa</strong>? <span style="color:var(--morado-t)">(Pista: Z ÷ entradas)</span></div>
+      <div class="ejin">
+        <label>Vueltas =</label>
+        <input type="number" id="sfReto" placeholder="vueltas">
+        <button class="ejbtn" style="background:var(--morado)" onclick="sfCheck()">Comprobar</button>
+      </div>
+      <div class="ejfb" id="sfRetoFb"></div>
+    </div>
+  </div>
+
+  <div class="stitle">Practica: calcula tú</div>
+
+  <div class="ejcard">
+    <span class="ejn">Ejercicio 1 · Poleas</span>
+    <div class="ejen">Una polea motriz de <strong>D1 = 15 cm</strong> gira a <strong>n1 = 200 rpm</strong> y arrastra, con correa abierta, una polea conducida de <strong>D2 = 30 cm</strong>. ¿A qué velocidad <em>n2</em> gira la conducida?</div>
+    <div class="ejin">
+      <label>n2 =</label>
+      <input type="number" id="e1" placeholder="rpm">
+      <span style="font-size:13px;color:var(--gt)">rpm</span>
+      <button class="ejbtn" onclick="chk('e1',100,'f1')">Comprobar</button>
+    </div>
+    <div class="ejfb" id="f1"></div>
+  </div>
+
+  <div class="ejcard">
+    <span class="ejn">Ejercicio 2 · Engranajes</span>
+    <div class="ejen">Un piñón motriz de <strong>Z1 = 10 dientes</strong> gira a <strong>n1 = 300 rpm</strong> y engrana con una rueda de <strong>Z2 = 40 dientes</strong>. Calcula <em>n2</em>. (Recuerda: en engranajes en contacto, ¿en qué sentido gira la conducida?)</div>
+    <div class="ejin">
+      <label>n2 =</label>
+      <input type="number" id="e2" placeholder="rpm">
+      <span style="font-size:13px;color:var(--gt)">rpm</span>
+      <button class="ejbtn" onclick="chk('e2',75,'f2')">Comprobar</button>
+    </div>
+    <div class="ejfb" id="f2"></div>
+  </div>
+
+  <div class="ejcard">
+    <span class="ejn">Ejercicio 3 · Tornillo sin fin</span>
+    <div class="ejen">Un motor mueve un <strong>tornillo sin fin de 1 entrada</strong> a <strong>n1 = 1500 rpm</strong>. La corona tiene <strong>Z = 60 dientes</strong>. ¿A qué velocidad <em>n2</em> gira la corona?</div>
+    <div class="ejin">
+      <label>n2 =</label>
+      <input type="number" id="e3" placeholder="rpm">
+      <span style="font-size:13px;color:var(--gt)">rpm</span>
+      <button class="ejbtn" onclick="chk('e3',25,'f3')">Comprobar</button>
+    </div>
+    <div class="ejfb" id="f3"></div>
+  </div>
+
+  <div class="stitle">Fuentes y para saber más</div>
+  <div class="src">
+    · Pedro Landín, <a href="https://pelandintecno.blogspot.com/2018/02/tornillo-sin-fin-descripcion-y.html" target="_blank" rel="noopener">Tornillo sin fin: descripción y aplicaciones</a> (Pelandintecno, blog didáctico de Tecnología).<br>
+    · Currículo LOMLOE de Tecnoloxía e Dixitalización, 2.º ESO (Xunta de Galicia) — bloque de máquinas y mecanismos.<br>
+    · Recurso de aula elaborado para el IES da Illa de Arousa · centros E-Dixgal.
+  </div>
+</div>
+
+<div class="footer" style="max-width:760px;margin:2rem auto 0;padding:0 1.25rem">
+  <div style="font-weight:600;color:var(--negro);margin-bottom:4px">Creado por Susana Oubiña Falcón y Claude Opus 4.8 · Material educativo para el aula en la materia de Tecnología y Digitalización</div>
+  Simulación interactiva · Transmisión de movimiento · Tecnoloxía e Dixitalización 2.º ESO · v3
+</div>
+
+<script>
+/* ==========================================
+   ESTADO
+   ========================================== */
+var modo='poleas', anim=false, raf=null, prev=null;
+var ang1=0, ang2=0;
+
+/* Configuración por modo */
+var CFG={
+  poleas:{
+    t1:'Polea motriz (1)', t2:'Polea conducida (2)',
+    l1:'Diámetro D1 (cm)', l2:'Diámetro D2 (cm)',
+    rl1:'D1 · n1', rl2:'D2 · n2', u:' cm', ru:' cm·rpm',
+    s1:{min:4,max:20,val:10}, s2:{min:4,max:20,val:20}, dir2:1,
+    desc:'<strong>Poleas con correa abierta:</strong> D1·n1 = D2·n2. Ambas giran en el <strong>mismo sentido</strong>. La más pequeña gira más rápido.'
+  },
+  poleas_cruzadas:{
+    t1:'Polea motriz (1)', t2:'Polea conducida (2)',
+    l1:'Diámetro D1 (cm)', l2:'Diámetro D2 (cm)',
+    rl1:'D1 · n1', rl2:'D2 · n2', u:' cm', ru:' cm·rpm',
+    s1:{min:4,max:20,val:10}, s2:{min:4,max:20,val:16}, dir2:-1,
+    desc:'<strong>Poleas con correa cruzada:</strong> D1·n1 = D2·n2 (misma fórmula). Al cruzar la correa, las poleas giran en <strong>sentido contrario</strong>.'
+  },
+  engranajes:{
+    t1:'Engranaje / Piñón motriz (1)', t2:'Engranaje conducido (2)',
+    l1:'Nº dientes Z1', l2:'Nº dientes Z2',
+    rl1:'Z1 · n1', rl2:'Z2 · n2', u:'', ru:' dientes·rpm',
+    s1:{min:8,max:40,val:12}, s2:{min:8,max:40,val:24}, dir2:-1,
+    desc:'<strong>Engranajes:</strong> Z1·n1 = Z2·n2. Los engranajes en contacto giran en <strong>sentido contrario</strong>. El de menos dientes gira más rápido.'
+  },
+  correa_dentada:{
+    t1:'Rueda dentada motriz (1)', t2:'Rueda dentada conducida (2)',
+    l1:'Nº dientes Z1', l2:'Nº dientes Z2',
+    rl1:'Z1 · n1', rl2:'Z2 · n2', u:'', ru:' dientes·rpm',
+    s1:{min:8,max:40,val:12}, s2:{min:8,max:40,val:24}, dir2:1,
+    desc:'<strong>Correa dentada:</strong> Z1·n1 = Z2·n2. Las ruedas giran en el <strong>mismo sentido</strong> y la correa transmite <strong>sin deslizamiento</strong>.'
+  },
+  sinfin:{
+    t1:'Tornillo sin fin (1)', t2:'Corona (2)',
+    l1:'Nº de entradas', l2:'Nº dientes corona Z',
+    rl1:'entradas · n1', rl2:'Z · n2', u:'', ru:'',
+    s1:{min:1,max:4,val:1}, s2:{min:20,max:60,val:30}, dir2:1,
+    desc:'<strong>Tornillo sin fin-corona:</strong> ejes perpendiculares. n2 = n1·entradas/Z. Con 1 entrada, por cada vuelta del tornillo la corona avanza <strong>1 diente</strong> → gran <strong>reducción</strong>.'
+  }
+};
+
+function esZ(m){return m==='engranajes'||m==='correa_dentada';}
+
+/* ==========================================
+   MODO
+   ========================================== */
+function setModo(m,btn){
+  modo=m; ang1=0; ang2=0;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  var c=CFG[m];
+  document.getElementById('mdesc').innerHTML=c.desc;
+  document.getElementById('t1').textContent=c.t1;
+  document.getElementById('t2').textContent=c.t2;
+  document.getElementById('l1').textContent=c.l1;
+  document.getElementById('l2').textContent=c.l2;
+  document.getElementById('rl1').textContent=c.rl1;
+  document.getElementById('rl2').textContent=c.rl2;
+  var s1=document.getElementById('d1'), s2=document.getElementById('d2');
+  s1.min=c.s1.min; s1.max=c.s1.max; s1.value=c.s1.val;
+  s2.min=c.s2.min; s2.max=c.s2.max; s2.value=c.s2.val;
+  update();
+}
+
+/* ==========================================
+   UPDATE
+   ========================================== */
+function update(){
+  var c=CFG[modo];
+  var d1=+document.getElementById('d1').value;
+  var n1=+document.getElementById('n1').value;
+  var d2=+document.getElementById('d2').value;
+  var n2=(d1*n1)/d2;
+  /* etiquetas de valor */
+  var v1txt=d1+c.u;
+  if(modo==='sinfin') v1txt=d1+(d1==1?' entrada':' entradas');
+  var v2txt=d2+c.u;
+  if(modo==='sinfin') v2txt=d2+' dientes';
+  document.getElementById('d1o').textContent=v1txt;
+  document.getElementById('n1o').textContent=n1+' rpm';
+  document.getElementById('d2o').textContent=v2txt;
+  document.getElementById('n2o').textContent=n2.toFixed(1)+' rpm';
+  document.getElementById('n2d').value=n2;
+  document.getElementById('rv1').textContent=(d1*n1).toFixed(0)+c.ru;
+  document.getElementById('rv2').textContent=(d2*n2).toFixed(0)+c.ru;
+  var i=n2/n1;
+  document.getElementById('ri').textContent=i.toFixed(3);
+  var b=document.getElementById('rbadge');
+  if(i>1.005){b.textContent='Multiplicación de velocidad · la conducida gira MÁS RÁPIDO (i='+i.toFixed(2)+')';b.style.background='#E6F1FB';b.style.color='#0C447C';}
+  else if(i<0.995){
+    var veces=(1/i);
+    var extra=modo==='sinfin'?(' · reduce '+veces.toFixed(0)+' veces'):'';
+    b.textContent='Reducción de velocidad · la conducida gira MÁS LENTO (i='+i.toFixed(3)+')'+extra;
+    b.style.background='#FAECE7';b.style.color='#993C1D';
+  }
+  else{b.textContent='Transmisión directa · ambas giran igual (i=1)';b.style.background='#EAF3DE';b.style.color='#27500A';}
+  if(!anim) render();
+}
+
+/* ==========================================
+   ANIMACION
+   ========================================== */
+function toggleAnim(){
+  anim=!anim;
+  document.getElementById('bplay').textContent=anim?'Pausar':'Animar';
+  if(anim){prev=null; raf=requestAnimationFrame(loop);}
+  else cancelAnimationFrame(raf);
+}
+function loop(ts){
+  if(!anim) return;
+  if(prev===null) prev=ts;
+  var dt=Math.min((ts-prev)/1000,0.05); prev=ts;
+  var d1=+document.getElementById('d1').value;
+  var n1=+document.getElementById('n1').value;
+  var d2=+document.getElementById('d2').value;
+  var n2=(d1*n1)/d2;
+  var vel=+document.getElementById('vslider').value;
+  /* SPD = factor de ralentización visual: la velocidad real (rpm) haría girar
+     las ruedas demasiado rápido para observarlas. Reducimos la escala para el aula. */
+  var SPD=0.20;
+  var w1=(n1/60)*2*Math.PI*vel*SPD;
+  var w2=(n2/60)*2*Math.PI*vel*SPD;
+  ang1+=w1*dt;
+  ang2+=CFG[modo].dir2*w2*dt;
+  render();
+  raf=requestAnimationFrame(loop);
+}
+
+/* ==========================================
+   RENDER
+   ========================================== */
+function render(){
+  var cv=document.getElementById('cv');
+  var ctx=cv.getContext('2d');
+  var W=cv.width, H=cv.height;
+  ctx.clearRect(0,0,W,H);
+
+  var d1=+document.getElementById('d1').value;
+  var n1=+document.getElementById('n1').value;
+  var d2=+document.getElementById('d2').value;
+  var n2=(d1*n1)/d2;
+
+  if(modo==='sinfin'){ drawSinfin(ctx,W,H,d1,d2,n1,n2); return; }
+
+  var maxD=Math.max(d1,d2);
+  var scale=(H*0.40)/maxD;
+  var r1=d1*scale*0.5;
+  var r2=d2*scale*0.5;
+  var cy=H*0.48;
+
+  if(modo==='poleas'||modo==='poleas_cruzadas'){
+    var gap=34;
+    var cx1=W/2-(r1+r2+gap)/2+r1;
+    var cx2=cx1+r1+gap+r2;
+    drawPoleas(ctx,cx1,cy,r1,cx2,r2,d1,d2,n1,n2,modo==='poleas_cruzadas');
+  } else if(modo==='engranajes'){
+    var cx1=W/2-(r1+r2)/2;
+    var cx2=cx1+r1+r2;
+    drawEngranajes(ctx,cx1,cy,r1,d1,cx2,r2,d2,n1,n2);
+  } else { /* correa_dentada */
+    var gap2=44;
+    var cx1=W/2-(r1+r2+gap2)/2+r1;
+    var cx2=cx1+r1+gap2+r2;
+    drawCorreaDentada(ctx,cx1,cy,r1,d1,cx2,r2,d2,n1,n2);
+  }
+}
+
+/* ==========================================
+   BANDA DE CORREA (banda cerrada limpia)
+   ========================================== */
+function beltBand(ctx,cx1,cy,r1,cx2,r2,crossed,outerW,innerW,cOut,cIn){
+  var D=cx2-cx1;
+  if(!crossed){
+    var b=Math.acos(Math.max(-1,Math.min(1,(r1-r2)/D)));
+    ctx.lineCap='round';
+    for(var pass=0;pass<2;pass++){
+      ctx.strokeStyle=pass?cIn:cOut;
+      ctx.lineWidth=pass?innerW:outerW;
+      ctx.beginPath();
+      ctx.moveTo(cx1+r1*Math.cos(-b),cy+r1*Math.sin(-b));
+      ctx.lineTo(cx2+r2*Math.cos(-b),cy+r2*Math.sin(-b));
+      ctx.arc(cx2,cy,r2,-b,b,false);
+      ctx.lineTo(cx1+r1*Math.cos(b),cy+r1*Math.sin(b));
+      ctx.arc(cx1,cy,r1,b,2*Math.PI-b,false);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  } else {
+    /* correa cruzada: TANGENTES INTERNAS (forman un "8").
+       g = angulo del punto de tangencia respecto a la linea de centros.
+       En la polea 1 los puntos estan en -g (arriba) y +g (abajo).
+       Al cruzar, se emparejan con el punto OPUESTO de la polea 2:
+       arriba de la 1 -> abajo de la 2, y abajo de la 1 -> arriba de la 2. */
+    var g=Math.acos(Math.max(-1,Math.min(1,(r1+r2)/D)));
+    var P1_arriba={x:cx1+r1*Math.cos(-g), y:cy+r1*Math.sin(-g)};
+    var P1_abajo ={x:cx1+r1*Math.cos( g), y:cy+r1*Math.sin( g)};
+    var P2_abajo ={x:cx2+r2*Math.cos(Math.PI-g), y:cy+r2*Math.sin(Math.PI-g)};
+    var P2_arriba={x:cx2+r2*Math.cos(Math.PI+g), y:cy+r2*Math.sin(Math.PI+g)};
+    ctx.lineCap='round';
+    ctx.lineJoin='round';
+    for(var p2=0;p2<2;p2++){
+      ctx.strokeStyle=p2?cIn:cOut;
+      ctx.lineWidth=p2?innerW:outerW;
+      ctx.beginPath();
+      /* Ramal 1: arriba de la polea 1 -> abajo de la polea 2 (cruza) */
+      ctx.moveTo(P1_arriba.x,P1_arriba.y);
+      ctx.lineTo(P2_abajo.x,P2_abajo.y);
+      /* Envuelve la polea 2 por su lado derecho (arco mayor, pasa por 0) */
+      ctx.arc(cx2,cy,r2,Math.PI-g,-(Math.PI-g),true);
+      /* Ramal 2: arriba de la polea 2 -> abajo de la polea 1 (cruza) */
+      ctx.lineTo(P1_abajo.x,P1_abajo.y);
+      /* Envuelve la polea 1 por su lado izquierdo (arco mayor, pasa por PI) */
+      ctx.arc(cx1,cy,r1,g,2*Math.PI-g,false);
+      ctx.closePath();
+      ctx.stroke();
+    }
+    ctx.lineJoin='miter';
+  }
+  ctx.lineCap='butt';
+}
+
+/* ==========================================
+   POLEAS (lisas) - abiertas o cruzadas
+   ========================================== */
+function drawPoleas(ctx,cx1,cy,r1,cx2,r2,d1,d2,n1,n2,crossed){
+  beltBand(ctx,cx1,cy,r1,cx2,r2,crossed,9,4.5,'#9A9990','#4A4A44');
+  drawPolea(ctx,cx1,cy,r1,ang1,'#185FA5','#C8DFF5','#0C447C');
+  drawPolea(ctx,cx2,cy,r2,ang2,'#D85A30','#F5C4B3','#7A2A0E');
+  arrow(ctx,cx1,cy,r1*0.55,ang1,'#185FA5',true);
+  arrow(ctx,cx2,cy,r2*0.55,ang2,'#D85A30',!crossed);
+  label(ctx,cx1,cy,r1,'D1='+d1+' cm','n1='+n1+' rpm','#0C447C');
+  label(ctx,cx2,cy,r2,'D2='+d2+' cm','n2='+n2.toFixed(1)+' rpm','#993C1D');
+}
+
+function drawPolea(ctx,cx,cy,r,angle,cR,cF,cH){
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.fillStyle=cF; ctx.fill();
+  ctx.strokeStyle=cR; ctx.lineWidth=Math.max(2,r*0.055); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy,r*0.88,0,Math.PI*2);
+  ctx.strokeStyle=cH; ctx.lineWidth=Math.max(1.5,r*0.04); ctx.stroke();
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(angle);
+  ctx.strokeStyle=cR; ctx.lineWidth=Math.max(1.5,r*0.03);
+  for(var i=0;i<6;i++){
+    var a=(i/6)*Math.PI*2;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a)*r*0.16,Math.sin(a)*r*0.16);
+    ctx.lineTo(Math.cos(a)*r*0.85,Math.sin(a)*r*0.85);
+    ctx.stroke();
+  }
+  ctx.beginPath(); ctx.arc(0,0,r*0.14,0,Math.PI*2); ctx.fillStyle=cH; ctx.fill();
+  ctx.restore();
+}
+
+/* ==========================================
+   ENGRANAJES EN CONTACTO DIRECTO
+   ========================================== */
+function drawEngranajes(ctx,cx1,cy,r1,z1,cx2,r2,z2,n1,n2){
+  var off2 = Math.PI/Math.round(z2);
+  drawGear(ctx,cx2,cy,r2,Math.round(z2),ang2+off2,'#D85A30','#F5D5C5','#7A2A0E');
+  drawGear(ctx,cx1,cy,r1,Math.round(z1),ang1,'#185FA5','#C8DFF5','#0C447C');
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx1+r1,cy,4,0,Math.PI*2);
+  ctx.fillStyle='#27500A'; ctx.fill(); ctx.restore();
+  arrow(ctx,cx1,cy,r1*0.50,ang1,'#185FA5',true);
+  arrow(ctx,cx2,cy,r2*0.50,ang2+off2,'#D85A30',false);
+  label(ctx,cx1,cy,r1,'Z1='+Math.round(z1),'n1='+n1+' rpm','#0C447C');
+  label(ctx,cx2,cy,r2,'Z2='+Math.round(z2),'n2='+n2.toFixed(1)+' rpm','#993C1D');
+}
+
+/* Engranaje con radio primitivo r — dientes de r-de a r+ad */
+function drawGear(ctx,cx,cy,r,z,angle,cM,cF,cH){
+  var m  = r / z * 2;
+  var ad = m * 1.0;
+  var de = m * 1.0;
+  var pitch = (2*Math.PI)/z;
+  var hw  = pitch * 0.40;
+
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.rotate(angle);
+
+  ctx.beginPath();
+  for(var i=0;i<z;i++){
+    var mid=i*pitch;
+    var ra=mid-pitch*0.5;
+    ctx.arc(0,0,r-de, ra+hw*0.15, mid-hw, false);
+    ctx.lineTo(Math.cos(mid-hw*0.6)*(r+ad), Math.sin(mid-hw*0.6)*(r+ad));
+    ctx.arc(0,0,r+ad, mid-hw*0.6, mid+hw*0.6, false);
+    ctx.lineTo(Math.cos(mid+hw)*(r-de*0.1), Math.sin(mid+hw)*(r-de*0.1));
+  }
+  ctx.closePath();
+  ctx.fillStyle=cF; ctx.fill();
+  ctx.strokeStyle=cM; ctx.lineWidth=1.3; ctx.stroke();
+
+  ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2);
+  ctx.setLineDash([2,3]); ctx.strokeStyle=cH; ctx.lineWidth=0.7; ctx.stroke(); ctx.setLineDash([]);
+
+  var ns=Math.min(6,Math.floor(z/3));
+  ctx.strokeStyle=cM; ctx.lineWidth=Math.max(1,r*0.022);
+  for(var j=0;j<ns;j++){
+    var sa=(j/ns)*Math.PI*2;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(sa)*r*0.18,Math.sin(sa)*r*0.18);
+    ctx.lineTo(Math.cos(sa)*(r-de*1.1),Math.sin(sa)*(r-de*1.1));
+    ctx.stroke();
+  }
+  ctx.beginPath(); ctx.arc(0,0,Math.max(4,r*0.15),0,Math.PI*2);
+  ctx.fillStyle=cH; ctx.fill();
+  ctx.restore();
+}
+
+/* ==========================================
+   CORREA DENTADA (banda cerrada + dientes)
+   ========================================== */
+function drawCorreaDentada(ctx,cx1,cy,r1,z1,cx2,r2,z2,n1,n2){
+  var off2=Math.PI/Math.round(z2);
+  /* banda cerrada */
+  beltBand(ctx,cx1,cy,r1,cx2,r2,false,12,7,'#2C2C2A','#5A5A54');
+  /* dientes en los ramales rectos (cara interior) */
+  drawBeltTeeth(ctx,cx1,cy,r1,cx2,r2,ang1);
+  /* ruedas dentadas encima */
+  drawGear(ctx,cx1,cy,r1,Math.round(z1),ang1,'#185FA5','#C8DFF5','#0C447C');
+  drawGear(ctx,cx2,cy,r2,Math.round(z2),ang2+off2,'#D85A30','#F5D5C5','#7A2A0E');
+  arrow(ctx,cx1,cy,r1*0.50,ang1,'#185FA5',true);
+  arrow(ctx,cx2,cy,r2*0.50,ang2+off2,'#D85A30',true);
+  label(ctx,cx1,cy,r1,'Z1='+Math.round(z1),'n1='+n1+' rpm','#0C447C');
+  label(ctx,cx2,cy,r2,'Z2='+Math.round(z2),'n2='+n2.toFixed(1)+' rpm','#993C1D');
+}
+
+function drawBeltTeeth(ctx,cx1,cy,r1,cx2,r2,refAng){
+  var D=cx2-cx1;
+  var b=Math.acos(Math.max(-1,Math.min(1,(r1-r2)/D)));
+  var tGap=12, tW=6, th=4;
+  var offset=(refAng*r1)%tGap; if(offset<0) offset+=tGap;
+
+  /* ramal superior: tangente en -b */
+  paintTeeth(ctx,
+    cx1+r1*Math.cos(-b),cy+r1*Math.sin(-b),
+    cx2+r2*Math.cos(-b),cy+r2*Math.sin(-b),
+    +1,offset,tGap,tW,th);
+  /* ramal inferior: tangente en +b (sentido opuesto de avance) */
+  paintTeeth(ctx,
+    cx1+r1*Math.cos(b),cy+r1*Math.sin(b),
+    cx2+r2*Math.cos(b),cy+r2*Math.sin(b),
+    -1,(tGap-offset)%tGap,tGap,tW,th);
+}
+
+function paintTeeth(ctx,x1,y1,x2,y2,side,offset,tGap,tW,th){
+  var dx=x2-x1, dy=y2-y1;
+  var len=Math.sqrt(dx*dx+dy*dy);
+  var ang=Math.atan2(dy,dx);
+  ctx.save();
+  ctx.translate(x1,y1);
+  ctx.rotate(ang);
+  ctx.beginPath(); ctx.rect(2,-th-1,len-4,2*th+2); ctx.clip();
+  ctx.fillStyle='#2C2C2A';
+  var n=Math.ceil(len/tGap)+1;
+  for(var i=0;i<n;i++){
+    var x=i*tGap-offset+tGap;
+    /* dientes hacia el interior (hacia las ruedas) */
+    if(side>0) ctx.fillRect(x-tW/2, 1, tW, th);      /* ramal superior: hacia abajo */
+    else       ctx.fillRect(x-tW/2, -th-1, tW, th);  /* ramal inferior: hacia arriba */
+  }
+  ctx.restore();
+}
+
+/* ==========================================
+   TORNILLO SIN FIN - CORONA
+   ========================================== */
+function drawSinfin(ctx,W,H,entradas,Z,n1,n2,wAng,cAng,showRpm){
+  Z=Math.round(Z); entradas=Math.round(entradas);
+  if(wAng==null) wAng=ang1;
+  if(cAng==null) cAng=ang2;
+  if(showRpm==null) showRpm=true;
+  var cx=W*0.5;
+  var Rc=74;                 /* radio corona */
+  var cyC=104;               /* centro corona */
+  var cyW=cyC+Rc+18;         /* centro tornillo (eje horizontal) */
+  var bodyH=46;              /* alto del cuerpo del tornillo */
+  var bodyW=320;             /* largo del tornillo */
+  var xL=cx-bodyW/2, xR=cx+bodyW/2;
+  var topW=cyW-bodyH/2, botW=cyW+bodyH/2;
+
+  /* --- CORONA (rueda dentada) --- */
+  drawGear(ctx,cx,cyC,Rc,Z,cAng,'#D85A30','#F5D5C5','#7A2A0E');
+
+  /* --- EJES / soportes --- */
+  ctx.strokeStyle='#8A8A82'; ctx.lineWidth=6; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(xL-34,cyW); ctx.lineTo(xL,cyW); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(xR,cyW); ctx.lineTo(xR+34,cyW); ctx.stroke();
+  ctx.lineCap='butt';
+
+  /* --- CUERPO DEL TORNILLO (cilindro) --- */
+  var grad=ctx.createLinearGradient(0,topW,0,botW);
+  grad.addColorStop(0,'#3E7FC0'); grad.addColorStop(0.5,'#185FA5'); grad.addColorStop(1,'#0C447C');
+  ctx.fillStyle=grad;
+  roundRect(ctx,xL,topW,bodyW,bodyH,bodyH/2); ctx.fill();
+  ctx.strokeStyle='#0C447C'; ctx.lineWidth=2;
+  roundRect(ctx,xL,topW,bodyW,bodyH,bodyH/2); ctx.stroke();
+
+  /* --- ROSCA HELICOIDAL (filetes animados) --- */
+  ctx.save();
+  roundRect(ctx,xL+2,topW+2,bodyW-4,bodyH-4,(bodyH-4)/2); ctx.clip();
+  var pitch=26;                       /* separación entre filetes */
+  var slant=entradas*7;               /* inclinación (según nº de entradas) */
+  var off=(wAng*18)%pitch; if(off<0) off+=pitch;
+  ctx.lineWidth=5; ctx.lineCap='round';
+  var nF=Math.ceil(bodyW/pitch)+3;
+  for(var k=-2;k<nF;k++){
+    var xt=xL+k*pitch+off;            /* punto del filete arriba */
+    /* cara del filete (clara) */
+    ctx.strokeStyle='#C8DFF5';
+    ctx.beginPath(); ctx.moveTo(xt,topW); ctx.lineTo(xt-slant,botW); ctx.stroke();
+    /* valle (oscuro) para dar volumen */
+    ctx.strokeStyle='rgba(12,68,124,0.55)';
+    ctx.beginPath(); ctx.moveTo(xt+pitch/2,topW); ctx.lineTo(xt+pitch/2-slant,botW); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.lineCap='butt';
+
+  /* brillo superior del cilindro */
+  ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(xL+8,topW+7); ctx.lineTo(xR-8,topW+7); ctx.stroke();
+
+  /* --- punto de engrane --- */
+  ctx.beginPath(); ctx.arc(cx,cyC+Rc,4.5,0,Math.PI*2);
+  ctx.fillStyle='#27500A'; ctx.fill();
+
+  /* --- indicador de ejes perpendiculares --- */
+  ctx.save();
+  ctx.strokeStyle='#6A3D9A'; ctx.setLineDash([4,3]); ctx.lineWidth=1.4;
+  ctx.beginPath(); ctx.moveTo(xR+18,cyW); ctx.lineTo(xR+18,cyC); ctx.stroke();   /* eje corona (vertical) */
+  ctx.beginPath(); ctx.moveTo(xR+8,cyW); ctx.lineTo(xR+40,cyW); ctx.stroke();    /* eje tornillo (horizontal) */
+  ctx.setLineDash([]);
+  ctx.fillStyle='#4A2470'; ctx.font='600 10px Segoe UI,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('90°',xR+21,cyW-6);
+  ctx.restore();
+
+  /* --- flechas de giro --- */
+  arrow(ctx,cx,cyC,Rc*0.52,cAng,'#D85A30',true);
+  /* flecha del tornillo: pequeña rotación en el extremo izquierdo */
+  drawWormSpin(ctx,xL-17,cyW,13,wAng);
+
+  /* --- etiquetas --- */
+  ctx.textAlign='center';
+  ctx.font='600 12px Segoe UI,sans-serif'; ctx.fillStyle='#0C447C';
+  ctx.fillText('Tornillo sin fin · '+entradas+(entradas==1?' entrada':' entradas'),cx,botW+22);
+  if(showRpm){
+    ctx.font='400 11px Segoe UI,sans-serif'; ctx.fillStyle='#5F5E5A';
+    ctx.fillText('n1 = '+n1+' rpm',cx,botW+37);
+  }
+  ctx.font='600 12px Segoe UI,sans-serif'; ctx.fillStyle='#7A2A0E';
+  ctx.fillText('Corona  Z = '+Z,cx+Rc+40,cyC-6);
+  if(showRpm){
+    ctx.font='400 11px Segoe UI,sans-serif'; ctx.fillStyle='#5F5E5A';
+    ctx.fillText('n2 = '+n2.toFixed(1)+' rpm',cx+Rc+40,cyC+10);
+  }
+}
+
+function drawWormSpin(ctx,cx,cy,r,ang){
+  ctx.save(); ctx.translate(cx,cy);
+  ctx.strokeStyle='#185FA5'; ctx.lineWidth=2.4; ctx.globalAlpha=0.9;
+  ctx.beginPath(); ctx.arc(0,0,r,ang+0.2,ang+Math.PI*1.4,false); ctx.stroke();
+  var tip=ang+Math.PI*1.4;
+  var tx=Math.cos(tip)*r, ty=Math.sin(tip)*r;
+  var pa=tip+Math.PI*0.5;
+  ctx.fillStyle='#185FA5';
+  ctx.beginPath();
+  ctx.moveTo(tx,ty);
+  ctx.lineTo(tx+Math.cos(pa-0.5)*8,ty+Math.sin(pa-0.5)*8);
+  ctx.lineTo(tx+Math.cos(pa+0.5)*8,ty+Math.sin(pa+0.5)*8);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+/* ==========================================
+   AUXILIARES
+   ========================================== */
+function arrowSentido(ctx,cx,cy,arcR,refAngle,color,clockwise){
+  var s=clockwise?1:-1;               /* +1 horario, -1 antihorario */
+  var start=refAngle+s*0.15;
+  var sweep=s*4.5;                    /* ~258° de arco, bien visible */
+  var end=start+sweep;
+  var anticw=(sweep<0);
+  ctx.save(); ctx.translate(cx,cy);
+  ctx.lineCap='round';
+  /* halo blanco para contrastar sobre los radios */
+  ctx.strokeStyle='rgba(255,255,255,0.92)'; ctx.lineWidth=6;
+  ctx.beginPath(); ctx.arc(0,0,arcR,start,end,anticw); ctx.stroke();
+  /* arco de color */
+  ctx.strokeStyle=color; ctx.lineWidth=3.2;
+  ctx.beginPath(); ctx.arc(0,0,arcR,start,end,anticw); ctx.stroke();
+  /* punta: triángulo tangente exacto en el extremo del arco */
+  var tipx=Math.cos(end)*arcR, tipy=Math.sin(end)*arcR;
+  var tdir=Math.atan2(s*Math.cos(end), -s*Math.sin(end)); /* dirección de avance */
+  var L=13, hw=7;
+  var bx=tipx-Math.cos(tdir)*L, by=tipy-Math.sin(tdir)*L;
+  var nx=-Math.sin(tdir), ny=Math.cos(tdir);
+  /* borde blanco de la punta */
+  ctx.fillStyle='rgba(255,255,255,0.92)';
+  ctx.beginPath();
+  ctx.moveTo(tipx+Math.cos(tdir)*1.5,tipy+Math.sin(tdir)*1.5);
+  ctx.lineTo(bx+nx*(hw+1.5), by+ny*(hw+1.5));
+  ctx.lineTo(bx-nx*(hw+1.5), by-ny*(hw+1.5));
+  ctx.closePath(); ctx.fill();
+  /* punta de color */
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.moveTo(tipx,tipy);
+  ctx.lineTo(bx+nx*hw, by+ny*hw);
+  ctx.lineTo(bx-nx*hw, by-ny*hw);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+  ctx.lineCap='butt';
+}
+function arrow(ctx,cx,cy,arcR,ang,col,cw){ arrowSentido(ctx,cx,cy,arcR,ang,col,cw); }
+
+function label(ctx,cx,cy,r,l1,l2,col){
+  var y=cy+r+22;
+  ctx.textAlign='center';
+  ctx.font='600 12px Segoe UI,sans-serif'; ctx.fillStyle=col; ctx.fillText(l1,cx,y);
+  ctx.font='400 11px Segoe UI,sans-serif'; ctx.fillStyle='#5F5E5A'; ctx.fillText(l2,cx,y+15);
+}
+
+/* ==========================================
+   EJERCICIOS
+   ========================================== */
+function chk(id,correcto,fbId){
+  var v=parseFloat(document.getElementById(id).value.replace(',','.'));
+  var fb=document.getElementById(fbId);
+  fb.style.display='block';
+  if(isNaN(v)){ fb.className='ejfb err'; fb.textContent='Escribe un número para comprobar.'; return; }
+  if(Math.abs(v-correcto)<=Math.max(0.5,correcto*0.02)){
+    fb.className='ejfb ok'; fb.textContent='¡Correcto! n2 = '+correcto+' rpm.';
+  } else {
+    fb.className='ejfb err'; fb.textContent='No es correcto. Aplica n2 = (factor1·n1)/factor2 y vuelve a intentarlo.';
+  }
+}
+
+/* ==========================================
+   ACTIVIDAD: mueve el tornillo paso a paso
+   ========================================== */
+var sfEnt=1, sfZ=20, sfVueltas=0;
+var sfWormAng=0, sfCorAng=0, sfTargetWorm=0, sfTargetCor=0, sfRaf=null;
+
+function sfDraw(){
+  var cv=document.getElementById('cvSF'); if(!cv) return;
+  var ctx=cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height);
+  drawSinfin(ctx,cv.width,cv.height,sfEnt,sfZ,0,0,sfWormAng,sfCorAng,false);
+}
+function sfUpdate(){
+  var dientes=sfVueltas*sfEnt;
+  var vueltasCorona=dientes/sfZ;
+  var necesarias=sfZ/sfEnt;
+  var faltan=Math.max(0, necesarias-sfVueltas);
+  document.getElementById('sfV').textContent=sfVueltas;
+  document.getElementById('sfD').textContent=dientes;
+  document.getElementById('sfC').textContent=vueltasCorona.toFixed(2);
+  document.getElementById('sfF').textContent=(Math.abs(faltan-Math.round(faltan))<1e-9?faltan:faltan.toFixed(1));
+  var b=document.getElementById('sfBadge');
+  if(sfVueltas===0){
+    b.textContent='Da vueltas al tornillo y observa lo poco que gira la corona…';
+    b.style.background='#EFE6F7'; b.style.color='#4A2470';
+  } else if(vueltasCorona+1e-9>=1){
+    b.textContent='¡La corona ha completado '+vueltasCorona.toFixed(2)+' vuelta(s)! Han hecho falta '+necesarias+' vueltas del tornillo (Z ÷ entradas = '+sfZ+' ÷ '+sfEnt+').';
+    b.style.background='#EAF3DE'; b.style.color='#27500A';
+  } else {
+    b.textContent=sfVueltas+' vuelta(s) del tornillo → la corona avanzó '+dientes+' diente(s) = '+vueltasCorona.toFixed(2)+' de vuelta.';
+    b.style.background='#EFE6F7'; b.style.color='#4A2470';
+  }
+}
+function sfReset(){
+  if(sfRaf) cancelAnimationFrame(sfRaf);
+  sfEnt=+document.getElementById('sfEnt').value;
+  sfZ=+document.getElementById('sfZsel').value;
+  sfVueltas=0; sfWormAng=0; sfCorAng=0; sfTargetWorm=0; sfTargetCor=0;
+  var fb=document.getElementById('sfRetoFb'); if(fb) fb.style.display='none';
+  sfUpdate(); sfDraw();
+}
+function sfTurn(){
+  sfVueltas+=1;
+  sfTargetWorm=sfVueltas*2*Math.PI;
+  sfTargetCor=(sfVueltas*sfEnt/sfZ)*2*Math.PI;
+  sfUpdate();
+  if(sfRaf) cancelAnimationFrame(sfRaf);
+  sfAnim();
+}
+function sfAnim(){
+  var dw=sfTargetWorm-sfWormAng, dc=sfTargetCor-sfCorAng;
+  if(Math.abs(dw)<0.003){ sfWormAng=sfTargetWorm; sfCorAng=sfTargetCor; sfDraw(); return; }
+  sfWormAng+=dw*0.16; sfCorAng+=dc*0.16;
+  sfDraw();
+  sfRaf=requestAnimationFrame(sfAnim);
+}
+function sfCheck(){
+  var raw=(document.getElementById('sfReto').value||'').replace(',','.');
+  var v=parseFloat(raw);
+  var fb=document.getElementById('sfRetoFb'); fb.style.display='block';
+  var correcto=sfZ/sfEnt;
+  if(isNaN(v)){ fb.className='ejfb err'; fb.textContent='Escribe un número para comprobar.'; return; }
+  if(Math.abs(v-correcto)<0.01){
+    fb.className='ejfb ok';
+    fb.textContent='¡Exacto! '+sfZ+' ÷ '+sfEnt+' = '+correcto+' vueltas del tornillo por cada vuelta de la corona.';
+  } else {
+    fb.className='ejfb err';
+    fb.textContent='Todavía no. Recuerda: vueltas = Z ÷ entradas = '+sfZ+' ÷ '+sfEnt+'.';
+  }
+}
+
+/* INICIO */
+setModo('poleas',document.querySelector('.tbtn'));
+sfReset();
+</script>
+</body>
+</html>
